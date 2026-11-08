@@ -427,6 +427,18 @@ export const CartProvider = ({ children }) => {
     const engMsg = cleanEngraving ? ` [Engraved: "${cleanEngraving}"]` : '';
     showToast(`Added "${product.title}"${sizeMsg}${engMsg} to cart! 🛍️`);
     setIsCartOpen(true);
+
+    if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+      try {
+        window.fbq('track', 'AddToCart', {
+          content_name: product.title,
+          content_ids: [product.id],
+          content_type: 'product',
+          value: Number(product.price) || 0,
+          currency: 'USD'
+        });
+      } catch (e) {}
+    }
   };
 
   const removeFromCart = (productId, selectedSize = undefined, customEngraving = undefined) => {

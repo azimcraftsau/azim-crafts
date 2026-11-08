@@ -185,6 +185,20 @@ export const CheckoutPage = () => {
   const [confirmedPaidTotal, setConfirmedPaidTotal] = useState(0);
   const [copiedKey, setCopiedKey] = useState(null);
 
+  useEffect(() => {
+    if (orderComplete && completedOrderId) {
+      if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
+        try {
+          window.fbq('track', 'Purchase', {
+            value: confirmedPaidTotal || finalTotal || 0,
+            currency: 'USD',
+            content_type: 'product'
+          });
+        } catch (e) {}
+      }
+    }
+  }, [orderComplete, completedOrderId]);
+
   const handleCopy = (text, key) => {
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(text);
