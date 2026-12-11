@@ -58,10 +58,11 @@ export async function onRequestPost(context) {
       await env.BUCKET.put(fileName, fileBuffer, {
         httpMetadata: { contentType: fileMime }
       });
-      const publicDomain = env.R2_PUBLIC_DOMAIN || 'https://media.azimcrafts.com';
+      const publicDomain = env.R2_PUBLIC_DOMAIN ? env.R2_PUBLIC_DOMAIN.replace(/\/$/, '') : '';
+      const finalUrl = publicDomain ? `${publicDomain}/${fileName}` : `/uploads/${fileName}`;
       return new Response(JSON.stringify({
         success: true,
-        url: `${publicDomain}/${fileName}`,
+        url: finalUrl,
         key: fileName
       }), { headers: { 'Content-Type': 'application/json' } });
     }

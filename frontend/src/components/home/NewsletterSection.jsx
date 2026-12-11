@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Mail, ArrowRight, Check } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { trackGenerateLead } from '../../utils/analytics';
 
 export const NewsletterSection = () => {
   const [email, setEmail] = useState('');
@@ -14,6 +15,7 @@ export const NewsletterSection = () => {
       return;
     }
     setIsSubmitted(true);
+    trackGenerateLead('newsletter_signup');
     showToast('Thank you for subscribing to Azim Crafts! 🎉');
     setEmail('');
     setTimeout(() => setIsSubmitted(false), 3000);

@@ -7,6 +7,7 @@ import { useCart } from '../../context/CartContext';
 import { saveMessageToDB } from '../../lib/cloudflareService';
 import { featuredCategories } from '../../data/categories';
 import { PhoneInputWithCountry } from '../common/PhoneInputWithCountry';
+import { trackGenerateLead } from '../../utils/analytics';
 
 // Standard 13 Master Categories List
 const DEFAULT_CATEGORIES = [
@@ -160,6 +161,7 @@ export const CustomQuoteModal = () => {
 
     try {
       await saveMessageToDB(quoteMessage);
+      trackGenerateLead('custom_quote', { item_category: formData.category });
       setIsSubmitted(true);
       if (setToast) {
         setToast('✨ Custom order request submitted successfully! We will connect shortly.');

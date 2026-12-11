@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { allProducts } from '../../data/products';
+import { trackViewItem } from '../../utils/analytics';
 
 const formatPrice = (val) => {
   const n = Number(val);
@@ -39,6 +40,11 @@ export const QuickViewModal = () => {
       [key]: !prev[key]
     }));
   };
+
+  useEffect(() => {
+    if (!quickViewProduct?.id) return;
+    trackViewItem(quickViewProduct);
+  }, [quickViewProduct?.id]);
 
   useEffect(() => {
     if (!quickViewProduct) return;

@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { X, Trash2, Plus, Minus, ShoppingBag, ArrowRight, ShieldCheck, Truck, Eye } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
+import { trackViewCart } from '../../utils/analytics';
 
 export const CartDrawer = () => {
   const {
@@ -28,6 +29,12 @@ export const CartDrawer = () => {
 
   const [promoCode, setPromoCode] = useState('');
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  useEffect(() => {
+    if (isCartOpen && Array.isArray(cart) && cart.length > 0) {
+      trackViewCart(cart, subtotal);
+    }
+  }, [isCartOpen]);
 
   if (!isCartOpen) return null;
 

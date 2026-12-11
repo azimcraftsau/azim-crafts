@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { allProducts } from '../data/products';
 import { getProducts, getCoupons, getOrders, getStoreSettings, getCategories } from '../lib/cloudflareService';
+import { trackAddToCart, trackRemoveFromCart } from '../utils/analytics';
 
 const CartContext = createContext();
 
@@ -439,9 +440,20 @@ export const CartProvider = ({ children }) => {
         });
       } catch (e) {}
     }
+
+    trackAddToCart(product, Math.min(stockQty, quantity), effectiveSize);
   };
 
   const removeFromCart = (productId, selectedSize = undefined, customEngraving = undefined) => {
+    const removedItems = cart.filter(item => {
+      const prodMatches = item.product.id === productId;
+      if (!prodMatches) return false;
+      const sizeMatches = selectedSize === undefined || (item.selectedSize || null) === (selectedSize || null);
+      const engMatches = customEngraving === undefined || (item.customEngraving || null) === (customEngraving || null);
+      return sizeMatches && engMatches;
+    });
+    removedItems.forEach((item) => trackRemoveFromCart(item));
+
     setCart(prevCart => prevCart.filter(item => {
       const prodMatches = item.product.id === productId;
       if (!prodMatches) return true;

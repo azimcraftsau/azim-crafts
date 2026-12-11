@@ -26,9 +26,43 @@ import { CheckoutPage } from './pages/CheckoutPage';
 import { AccountPage } from './pages/AccountPage';
 import { AllProductsPage } from './pages/AllProductsPage';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
+import { trackPageView } from './utils/analytics';
 
 function AppContent() {
-  const { currentPage, isPolicyModalOpen, setIsPolicyModalOpen, policyModalTab } = useCart();
+  const { currentPage, selectedCategory, quickViewProduct, isPolicyModalOpen, setIsPolicyModalOpen, policyModalTab } = useCart();
+
+  // Track SPA virtual page views for Google Analytics 4
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      let pagePath = '/';
+      let pageTitle = 'Vintage Collectibles & Handcrafted Heritage | Azim Crafts';
+
+      if (quickViewProduct?.id) {
+        pagePath = `/product/${quickViewProduct.id}`;
+        pageTitle = `${quickViewProduct.title || 'Product'} | Azim Crafts`;
+      } else if (currentPage === 'checkout') {
+        pagePath = '/checkout';
+        pageTitle = 'Checkout | Azim Crafts';
+      } else if (currentPage === 'cart') {
+        pagePath = '/cart';
+        pageTitle = 'Your Cart | Azim Crafts';
+      } else if (currentPage === 'account') {
+        pagePath = '/account';
+        pageTitle = 'Account | Azim Crafts';
+      } else if (currentPage === 'all-products') {
+        pagePath = selectedCategory && selectedCategory !== 'all'
+          ? `/products/${selectedCategory}`
+          : '/products';
+        pageTitle = selectedCategory && selectedCategory !== 'all'
+          ? `${selectedCategory} | Azim Crafts`
+          : 'All Products | Azim Crafts';
+      }
+
+      trackPageView({ pagePath, pageTitle });
+    }, 50);
+
+    return () => clearTimeout(timer);
+  }, [currentPage, selectedCategory, quickViewProduct?.id]);
 
   // Detect write_review=true URL param from delivery email
   const [reviewParams, setReviewParams] = React.useState({ autoOpen: false, name: '', email: '', orderId: '' });

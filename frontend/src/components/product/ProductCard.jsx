@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
 export const formatPrice = (val) => {
@@ -87,13 +86,6 @@ export const ProductCard = ({ product }) => {
           </div>
         ) : null}
 
-        {/* Video Badge (Top Right) */}
-        {videosList.length > 0 && (
-          <div className="absolute top-2 right-2 z-10 flex items-center gap-1 bg-black/80 backdrop-blur-xs text-white text-[9.5px] font-bold px-2 py-0.5 rounded-full shadow-xs border border-white/10 group-hover:bg-[#ae2828] transition-colors">
-            <Play className="w-2.5 h-2.5 fill-white" />
-            <span>Video</span>
-          </div>
-        )}
 
         {/* Product Media Display (Cycles through photos and auto-plays video on hover) */}
         {currentMedia.type === 'video' ? (

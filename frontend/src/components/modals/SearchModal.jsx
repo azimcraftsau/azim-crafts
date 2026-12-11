@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Search, X, ArrowRight, ShoppingBag } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { allProducts } from '../../data/products';
+import { trackSearch } from '../../utils/analytics';
 
 export const SearchModal = () => {
   const { products, isSearchOpen, setIsSearchOpen, setQuickViewProduct, addToCart } = useCart();
@@ -14,6 +15,15 @@ export const SearchModal = () => {
       setTimeout(() => inputRef.current?.focus(), 100);
     }
   }, [isSearchOpen]);
+
+  useEffect(() => {
+    const trimmed = query.trim();
+    if (!isSearchOpen || trimmed.length < 2) return;
+    const timer = setTimeout(() => {
+      trackSearch(trimmed);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [query, isSearchOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {

@@ -8,6 +8,7 @@ import { createOrderInDB } from '../lib/cloudflareService';
 import { POPULAR_COUNTRIES, ALL_COUNTRIES, COUNTRY_TO_ISO } from '../data/countries';
 import { validateCheckoutAddress } from '../utils/checkoutValidation';
 import { PhoneInputWithCountry } from '../components/common/PhoneInputWithCountry';
+import { trackBeginCheckout, trackPurchase } from '../utils/analytics';
 
 const buildStructuredItems = (cartItems) => cartItems.map((i, idx) => {
   const prod = i?.product || i;
@@ -184,6 +185,16 @@ export const CheckoutPage = () => {
   const [completedOrderId, setCompletedOrderId] = useState('');
   const [confirmedPaidTotal, setConfirmedPaidTotal] = useState(0);
   const [copiedKey, setCopiedKey] = useState(null);
+  const beginCheckoutTrackedRef = useRef(false);
+  const purchaseTrackedRef = useRef(false);
+  const purchaseSnapshotRef = useRef({ items: [], shipping: 0, coupon: '' });
+
+  useEffect(() => {
+    if (!beginCheckoutTrackedRef.current && Array.isArray(cart) && cart.length > 0) {
+      beginCheckoutTrackedRef.current = true;
+      trackBeginCheckout(cart, finalTotal, appliedCoupon);
+    }
+  }, [cart.length]);
 
   useEffect(() => {
     if (orderComplete && completedOrderId) {
@@ -195,6 +206,18 @@ export const CheckoutPage = () => {
             content_type: 'product'
           });
         } catch (e) {}
+      }
+
+      if (!purchaseTrackedRef.current) {
+        purchaseTrackedRef.current = true;
+        const snap = purchaseSnapshotRef.current || {};
+        trackPurchase({
+          transactionId: completedOrderId,
+          value: confirmedPaidTotal || finalTotal || 0,
+          shipping: snap.shipping ?? shippingFee ?? 0,
+          coupon: snap.coupon || appliedCoupon?.code || '',
+          items: Array.isArray(snap.items) && snap.items.length > 0 ? snap.items : cart,
+        });
       }
     }
   }, [orderComplete, completedOrderId]);
@@ -484,6 +507,7 @@ export const CheckoutPage = () => {
               createdAt: new Date().toISOString()
             });
 
+            setCompletedOrderId(orderId);
             finishOrderSuccess(`🎉 ${walletBrand} Payment Confirmed! Order #${orderId}`, Number(currentData.finalTotal || 0));
           } catch (err) {
             console.error('Wallet payment error:', err);
@@ -530,6 +554,12 @@ export const CheckoutPage = () => {
   };
 
   const finishOrderSuccess = (msg, explicitAmount) => {
+    const snapData = latestDataRef.current || {};
+    purchaseSnapshotRef.current = {
+      items: Array.isArray(snapData.cart) ? [...snapData.cart] : [...(cart || [])],
+      shipping: Number(snapData.shippingFee ?? shippingFee ?? 0),
+      coupon: snapData.appliedCoupon?.code || appliedCoupon?.code || '',
+    };
     const finalAmount = Number(explicitAmount !== undefined ? explicitAmount : (confirmedPaidTotal || finalTotal || 0));
     setConfirmedPaidTotal(finalAmount);
     setTimeout(() => {

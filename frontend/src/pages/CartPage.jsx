@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useCart } from '../context/CartContext';
+import { trackViewCart } from '../utils/analytics';
 import { 
   ShoppingBag, Trash2, Plus, Minus, ArrowLeft, ArrowRight, 
   ShieldCheck, Truck, Tag, Lock, ArrowUpRight 
@@ -32,6 +33,12 @@ export const CartPage = () => {
   const [orderNote, setOrderNote] = useState('');
   const [promoCode, setPromoCode] = useState('');
   const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  useEffect(() => {
+    if (Array.isArray(cart) && cart.length > 0) {
+      trackViewCart(cart, subtotal);
+    }
+  }, []);
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
