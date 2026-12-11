@@ -8,7 +8,13 @@ export const AllProductsPage = () => {
   const { products: liveProducts, navigateTo, selectedCategory, setSelectedCategory, categories: dynamicCategories, openCustomQuote } = useCart();
   const sourceProducts = liveProducts && liveProducts.length > 0 ? liveProducts : allProducts;
 
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('q') || '';
+    } catch {
+      return '';
+    }
+  });
   const [sortBy, setSortBy] = useState('featured');
   const activeTabRef = useRef(null);
 

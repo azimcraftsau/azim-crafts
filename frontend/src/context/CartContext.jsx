@@ -209,13 +209,24 @@ export const CartProvider = ({ children }) => {
       const hash = window.location.hash;
       const path = window.location.pathname;
 
-      // 1. Handle Product Detail Hash / Route
+      // 1. Handle Product Detail Hash / Clean Path Route
       if (hash.startsWith('#product-')) {
         const prodId = hash.replace('#product-', '');
         const currentProducts = products && products.length > 0 ? products : allProducts;
         const found = currentProducts.find(p => String(p.id) === String(prodId)) || allProducts.find(p => String(p.id) === String(prodId));
         if (found) {
           setQuickViewProductState(found);
+        }
+      } else if (path.startsWith('/product/') && !hash) {
+        const slug = decodeURIComponent(path.replace(/^\/product\//, '').replace(/\/$/, ''));
+        const currentProducts = products && products.length > 0 ? products : allProducts;
+        const found =
+          currentProducts.find(p => p.handle === slug || String(p.id) === slug) ||
+          allProducts.find(p => p.handle === slug || String(p.id) === slug);
+        if (found) {
+          setQuickViewProductState(found);
+        } else {
+          setQuickViewProductState(null);
         }
       } else {
         setQuickViewProductState(null);
@@ -236,11 +247,25 @@ export const CartProvider = ({ children }) => {
       } else if (path === '/account/login' || path === '/account' || path === '/reset' || hash.startsWith('#account') || hash.startsWith('#reset')) {
         setCurrentPage('account');
         setIsCartOpen(false);
-      } else if (path === '/collections/all' || path === '/products' || hash.startsWith('#all-products') || hash === '#products') {
+      } else if (
+        path.startsWith('/collections/') ||
+        path.startsWith('/products/') ||
+        path === '/products' ||
+        hash.startsWith('#all-products') ||
+        hash === '#products'
+      ) {
         setCurrentPage('all-products');
         if (hash.includes('?cat=')) {
-          const cat = hash.split('?cat=')[1];
+          const cat = decodeURIComponent(hash.split('?cat=')[1] || '');
           if (cat) setSelectedCategory(cat);
+        } else if (path.startsWith('/collections/')) {
+          const cat = decodeURIComponent(path.replace(/^\/collections\//, '').replace(/\/$/, ''));
+          setSelectedCategory(cat || 'all');
+        } else if (path.startsWith('/products/')) {
+          const cat = decodeURIComponent(path.replace(/^\/products\//, '').replace(/\/$/, ''));
+          setSelectedCategory(cat || 'all');
+        } else {
+          setSelectedCategory('all');
         }
         setIsCartOpen(false);
       } else {
@@ -265,20 +290,21 @@ export const CartProvider = ({ children }) => {
     setIsCartOpen(false);
 
     if (page === 'checkout') {
-      window.history.pushState({ page: 'checkout' }, '', '#checkout');
+      window.history.pushState({ page: 'checkout' }, '', '/checkout');
     } else if (page === 'cart') {
-      window.history.pushState({ page: 'cart' }, '', '#cart');
+      window.history.pushState({ page: 'cart' }, '', '/cart');
     } else if (page === 'account') {
-      window.history.pushState({ page: 'account' }, '', '#account');
+      window.history.pushState({ page: 'account' }, '', '/account');
     } else if (page === 'all-products') {
-      if (targetCategory) {
+      if (targetCategory && targetCategory !== 'all') {
         setSelectedCategory(targetCategory);
-        window.history.pushState({ page: 'all-products', category: targetCategory }, '', `#all-products?cat=${targetCategory}`);
+        window.history.pushState({ page: 'all-products', category: targetCategory }, '', `/collections/${targetCategory}`);
       } else {
-        window.history.pushState({ page: 'all-products' }, '', '#all-products');
+        setSelectedCategory('all');
+        window.history.pushState({ page: 'all-products' }, '', '/products');
       }
     } else {
-      window.history.pushState({ page: 'home' }, '', window.location.pathname);
+      window.history.pushState({ page: 'home' }, '', '/');
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -324,14 +350,19 @@ export const CartProvider = ({ children }) => {
   const setQuickViewProduct = (product) => {
     if (product) {
       setQuickViewProductState(product);
-      window.history.pushState({ product: product.id }, '', `#product-${product.id}`);
+      const slug = product.handle || product.id;
+      window.history.pushState({ product: product.id }, '', `/product/${slug}`);
     } else {
       setQuickViewProductState(null);
       // If closing product while inside a category collection, stay on category collection!
       if (activeCategoryCollection) {
-        window.history.pushState({ collection: activeCategoryCollection.id }, '', `#collection-${activeCategoryCollection.id}`);
-      } else if (window.location.hash.startsWith('#product-')) {
-        window.history.pushState({}, '', window.location.pathname + (currentPage !== 'home' ? `#${currentPage}` : ''));
+        window.history.pushState({ collection: activeCategoryCollection.id }, '', `/collections/${activeCategoryCollection.id}`);
+      } else if (window.location.hash.startsWith('#product-') || window.location.pathname.startsWith('/product/')) {
+        const fallbackUrl =
+          currentPage === 'all-products'
+            ? (selectedCategory && selectedCategory !== 'all' ? `/collections/${selectedCategory}` : '/products')
+            : (currentPage !== 'home' ? `/${currentPage}` : '/');
+        window.history.pushState({}, '', fallbackUrl);
       }
     }
   };

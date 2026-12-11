@@ -1,0 +1,886 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://azimcrafts.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/products</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/vintage-armour</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2044/1.jpeg</image:loc>
+      <image:title>Vintage Armour &amp; Suits</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/wooden-shields</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Wooden%20Shields/Product%2047/1.jpeg</image:loc>
+      <image:title>Wooden Shields</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/vintage-wall-lights</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2038/1.jpeg</image:loc>
+      <image:title>Vintage Wall Lights</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/vintage-chandeliers</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2040/1.jpeg</image:loc>
+      <image:title>Vintage Chandeliers</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/cinematic-antiques</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Cinematic%20Antiques%20&amp;%20Lore/product%201/1.jpeg</image:loc>
+      <image:title>Cinematic Antiques &amp; Lore</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/fantasy-gothic-armour</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Fantasy%20&amp;%20Gothic%20Armour%20Suit/Product%2064/1.jpeg</image:loc>
+      <image:title>Fantasy &amp; Gothic Armour Suit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/medieval-helmets</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Medieval%20Helmets/product%2013/1.jpg</image:loc>
+      <image:title>Vintage Medieval Helmets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/diving-helmets</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Diving%20Helmets/product%2020/1.jpg</image:loc>
+      <image:title>Vintage Diving Helmets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/vintage-gauntlets</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Gauntlets/Product%2049/1.jpeg</image:loc>
+      <image:title>Vintage Gauntlets</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/vintage-compasses</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Compasses/product%2028/1.jpg</image:loc>
+      <image:title>Vintage Compasses</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/table-clocks</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Table%20&amp;%20Wall%20Clocks/product%2012/1.jpg</image:loc>
+      <image:title>Vintage Table &amp; Wall Clocks</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/leather-journals</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Handmade%20Leather%20Journals/product%2014/1.jpg</image:loc>
+      <image:title>Handmade Leather Journals</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/collections/walking-sticks</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Walking%20Sticks%20&amp;%20Brolly%20Stand/product%2018/1.jpg</image:loc>
+      <image:title>Walking Sticks &amp; Brolly Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/captain-america-classic-battle-shield</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%201/1.jpeg</image:loc>
+      <image:title>Captain America Classic Battle Shield – 100% Solid Carbon Steel (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/thor-mjolnir-war-hammer</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%202/1.jpeg</image:loc>
+      <image:title>Hand-Forged Thor Mjolnir War Hammer – Solid Carbon Steel &amp; Hardwood</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-templar-broadsword</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%203/1.jpeg</image:loc>
+      <image:title>Medieval Crusader Knight Templar Broadsword with Scabbard</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-articulated-steel-gauntlets</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%204/1.jpeg</image:loc>
+      <image:title>Medieval Knight Fully Articulated Steel Gauntlets – 16th Century Armor</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/viking-wooden-round-shield-dark-runic</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%205/1.jpeg</image:loc>
+      <image:title>Handmade Viking Wooden Round Shield – Medieval Battle Ready Shield with Dark Norse Runic Design</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/viking-wooden-round-shield-celtic-triquetra</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%206/1.jpeg</image:loc>
+      <image:title>Handmade Viking Wooden Round Shield – Celtic Triquetra &amp; Norse Staves (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/norse-valkyrie-carved-wooden-shield</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%207/1.jpeg</image:loc>
+      <image:title>Hand-Carved Norse Valkyrie Wooden Round Shield with Iron Boss (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/norse-raven-vegvisir-wooden-shield</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%208/1.jpeg</image:loc>
+      <image:title>Norse Raven Vegvisir Round Wooden Shield (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/celtic-knot-dragon-wooden-shield</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%209/1.jpeg</image:loc>
+      <image:title>Celtic Knot Dragon Round Wooden Shield – Black &amp; Gold Inlay (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-round-wooden-shield-iron-boss</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2010/1.jpeg</image:loc>
+      <image:title>Medieval Round Wooden Shield with Heavy Iron Boss (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/desktop-medieval-knight-suit-of-armour</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2011/1.jpg</image:loc>
+      <image:title>Desktop Miniature Medieval Knight Suit of Armour with Halberd &amp; Sword</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/victorian-solid-brass-table-clock-penny</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2012/1.jpg</image:loc>
+      <image:title>Victorian Solid Brass Table Clock with Australian Penny Coin Medallion</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/spartan-greek-corinthian-helmet-stand</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2013/1.jpg</image:loc>
+      <image:title>Hand-Forged Spartan Greek Corinthian Helmet on Solid Hardwood Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/tree-of-life-leather-journal-brass-lock</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2014/1.jpg</image:loc>
+      <image:title>Handcrafted Embossed Tree of Life Buffalo Leather Journal with Brass Lock</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/seven-chakra-embossed-leather-journal</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2015/1.jpg</image:loc>
+      <image:title>Vintage Seven Chakra Embossed Leather Journal with Real Stone Inlays &amp; Lock</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/crusader-knight-great-helmet-brass-cross</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2016/1.jpg</image:loc>
+      <image:title>Medieval Crusader Knight Great Helmet with Solid Brass Cross &amp; Wood Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/maritime-brass-porthole-table-clock</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2017/1.jpg</image:loc>
+      <image:title>Antique Maritime Solid Brass Porthole Table Clock on Swivel Base</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/victorian-brass-walking-stick-cane</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2018/1.jpg</image:loc>
+      <image:title>Victorian Solid Brass Handle Walking Stick Cane – Solid Rosewood Shaft</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/roman-centurion-helmet-red-plume</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2019/1.jpg</image:loc>
+      <image:title>Roman Legionary Centurion Helmet with Royal Red Plume Crest &amp; Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/us-navy-mark-v-diving-helmet-copper-brass</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2020/1.jpg</image:loc>
+      <image:title>US Navy Mark V Replica Deep Sea Diving Helmet – Solid Copper &amp; Brass (18 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-knight-close-helmet-visor</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2021/1.png</image:loc>
+      <image:title>Medieval Knight Close Helmet with Movable Visor &amp; Wood Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/diving-helmet-solid-brass-keyring</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2022/1.jpg</image:loc>
+      <image:title>Diving Helmet Solid Brass Collector Keyring (KC101)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/desktop-diving-helmet-model-brass</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2023/1.jpg</image:loc>
+      <image:title>Vintage US Navy Diving Helmet Desktop Model (8 Inches Solid Brass &amp; Copper)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/diving-helmet-copper-brass-red-patina</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2024/1.jpg</image:loc>
+      <image:title>Vintage US Navy Diving Helmet – Copper &amp; Brass Red Patina Edition</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/brass-sundial-compass-teakwood-box</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2025/1.jpg</image:loc>
+      <image:title>Solid Brass Maritime Pocket Sundial Compass in Carved Teakwood Box</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/antique-finish-us-navy-diving-helmet</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2026/1.jpg</image:loc>
+      <image:title>Antique Finish US Navy Diving Helmet (Burnished Copper &amp; Brass 18 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/solid-brass-brunton-compass-leather-case</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2027/1.jpg</image:loc>
+      <image:title>Solid Brass Pocket Brunton Compass with Hand-Stitched Leather Case</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/solid-brass-pocket-compass-penny-inlay</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2028/1.jpg</image:loc>
+      <image:title>Solid Brass Pocket Compass with Australian Penny Coin Inlay &amp; Hinged Lid</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/norman-viking-spangenhelm-helmet</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2029/1.jpg</image:loc>
+      <image:title>Hand-Forged Norman Viking Spangenhelm Helmet with Nose Guard &amp; Stand</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/maritime-us-navy-mark-v-diver-helmet</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2030/1.jpg</image:loc>
+      <image:title>Maritime US Navy Mark V Solid Brass &amp; Polished Copper Master Diver Helmet</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/antique-brass-push-button-pocket-compass</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2031/1.jpg</image:loc>
+      <image:title>Antique Brass Push-Button Pocket Compass with Solid Brass Chain (P-9.3)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-steel-arm-bracers-vambraces</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2032/1.jpeg</image:loc>
+      <image:title>Medieval Handcrafted 18-Gauge Steel Arm Bracers &amp; Vambraces (Pair)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/handcrafted-steel-shoulder-pauldrons</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2033/1.jpeg</image:loc>
+      <image:title>Handcrafted Articulated Steel Shoulder Pauldrons (18-Gauge Steel Pair)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-steel-greaves-sabatons-leg-armour</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2034/1.jpeg</image:loc>
+      <image:title>16th-Century Articulated Steel Knight Greaves &amp; Sabatons (Leg Armour Pair)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/celtic-fenrir-wolf-viking-wooden-shield</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/All%20Products/product%2035/1.jpeg</image:loc>
+      <image:title>Hand-Carved Celtic Fenrir Wolf Viking Wooden Round Shield (24 Inches)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-gothic-6arm-chandelier</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2036/1.jpeg</image:loc>
+      <image:title>Vintage Gothic Chandelier – 6-Arm Wrought Iron Pendant Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-wrought-iron-wall-sconce-single</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2037/1.jpeg</image:loc>
+      <image:title>Vintage Wrought Iron Wall Sconce – Single Arm Gothic Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-twin-arm-wrought-iron-wall-sconce</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2038/1.jpeg</image:loc>
+      <image:title>Vintage Twin-Arm Wrought Iron Wall Sconce – Gothic Candle Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-3arm-wrought-iron-wall-sconce-candelabra</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2039/1.jpeg</image:loc>
+      <image:title>Vintage 3-Arm Wrought Iron Wall Sconce – Gothic Candelabra Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-8arm-gothic-chandelier-industrial</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2040/1.jpeg</image:loc>
+      <image:title>Vintage 8-Arm Gothic Wrought Iron Chandelier – Industrial Pendant Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-rustic-iron-wall-lantern-sconce</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2041/1.jpeg</image:loc>
+      <image:title>Vintage Rustic Iron Wall Lantern Sconce – Gothic Outdoor Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-gothic-iron-torch-wall-sconce</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2042/1.jpeg</image:loc>
+      <image:title>Vintage Gothic Iron Torch Wall Sconce – Flaming Candle Style</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-5light-wrought-iron-wall-candelabra</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2043/1.jpeg</image:loc>
+      <image:title>Vintage 5-Light Wrought Iron Wall Candelabra – Gothic Feature Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/full-medieval-steel-warrior-armour-suit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2044/1.jpeg</image:loc>
+      <image:title>Full Medieval Steel Warrior Armour Suit – Battle-Ready Knight Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/gothic-black-steel-knight-armour-suit-dark</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2045/1.jpeg</image:loc>
+      <image:title>Gothic Black Steel Knight Armour Suit – Dark Warrior Full Body Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/antique-gold-medieval-ceremonial-armour-suit</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2046/1.jpeg</image:loc>
+      <image:title>Antique Gold Medieval Armour Suit – Ceremonial Knight Plate Armour</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/hand-carved-viking-shield-celtic-knotwork-iron-boss</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Wooden%20Shields/Product%2047/1.jpeg</image:loc>
+      <image:title>Hand-Carved Viking Round Shield – Celtic Knotwork &amp; Iron Boss (24 Inch)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/medieval-chainmail-coif-hauberk-riveted-ring-armour</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2048/1.jpeg</image:loc>
+      <image:title>Medieval Chainmail Coif &amp; Hauberk – Steel Riveted Ring Armour Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/handcrafted-steel-dragon-gauntlets-medieval-fantasy</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Gauntlets/Product%2049/1.jpeg</image:loc>
+      <image:title>Handcrafted Steel Dragon Gauntlets – Medieval Fantasy Knight Gloves</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/polished-medieval-finger-gauntlets-18gauge-steel</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Gauntlets/Product%2050/1.jpeg</image:loc>
+      <image:title>Polished Medieval Finger Gauntlets – 18-Gauge Steel Knight Hand Armour</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/gothic-articulated-steel-armour-suit-full-dark-knight</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2051/1.jpeg</image:loc>
+      <image:title>Gothic Articulated Steel Armour Suit – Full Body Dark Knight Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/witch-king-angmar-full-armour-suit-lotr-dark</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Fantasy%20&amp;%20Gothic%20Armour%20Suit/Product%2052/1.jpeg</image:loc>
+      <image:title>Witch-King of Angmar Full Armour Suit – LOTR Dark Fantasy Steel Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/crusader-knight-plate-armour-suit-red-cross-medieval</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2053/1.jpeg</image:loc>
+      <image:title>Crusader Knight Plate Armour Suit – Red Cross Medieval Steel Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/samurai-inspired-steel-armour-suit-feudal-japanese</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2054/1.jpeg</image:loc>
+      <image:title>Samurai-Inspired Steel Armour Suit – Feudal Japanese Warrior Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/renaissance-tournament-plate-armour-polished-knight</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2055/1.jpeg</image:loc>
+      <image:title>Renaissance Tournament Plate Armour – Polished Steel Knight Display Suit</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/viking-warrior-steel-armour-suit-norse-battle-ready</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2056/1.jpeg</image:loc>
+      <image:title>Viking Warrior Steel Armour Suit – Norse Battle Ready Full Body Set</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/white-knight-steel-armour-suit-paladin-medieval</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2057/1.jpeg</image:loc>
+      <image:title>White Knight Steel Armour Suit – Paladin Medieval Display Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/plain-steel-full-plate-armour-suit-classic-medieval</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2058/1.jpeg</image:loc>
+      <image:title>Plain Steel Full Plate Armour Suit – Classic Medieval Knight Display</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/articulated-medieval-armour-suit-tassets-tournament</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2059/1.jpeg</image:loc>
+      <image:title>Articulated Medieval Armour Suit with Tassets – Tournament Knight Steel</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/blackened-gothic-armour-suit-dark-knight-full-plate</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2060/1.jpeg</image:loc>
+      <image:title>Blackened Gothic Armour Suit – Dark Knight Full Plate Steel Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/maximilian-fluted-steel-armour-suit-16th-century-german</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2061/1.jpeg</image:loc>
+      <image:title>Maximilian Fluted Steel Armour Suit – 16th Century German Knight</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/half-plate-medieval-armour-suit-upper-body-knight</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2062/1.jpeg</image:loc>
+      <image:title>Half Plate Medieval Armour Suit – Upper Body Knight Steel Display</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/ornate-engraved-steel-armour-suit-decorative-collector</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Armour%20&amp;%20Suits/Product%2063/1.jpeg</image:loc>
+      <image:title>Ornate Engraved Steel Armour Suit – Decorative Collector Knight Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/sauron-dark-lord-armour-suit-lotr-gothic-steel</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Fantasy%20&amp;%20Gothic%20Armour%20Suit/Product%2064/1.jpeg</image:loc>
+      <image:title>Sauron Dark Lord Armour Suit – Lord of the Rings Gothic Steel Costume</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/captain-marvel-steel-shield-cinematic-replica</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Cinematic%20Antiques%20&amp;%20Lore/Product%2065/1.jpeg</image:loc>
+      <image:title>Captain Marvel Steel Shield – Cinematic Replica Collector Display Piece</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-medieval-chandelier-4arm-iron-ring</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2066/1.jpeg</image:loc>
+      <image:title>Vintage Medieval Chandelier – 4-Arm Iron Ring Pendant Ceiling Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/rustic-iron-wagon-wheel-chandelier-6arm-farmhouse</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2067/1.jpeg</image:loc>
+      <image:title>Rustic Iron Wagon Wheel Chandelier – 6-Arm Farmhouse Pendant Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-industrial-pipe-wall-sconce-edison-bulb</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2068/1.jpeg</image:loc>
+      <image:title>Vintage Industrial Pipe Wall Sconce – Edison Bulb Iron Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/hand-carved-mahogany-viking-shield-norse-raven</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Wooden%20Shields/Product%2069/1.jpeg</image:loc>
+      <image:title>Hand-Carved Mahogany Hardwood Viking Shield – Norse Raven Design (24 Inch)</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-copper-edison-wall-sconce-antique-filament</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2070/1.jpeg</image:loc>
+      <image:title>Vintage Copper Edison Wall Sconce – Antique Filament Bulb Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-brass-wall-lantern-sconce-antique-outdoor</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Wall%20Lights/Product%2071/1.jpeg</image:loc>
+      <image:title>Vintage Brass Wall Lantern Sconce – Antique Outdoor Indoor Wall Light</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-12arm-iron-chandelier-grand-medieval</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2072/1.jpeg</image:loc>
+      <image:title>Vintage 12-Arm Iron Chandelier – Grand Medieval Wrought Iron Pendant</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/vintage-farmhouse-iron-candle-ring-chandelier-4arm</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Vintage%20Chandeliers/Product%2073/1.jpeg</image:loc>
+      <image:title>Vintage Farmhouse Iron Candle Ring Chandelier – 4-Arm Rustic Pendant</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/product/hand-painted-war-mandala-hardwood-viking-shield-battle</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://azimcrafts.com/All%20categories/Wooden%20Shields/Product%2074/1.jpeg</image:loc>
+      <image:title>Hand-Painted War Mandala Hardwood Viking Shield – Battle Art Round Shield (24 Inch)</image:title>
+    </image:image>
+  </url>
+</urlset>
