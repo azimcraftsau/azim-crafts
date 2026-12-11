@@ -4,8 +4,9 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "prebuild": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs && node scripts/generate-merchant-feed.mjs",
     "generate:sitemap": "node scripts/generate-sitemap.mjs",
+    "generate:feed": "node scripts/generate-merchant-feed.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
