@@ -1,4 +1,14 @@
 // Cloudflare Pages Function: /api/orders (Cloudflare D1 SQL Handler)
+function resolveOrderDate(rawDate, createdAt) {
+  const clean = typeof rawDate === 'string' ? rawDate.trim() : '';
+  if (clean && clean.toLowerCase() !== 'today') {
+    return clean;
+  }
+  const parsed = createdAt ? new Date(createdAt) : new Date();
+  const d = !isNaN(parsed.getTime()) ? parsed : new Date();
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+}
+
 export async function onRequestGet(context) {
   try {
     const { request, env } = context;
@@ -19,12 +29,14 @@ export async function onRequestGet(context) {
       } catch (e) {
         parsedItems = [];
       }
+      const createdAt = r.created_at || r.createdAt || '';
       return {
         ...r,
+        date: resolveOrderDate(r.date, createdAt),
         customerEmail: r.customer_email || r.customerEmail || '',
         shippingAddress: r.shipping_address || r.shippingAddress || '',
         itemsList: parsedItems,
-        createdAt: r.created_at || r.createdAt || '',
+        createdAt,
       };
     };
 
@@ -79,6 +91,8 @@ export async function onRequestPost(context) {
   try {
     const { request, env } = context;
     const o = await request.json();
+    const createdAt = o.createdAt || new Date().toISOString();
+    const resolvedDate = resolveOrderDate(o.date, createdAt);
 
     if (env.DB) {
       await env.DB.prepare(`
@@ -94,7 +108,7 @@ export async function onRequestPost(context) {
         o.shippingAddress || o.shipping_address || '', o.phone || '',
         o.items || '', JSON.stringify(o.itemsList || o.items_list || []),
         o.total || 0, o.status || 'Processing', o.payment || 'Paid', o.tracking || '',
-        o.carrier || 'DHL Express', o.date || 'Today', o.createdAt || new Date().toISOString()
+        o.carrier || 'DHL Express', resolvedDate, createdAt
       ).run();
 
       // Deduct stock quantity and auto-mark sold out if 0
@@ -169,7 +183,7 @@ export async function onRequestPost(context) {
           </td>
           <td style="text-align: right;">
             <span style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; display: block;">Date</span>
-            <strong style="font-size: 13px; color: #1b1a1a;">${o.date || 'Today'}</strong>
+            <strong style="font-size: 13px; color: #1b1a1a;">${resolvedDate}</strong>
           </td>
         </tr>
       </table>

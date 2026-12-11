@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { TrendingUp, ShoppingBag, Package, Clock, ArrowRight, Plus, Tag, Eye } from 'lucide-react';
 import { allProducts } from '../../data/products';
 import { getOrders, getProducts } from '../../lib/cloudflareService';
+import { formatOrderDate } from '../../utils/dateUtils';
 import { getMergedCategories, DEFAULT_CATEGORIES } from './AdminProducts';
 
 const CATEGORY_COLORS = {
@@ -259,7 +260,7 @@ export function AdminDashboard({ onNavigate }) {
                             {order.status}
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-gray-500 text-xs">{order.date}</td>
+                        <td className="px-4 py-3 text-gray-500 text-xs">{formatOrderDate(order)}</td>
                       </tr>
                     );
                   })

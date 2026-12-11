@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, Printer, ShieldCheck, MapPin, Truck, CheckCircle2, Box } from 'lucide-react';
+import { formatOrderDate } from '../../utils/dateUtils';
 
 export function AdminShippingSlipModal({ order, onClose }) {
   if (!order) return null;
@@ -149,7 +150,7 @@ export function AdminShippingSlipModal({ order, onClose }) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs border-y border-neutral-200 py-3 bg-[#fcfaf7]">
             <div>
               <span className="text-[10px] text-neutral-400 uppercase tracking-wider block font-semibold">Order Date</span>
-              <span className="font-bold text-neutral-900">{order.date || 'Today'}</span>
+              <span className="font-bold text-neutral-900">{formatOrderDate(order)}</span>
             </div>
             <div>
               <span className="text-[10px] text-neutral-400 uppercase tracking-wider block font-semibold">Payment Status</span>

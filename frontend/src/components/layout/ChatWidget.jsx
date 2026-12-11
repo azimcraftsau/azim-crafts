@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { allProducts } from '../../data/products';
+import { formatOrderDate } from '../../utils/dateUtils';
 
 // Helper to get or generate persistent Visitor ID
 const getVisitorId = () => {
@@ -333,7 +334,7 @@ export const ChatWidget = () => {
           tracking: found.tracking || 'Pending Live Assignment',
           items: found.items || 'Handcrafted Artisan Collectibles',
           total: found.total || 0,
-          date: found.date || 'Today',
+          date: formatOrderDate(found),
           eta: found.status === 'Delivered' ? 'Delivered' : (found.status === 'Shipped' ? '2 - 3 Business Days' : '3 - 5 Business Days'),
           location: found.status === 'Shipped' ? 'In Transit (Air Cargo Terminal DEL)' : 'Roorkee Artisan Workshop, India',
           destination: found.shippingAddress || found.shipping_address || found.country || 'Australia'

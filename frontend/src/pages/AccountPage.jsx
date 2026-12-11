@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 
 import { signInUser, signUpUser, updateUserAddressInDB, requestPasswordReset, resetPassword, getOrders } from '../lib/cloudflareService';
+import { formatOrderDate } from '../utils/dateUtils';
 import { CustomerOrderTrackingModal } from '../components/modals/CustomerOrderTrackingModal';
 import { COUNTRY_DIAL_CODES, DEFAULT_COUNTRY } from '../data/countryDialCodes';
 
@@ -266,7 +267,7 @@ export const AccountPage = () => {
                             <span className="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full text-[10px] font-bold">{ord.status || 'Processing'}</span>
                           </div>
                           <p className="text-neutral-700 font-medium">{ord.items}</p>
-                          <span className="text-[11px] text-neutral-400 font-medium">Placed on {ord.date || 'Today'}</span>
+                          <span className="text-[11px] text-neutral-400 font-medium">Placed on {formatOrderDate(ord)}</span>
                         </div>
 
                         <div className="flex items-center gap-2.5 sm:self-center">
@@ -413,7 +414,7 @@ export const AccountPage = () => {
                       {selectedOrder.status || 'Processing'}
                     </span>
                   </div>
-                  <p className="text-xs text-neutral-400">Placed on {selectedOrder.date || 'Today'}</p>
+                  <p className="text-xs text-neutral-400">Placed on {formatOrderDate(selectedOrder)}</p>
                 </div>
                 <button
                   onClick={() => setSelectedOrder(null)}

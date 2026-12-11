@@ -4,6 +4,7 @@ import {
   Mail, Phone, MapPin, Calendar, ArrowRight, X, ExternalLink, ShieldCheck, Clock, Loader2
 } from 'lucide-react';
 import { getOrders, getUsersList, getCachedOrders, getCachedCustomers, setCachedCustomers } from '../../lib/cloudflareService';
+import { formatOrderDate } from '../../utils/dateUtils';
 
 export function AdminUsers() {
   const [users, setUsers] = useState(() => getCachedCustomers() || []);
@@ -62,7 +63,7 @@ export function AdminUsers() {
               email: o.customerEmail || o.customer_email,
               phone: o.phone || o.customer_phone || '+61 400 000 000',
               country: o.country || (o.shippingAddress && o.shippingAddress.country) || 'Australia',
-              createdAt: o.date || o.created_at || 'Recent',
+              createdAt: formatOrderDate(o),
               orders: []
             });
           }
@@ -336,7 +337,7 @@ export function AdminUsers() {
                         </div>
                         <p className="text-xs text-gray-600">{ord.items}</p>
                         <div className="flex items-center justify-between text-[11px] text-gray-400 pt-1 border-t border-gray-100">
-                          <span>Date: {ord.date}</span>
+                          <span>Date: {formatOrderDate(ord)}</span>
                           <span>Payment: {ord.payment}</span>
                         </div>
                       </div>

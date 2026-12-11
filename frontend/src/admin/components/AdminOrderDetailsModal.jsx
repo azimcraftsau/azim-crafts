@@ -3,6 +3,7 @@ import {
   X, Printer, MapPin, Truck, ShieldCheck, Mail, Phone, 
   Calendar, CheckCircle2, DollarSign, Package, ExternalLink, Clock, User, ArrowRight
 } from 'lucide-react';
+import { formatOrderDate } from '../../utils/dateUtils';
 
 export function AdminOrderDetailsModal({ order, onClose, onOpenPrint, onOpenEditStatus }) {
   if (!order) return null;
@@ -55,7 +56,7 @@ export function AdminOrderDetailsModal({ order, onClose, onOpenPrint, onOpenEdit
                 </span>
               </div>
               <p className="text-xs text-neutral-400">
-                Order Placed on <strong className="text-neutral-200">{order.date || 'Today'}</strong> &bull; Payment: <span className="text-emerald-400 font-semibold">{order.payment || 'Paid (Verified)'}</span>
+                Order Placed on <strong className="text-neutral-200">{formatOrderDate(order)}</strong> &bull; Payment: <span className="text-emerald-400 font-semibold">{order.payment || 'Paid (Verified)'}</span>
               </p>
             </div>
           </div>

@@ -5,6 +5,7 @@ import {
   Filter, ArrowRight, ShieldCheck, DollarSign, CalendarDays, Trash2, RefreshCw, Printer, Package, Eye
 , Loader2} from 'lucide-react';
 import { getOrders, getCachedOrders, updateOrderStatusInDB, deleteOrderFromDB, clearAllOrdersFromDB } from '../../lib/cloudflareService';
+import { formatOrderDate } from '../../utils/dateUtils';
 import { AdminShippingSlipModal } from '../components/AdminShippingSlipModal';
 import { AdminOrderDetailsModal } from '../components/AdminOrderDetailsModal';
 
@@ -315,7 +316,7 @@ export function AdminOrders() {
       `$${Number(o.total).toFixed(2)}`,
       o.payment,
       o.status,
-      `"${o.date || ''}"`,
+      `"${formatOrderDate(o)}"`,
       `"${o.tracking || ''}"`,
       `"${o.carrier || ''}"`
     ]);
@@ -642,7 +643,7 @@ export function AdminOrders() {
 
                       {/* Date */}
                       <td className="px-5 py-4 text-xs text-gray-500 whitespace-nowrap font-medium">
-                        {o.date || 'Today'}
+                        {formatOrderDate(o)}
                       </td>
 
                       {/* Actions */}
