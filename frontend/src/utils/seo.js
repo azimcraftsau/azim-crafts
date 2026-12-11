@@ -203,6 +203,21 @@ export function updatePageSEO({ currentPage, selectedCategory, quickViewProduct,
     canonical = `${SITE_URL}/account`;
     title = 'Customer Account & Order Tracking | Azim Crafts';
     robots = 'noindex, nofollow';
+  } else if (typeof window !== 'undefined') {
+    const p = window.location.pathname;
+    if (p === '/return-policy' || p === '/refund-policy') {
+      canonical = `${SITE_URL}${p}`;
+      title = 'Return & Refund Policy | Azim Crafts';
+      description = '14-day return and full refund policy for Azim Crafts handcrafted collectibles and heritage decor.';
+    } else if (p === '/shipping-policy') {
+      canonical = `${SITE_URL}/shipping-policy`;
+      title = 'Shipping & Delivery Policy | Azim Crafts';
+      description = 'Free worldwide standard shipping over $100 USD and express DHL/FedEx delivery from Azim Crafts.';
+    } else if (p === '/privacy-policy' || p === '/terms-of-service') {
+      canonical = `${SITE_URL}${p}`;
+      title = 'Privacy Policy & Terms | Azim Crafts';
+      description = 'Privacy policy and terms of service for Azim Crafts online store.';
+    }
   }
 
   document.title = title;

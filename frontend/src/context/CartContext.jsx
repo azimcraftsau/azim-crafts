@@ -271,6 +271,27 @@ export const CartProvider = ({ children }) => {
       } else {
         setCurrentPage('home');
       }
+
+      // 4. Handle Dedicated Policy URLs (required by Google Merchant Center)
+      if (
+        path === '/return-policy' ||
+        path === '/refund-policy' ||
+        hash === '#return-policy' ||
+        hash === '#refund-policy'
+      ) {
+        setPolicyModalTab('refund');
+        setIsPolicyModalOpen(true);
+      } else if (path === '/shipping-policy' || hash === '#shipping-policy') {
+        setPolicyModalTab('shipping');
+        setIsPolicyModalOpen(true);
+      } else if (
+        path === '/privacy-policy' ||
+        path === '/terms-of-service' ||
+        hash === '#privacy-policy'
+      ) {
+        setPolicyModalTab('privacy');
+        setIsPolicyModalOpen(true);
+      }
     };
 
     handleLocationChange();
