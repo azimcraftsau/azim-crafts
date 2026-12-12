@@ -40,7 +40,8 @@ import {
   getCategories, 
   getUsersList, 
   getHeroSlides,
-  getPendingReviewsCount
+  getPendingReviewsCount,
+  getAdminAuthHeaders
 } from '../lib/cloudflareService';
 
 const NAV_ITEMS = [
@@ -203,7 +204,7 @@ export function AdminApp() {
       const [trash, msgs, chats, pendingRev] = await Promise.all([
         getTrashProducts().catch(() => []),
         getMessages().catch(() => []),
-        fetch('/api/chat').then(r => r.json()).catch(() => []),
+        fetch('/api/chat', { headers: getAdminAuthHeaders() }).then(r => r.ok ? r.json() : []).catch(() => []),
         getPendingReviewsCount().catch(() => 0)
       ]);
       setTrashCount(Array.isArray(trash) ? trash.length : 0);

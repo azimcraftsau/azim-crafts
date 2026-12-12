@@ -45,7 +45,7 @@ export const SearchModal = () => {
         p.description?.toLowerCase().includes(query.toLowerCase())
       );
 
-  const quickTags = ['Compass', 'Helmet', 'Walking Stick', 'Leather Journal', 'Globe', 'Armillary', 'Sextant'];
+  const quickTags = ['Compass', 'Helmet', 'Shield', 'Armour', 'Chandelier', 'Gauntlet', 'Mjolnir'];
 
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto">

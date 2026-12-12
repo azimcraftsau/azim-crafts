@@ -308,7 +308,10 @@ export async function updateOrderStatusInDB(orderId, status, tracking = '', carr
   try {
     const res = await fetch('/api/orders', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...getAdminAuthHeaders()
+      },
       body: JSON.stringify({ id: orderId, status, tracking, carrier })
     });
     notifySync('vw_orders_updated');
@@ -321,7 +324,8 @@ export async function updateOrderStatusInDB(orderId, status, tracking = '', carr
 export async function deleteOrderFromDB(orderId) {
   try {
     const res = await fetch(`/api/orders?id=${encodeURIComponent(orderId)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAdminAuthHeaders()
     });
     notifySync('vw_orders_updated');
     if (res.ok) return await res.json();
@@ -333,7 +337,8 @@ export async function deleteOrderFromDB(orderId) {
 export async function clearAllOrdersFromDB() {
   try {
     const res = await fetch('/api/orders?all=true', {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: getAdminAuthHeaders()
     });
     notifySync('vw_orders_updated');
     if (res.ok) return await res.json();
@@ -892,7 +897,7 @@ export async function createAdminUser({ name, email, password, role = 'admin', p
   try {
     const res = await fetch('/api/auth', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({
         action: 'admin_create_user',
         name,
@@ -920,7 +925,7 @@ export async function updateAdminUser({ userId, name, phone, role, newPassword }
   try {
     const res = await fetch('/api/auth', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({
         action: 'admin_update_user',
         userId,
@@ -948,7 +953,7 @@ export async function deleteAdminUser({ userId, targetEmail }) {
   try {
     const res = await fetch('/api/auth', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({
         action: 'admin_delete_user',
         userId,

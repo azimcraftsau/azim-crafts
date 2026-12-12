@@ -24,6 +24,26 @@ function toAbsoluteUrl(p) {
   return `${SITE_URL}${encodeURI(normalized)}`;
 }
 
+async function loadCatalogProducts() {
+  try {
+    const res = await fetch(`https://azimcrafts.com/api/products?_t=${Date.now()}`, {
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data;
+      }
+    }
+  } catch {
+    // Fallback to static catalog when offline
+  }
+  return allProducts;
+}
+
+const catalogProducts = await loadCatalogProducts();
+const activeCategorySet = new Set(catalogProducts.map((p) => p?.category).filter(Boolean));
+
 const urls = [
   { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
   { loc: `${SITE_URL}/products`, changefreq: 'daily', priority: '0.9' },
@@ -32,7 +52,7 @@ const urls = [
 const seenCategories = new Set();
 for (const cat of featuredCategories) {
   const key = cat.id || cat.handle;
-  if (!key || seenCategories.has(key)) continue;
+  if (!key || seenCategories.has(key) || !activeCategorySet.has(key)) continue;
   seenCategories.add(key);
   urls.push({
     loc: `${SITE_URL}/collections/${encodeURIComponent(key)}`,
@@ -44,7 +64,7 @@ for (const cat of featuredCategories) {
 }
 
 const seenProducts = new Set();
-for (const prod of allProducts) {
+for (const prod of catalogProducts) {
   const slug = prod.handle || prod.id;
   if (!slug || seenProducts.has(slug)) continue;
   seenProducts.add(slug);

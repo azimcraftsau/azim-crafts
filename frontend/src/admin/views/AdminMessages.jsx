@@ -6,7 +6,7 @@ import {
   Radio, MessageCircle, ArrowRight, Package, X, Check, Eye
 , Loader2} from 'lucide-react';
 import { allProducts } from '../../data/products';
-import { getMessages, updateMessageStatusInDB, deleteMessageFromDB, getProducts } from '../../lib/cloudflareService';
+import { getMessages, updateMessageStatusInDB, deleteMessageFromDB, getProducts, getAdminAuthHeaders } from '../../lib/cloudflareService';
 
 export const DEFAULT_MESSAGES = [];
 
@@ -191,7 +191,7 @@ export function AdminMessages() {
     // 1. Load Live Chat Threads directly from Cloudflare D1 Database (Zero LocalStorage)
     let threads = [];
     try {
-      const res = await fetch('/api/chat');
+      const res = await fetch('/api/chat', { headers: getAdminAuthHeaders() });
       if (res.ok) {
         const remoteThreads = await res.json();
         if (Array.isArray(remoteThreads)) {
@@ -462,7 +462,7 @@ export function AdminMessages() {
     setMessages(updated);
 
     if (target?.isLiveChat) {
-      fetch('/api/chat?id=' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+      fetch('/api/chat?id=' + encodeURIComponent(id), { method: 'DELETE', headers: getAdminAuthHeaders() }).catch(() => {});
     } else {
       deleteMessageFromDB(id).catch(() => {});
     }

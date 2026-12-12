@@ -303,15 +303,6 @@ export const ChatWidget = () => {
       } catch (err) {}
 
       if (!Array.isArray(allOrders) || allOrders.length === 0) {
-        try {
-          const res = await fetch('/api/orders');
-          if (res.ok) {
-            allOrders = await res.json();
-          }
-        } catch (err) {}
-      }
-
-      if (!Array.isArray(allOrders) || allOrders.length === 0) {
         const saved = localStorage.getItem('vw_admin_orders');
         if (saved) allOrders = JSON.parse(saved);
       }

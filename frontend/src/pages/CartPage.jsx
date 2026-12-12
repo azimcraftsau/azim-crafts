@@ -11,6 +11,7 @@ import { ProductCard } from '../components/product/ProductCard';
 export const CartPage = () => {
   const { 
     cart, 
+    products: liveProducts,
     removeFromCart, 
     updateQuantity, 
     subtotal, 
@@ -49,8 +50,8 @@ export const CartPage = () => {
     navigateTo('checkout');
   };
 
-  // Recommended products for the bottom of the cart
-  const recommended = allProducts.slice(0, 4);
+  // Recommended products for the bottom of the cart (from live D1 catalog)
+  const recommended = (Array.isArray(liveProducts) && liveProducts.length > 0 ? liveProducts : allProducts).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-[#fcfbfa] py-8 md:py-14 font-menu">

@@ -77,6 +77,24 @@ async function hashPasswordPbkdf2(password) {
   return `pbkdf2:${saltHex}:${derivedHex}`;
 }
 
+async function isAdminAuthorized(request, env) {
+  const authHeader = request.headers.get('Authorization') || '';
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 15) return false;
+  if (env.DB) {
+    try {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first();
+      return Boolean(sess);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
@@ -592,6 +610,16 @@ export async function onRequestPost(context) {
       });
     }
 
+
+    // Admin authorization guard for privileged user management actions
+    if (['list_users', 'admin_create_user', 'admin_update_user', 'admin_delete_user'].includes(action)) {
+      if (!(await isAdminAuthorized(request, env))) {
+        return new Response(JSON.stringify({ error: 'Unauthorized. Valid administrator session required.' }), {
+          status: 401,
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+    }
 
     // 8. LIST USERS ACTION (For Admin CRM)
     if (action === 'list_users') {
