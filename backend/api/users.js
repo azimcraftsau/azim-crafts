@@ -9,7 +9,16 @@ export async function onRequestGet(context) {
     }
 
     const authHeader = request.headers.get('Authorization') || '';
-    if (!authHeader || !authHeader.startsWith('Bearer ') || authHeader.length < 15) {
+    const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    let authorized = false;
+    if (token && token.length >= 15) {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first()
+        .catch(() => null);
+      authorized = Boolean(sess);
+    }
+    if (!authorized) {
       return new Response(JSON.stringify({ error: 'Unauthorized. Admin authentication required to view users list.' }), {
         status: 401,
         headers: { 'Content-Type': 'application/json' }

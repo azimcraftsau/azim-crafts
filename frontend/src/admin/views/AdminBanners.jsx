@@ -11,7 +11,8 @@ import {
   saveHeroSlidesToDB, 
   getStoreSettings, 
   saveStoreSettingsToDB,
-  uploadBannerMedia 
+  uploadBannerMedia,
+  getAdminAuthHeaders
 } from '../../lib/cloudflareService';
 
 export const DEFAULT_HERO_SLIDES = [
@@ -395,7 +396,7 @@ export function AdminBanners() {
     if (!window.confirm('Delete this banner slide?')) return;
     const updated = slides.filter(s => s.id !== id);
     saveSlides(updated);
-    fetch('/api/banners?id=' + encodeURIComponent(id), { method: 'DELETE' }).catch(() => {});
+    fetch('/api/banners?id=' + encodeURIComponent(id), { method: 'DELETE', headers: getAdminAuthHeaders() }).catch(() => {});
     setToast('Slide deleted.');
   };
 

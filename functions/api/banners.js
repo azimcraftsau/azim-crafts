@@ -1,3 +1,28 @@
+async function isAdminAuthorized(request, env) {
+  const authHeader = request.headers.get('Authorization') || '';
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 15) return false;
+  if (env.DB) {
+    try {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first();
+      return Boolean(sess);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function unauthorizedResponse(errorMsg = 'Unauthorized. Admin authentication required.') {
+  return new Response(JSON.stringify({ success: false, error: errorMsg }), {
+    status: 401,
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
 function getPosterForVideo(videoPath) {
   if (!videoPath || typeof videoPath !== 'string') return '';
   const match = videoPath.match(/^\/(desktop banner|mobile banner)\/video(\d+)\.mp4/i);
@@ -53,6 +78,9 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
+    if (!(await isAdminAuthorized(request, env))) {
+      return unauthorizedResponse();
+    }
     const body = await request.json();
 
     if (!env.DB) {
@@ -109,6 +137,9 @@ export async function onRequestPut(context) {
 export async function onRequestDelete(context) {
   try {
     const { request, env } = context;
+    if (!(await isAdminAuthorized(request, env))) {
+      return unauthorizedResponse();
+    }
     const url = new URL(request.url);
     const id = url.searchParams.get('id');
 

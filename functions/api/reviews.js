@@ -1,5 +1,30 @@
 // Cloudflare Pages Function: /api/reviews (D1 Reviews CRUD)
 
+async function isAdminAuthorized(request, env) {
+  const authHeader = request.headers.get('Authorization') || '';
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 15) return false;
+  if (env.DB) {
+    try {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first();
+      return Boolean(sess);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
+function unauthorizedResponse(errorMsg = 'Unauthorized. Admin authentication required.') {
+  return new Response(JSON.stringify({ success: false, error: errorMsg }), {
+    status: 401,
+    headers: { 'Content-Type': 'application/json' }
+  });
+}
+
 export async function onRequestGet(context) {
   try {
     const { request, env } = context;
@@ -12,13 +37,17 @@ export async function onRequestGet(context) {
     const url = new URL(request.url);
     const all = url.searchParams.get('all');
     const pendingOnly = url.searchParams.get('pending');
+    const isAdminQuery = pendingOnly === 'true' || all === 'true';
 
-    let sql = 'SELECT * FROM reviews';
+    if (isAdminQuery && !(await isAdminAuthorized(request, env))) {
+      return unauthorizedResponse();
+    }
+
+    let sql = isAdminQuery
+      ? 'SELECT * FROM reviews'
+      : "SELECT id, order_id, customer_name, rating, title, comment, location, status, created_at FROM reviews WHERE status = 'approved'";
     if (pendingOnly === 'true') {
       sql += " WHERE status = 'pending'";
-    } else if (all !== 'true') {
-      // Public: only approved
-      sql += " WHERE status = 'approved'";
     }
     sql += ' ORDER BY created_at DESC';
 
@@ -27,7 +56,9 @@ export async function onRequestGet(context) {
     return new Response(JSON.stringify(results || []), {
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=10, s-maxage=30, stale-while-revalidate=60'
+        'Cache-Control': isAdminQuery
+          ? 'no-cache, no-store, must-revalidate'
+          : 'public, max-age=10, s-maxage=30, stale-while-revalidate=60'
       }
     });
   } catch (err) {
@@ -86,6 +117,9 @@ export async function onRequestPost(context) {
 export async function onRequestPut(context) {
   try {
     const { request, env } = context;
+    if (!(await isAdminAuthorized(request, env))) {
+      return unauthorizedResponse();
+    }
     const { id, status } = await request.json();
 
     if (!id || !status) {
@@ -121,6 +155,9 @@ export async function onRequestPut(context) {
 export async function onRequestDelete(context) {
   try {
     const { request, env } = context;
+    if (!(await isAdminAuthorized(request, env))) {
+      return unauthorizedResponse();
+    }
     const url = new URL(request.url);
     const id = url.searchParams.get('id');
 

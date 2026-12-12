@@ -93,7 +93,7 @@ export async function uploadProductImage(file) {
 
     const res = await fetch('/api/upload', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({
         data: dataUrl,
         name: file.name || 'product_image.jpg',
@@ -124,6 +124,7 @@ export async function uploadProductVideo(file) {
 
     const res = await fetch('/api/upload', {
       method: 'POST',
+      headers: { ...getAdminAuthHeaders() },
       body: formData
     });
 
@@ -157,7 +158,7 @@ export async function uploadBannerMedia(file) {
 
     const res = await fetch('/api/upload', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({
         data: dataUrl,
         name: file.name || 'banner_media.mp4',
@@ -210,7 +211,7 @@ export async function saveProductToDB(product, isNew = false) {
     }
     const res = await fetch('/api/products', {
       method: isNew ? 'POST' : 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify(product)
     });
     notifySync('vw_products_updated');
@@ -228,7 +229,8 @@ export async function deleteProductFromDB(productId) {
       _cachedProducts = _cachedProducts.filter(p => p.id !== productId);
     }
     const res = await fetch(`/api/products?id=${encodeURIComponent(productId)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: { ...getAdminAuthHeaders() }
     });
     notifySync('vw_products_updated');
     notifySync('vw_trash_updated');
@@ -368,7 +370,7 @@ export async function saveCouponToDB(coupon, isNew = false) {
   try {
     const res = await fetch('/api/coupons', {
       method: isNew ? 'POST' : 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify(coupon)
     });
     notifySync('vw_coupons_updated');
@@ -381,7 +383,8 @@ export async function saveCouponToDB(coupon, isNew = false) {
 export async function deleteCouponFromDB(couponId) {
   try {
     const res = await fetch(`/api/coupons?id=${encodeURIComponent(couponId)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: { ...getAdminAuthHeaders() }
     });
     notifySync('vw_coupons_updated');
     if (res.ok) return await res.json();
@@ -419,7 +422,7 @@ export async function saveCategoryToDB(category, isNew = false) {
     }
     const res = await fetch('/api/categories', {
       method: isNew ? 'POST' : 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify(category)
     });
     notifySync('vw_categories_updated');
@@ -438,7 +441,8 @@ export async function deleteCategoryFromDB(key) {
       _cachedProducts = _cachedProducts.filter(p => p.category !== key);
     }
     const res = await fetch(`/api/categories?key=${encodeURIComponent(key)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: { ...getAdminAuthHeaders() }
     });
     notifySync('vw_categories_updated');
     notifySync('vw_products_updated');
@@ -484,7 +488,7 @@ export async function saveHeroSlidesToDB(slides) {
 
     const res = await fetch('/api/banners', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify(slides)
     });
     if (res.ok) return await res.json();
@@ -693,7 +697,7 @@ export async function updateMessageStatusInDB(id, updates) {
   try {
     const res = await fetch('/api/messages', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({ id, ...updates })
     });
     notifySync('vw_messages_updated');
@@ -706,7 +710,8 @@ export async function updateMessageStatusInDB(id, updates) {
 export async function deleteMessageFromDB(id) {
   try {
     const res = await fetch(`/api/messages?id=${encodeURIComponent(id)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: { ...getAdminAuthHeaders() }
     });
     notifySync('vw_messages_updated');
     if (res.ok) return await res.json();
@@ -1044,7 +1049,9 @@ export async function getApprovedReviews() {
 
 export async function getAllReviews() {
   try {
-    const res = await fetch('/api/reviews?all=true');
+    const res = await fetch('/api/reviews?all=true', {
+      headers: { ...getAdminAuthHeaders() }
+    });
     if (res.ok) {
       const data = await res.json();
       return Array.isArray(data) ? data : [];
@@ -1057,7 +1064,9 @@ export async function getAllReviews() {
 
 export async function getPendingReviewsCount() {
   try {
-    const res = await fetch('/api/reviews?pending=true');
+    const res = await fetch('/api/reviews?pending=true', {
+      headers: { ...getAdminAuthHeaders() }
+    });
     if (res.ok) {
       const data = await res.json();
       return Array.isArray(data) ? data.length : 0;
@@ -1087,7 +1096,7 @@ export async function updateReviewStatusInDB(id, status) {
   try {
     const res = await fetch('/api/reviews', {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...getAdminAuthHeaders() },
       body: JSON.stringify({ id, status })
     });
     notifySync('vw_reviews_updated');
@@ -1101,7 +1110,8 @@ export async function updateReviewStatusInDB(id, status) {
 export async function deleteReviewFromDB(id) {
   try {
     const res = await fetch(`/api/reviews?id=${encodeURIComponent(id)}`, {
-      method: 'DELETE'
+      method: 'DELETE',
+      headers: { ...getAdminAuthHeaders() }
     });
     notifySync('vw_reviews_updated');
     if (res.ok) return await res.json();

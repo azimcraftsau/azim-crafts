@@ -1,7 +1,31 @@
 // Cloudflare Pages Function: /api/upload (Cloudflare R2 & Media Storage Handler)
+async function isAdminAuthorized(request, env) {
+  const authHeader = request.headers.get('Authorization') || '';
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 15) return false;
+  if (env.DB) {
+    try {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first();
+      return Boolean(sess);
+    } catch {
+      return false;
+    }
+  }
+  return true;
+}
+
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
+    if (!(await isAdminAuthorized(request, env))) {
+      return new Response(JSON.stringify({ success: false, error: 'Unauthorized. Admin authentication required.' }), {
+        status: 401,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
     const contentType = request.headers.get('content-type') || '';
     
     let fileBuffer = null;

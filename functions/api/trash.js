@@ -1,8 +1,21 @@
 // Cloudflare Pages Function: /api/trash (Cloudflare D1 SQL Handler - Protected Admin Endpoint)
 
-function checkAuth(request) {
+async function checkAuth(request, env) {
   const authHeader = request.headers.get('Authorization') || '';
-  return Boolean(authHeader && authHeader.startsWith('Bearer ') && authHeader.length >= 15);
+  if (!authHeader.startsWith('Bearer ')) return false;
+  const token = authHeader.slice(7).trim();
+  if (!token || token.length < 15) return false;
+  if (env && env.DB) {
+    try {
+      const sess = await env.DB.prepare('SELECT user_id FROM admin_active_sessions WHERE token = ?')
+        .bind(token)
+        .first();
+      return Boolean(sess);
+    } catch {
+      return false;
+    }
+  }
+  return true;
 }
 
 function unauthorizedResponse() {
@@ -15,7 +28,7 @@ function unauthorizedResponse() {
 export async function onRequestGet(context) {
   try {
     const { request, env } = context;
-    if (!checkAuth(request)) {
+    if (!(await checkAuth(request, env))) {
       return unauthorizedResponse();
     }
     if (!env.DB) {
@@ -48,7 +61,7 @@ export async function onRequestGet(context) {
 export async function onRequestPost(context) {
   try {
     const { request, env } = context;
-    if (!checkAuth(request)) {
+    if (!(await checkAuth(request, env))) {
       return unauthorizedResponse();
     }
     const body = await request.json();
@@ -85,7 +98,7 @@ export async function onRequestPost(context) {
 export async function onRequestPut(context) {
   try {
     const { request, env } = context;
-    if (!checkAuth(request)) {
+    if (!(await checkAuth(request, env))) {
       return unauthorizedResponse();
     }
     const { id } = await request.json();
@@ -140,7 +153,7 @@ export async function onRequestPut(context) {
 export async function onRequestDelete(context) {
   try {
     const { request, env } = context;
-    if (!checkAuth(request)) {
+    if (!(await checkAuth(request, env))) {
       return unauthorizedResponse();
     }
     const url = new URL(request.url);
