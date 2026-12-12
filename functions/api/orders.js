@@ -27,6 +27,33 @@ async function isAdminAuthorized(request, env) {
   return true;
 }
 
+function buildCarrierTrackingUrl(carrier, tracking) {
+  const code = (tracking || '').trim();
+  if (!code) return 'https://azimcrafts.com/account';
+  const c = (carrier || '').toLowerCase();
+  const enc = encodeURIComponent(code);
+  if (c.includes('fedex')) return `https://www.fedex.com/fedextrack/?trknbr=${enc}`;
+  if (c.includes('ups')) return `https://www.ups.com/track?tracknum=${enc}`;
+  return `https://www.dhl.com/en/express/tracking.html?AWB=${enc}`;
+}
+
+async function sendResendEmail(resendKey, toEmail, subject, html) {
+  if (!resendKey || !toEmail) return;
+  await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${resendKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: 'Azim Crafts <contact@azimcrafts.com>',
+      to: [toEmail],
+      subject,
+      html
+    })
+  });
+}
+
 export async function onRequestGet(context) {
   try {
     const { request, env } = context;
@@ -178,9 +205,20 @@ export async function onRequestPost(context) {
             </tr>`;
         }).join('');
 
-        const subtotal = Number(o.subtotal || o.total || 0).toFixed(2);
         const discount = Number(o.discountAmount || 0);
+        const shippingFee = Number(o.shippingFee != null ? o.shippingFee : (o.shipping_fee != null ? o.shipping_fee : 0));
+        const subtotalNum = Number(
+          o.subtotal != null
+            ? o.subtotal
+            : Math.max(0, Number(o.total || 0) - shippingFee + discount)
+        );
+        const subtotal = subtotalNum.toFixed(2);
         const total = Number(o.total || 0).toFixed(2);
+        const shippingLabel = o.shippingMethod === 'express'
+          ? 'Worldwide Express Shipping:'
+          : (shippingFee > 0 ? 'Worldwide Standard Shipping:' : 'Worldwide Shipping:');
+        const shippingDisplay = shippingFee > 0 ? `$${shippingFee.toFixed(2)} USD` : 'FREE';
+        const shippingColor = shippingFee > 0 ? '#1b1a1a' : '#15803d';
 
         const emailHtml = `
 <!DOCTYPE html>
@@ -236,8 +274,8 @@ export async function onRequestPost(context) {
             <td style="padding: 4px 0; font-size: 13px; color: #15803d; text-align: right;">-$${discount.toFixed(2)} USD</td>
           </tr>` : ''}
           <tr>
-            <td style="padding: 4px 0; font-size: 13px; color: #666;">Worldwide Express Shipping:</td>
-            <td style="padding: 4px 0; font-size: 13px; color: #15803d; text-align: right; font-weight: 600;">FREE</td>
+            <td style="padding: 4px 0; font-size: 13px; color: #666;">${shippingLabel}</td>
+            <td style="padding: 4px 0; font-size: 13px; color: ${shippingColor}; text-align: right; font-weight: 600;">${shippingDisplay}</td>
           </tr>
           <tr style="border-top: 2px solid #1b1a1a;">
             <td style="padding: 10px 0; font-size: 15px; font-weight: bold; color: #1b1a1a;">Total Paid:</td>
@@ -281,19 +319,12 @@ export async function onRequestPost(context) {
 </body>
 </html>`;
 
-        await fetch('https://api.resend.com/emails', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${resendKey}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            from: 'Azim Crafts <contact@azimcrafts.com>',
-            to: [customerEmail],
-            subject: `Order Confirmed: ${o.id} – Azim Crafts Official Bill`,
-            html: emailHtml
-          })
-        });
+        await sendResendEmail(
+          resendKey,
+          customerEmail,
+          `Order Confirmed: ${o.id} – Azim Crafts Official Bill`,
+          emailHtml
+        );
       } catch (e) {
         console.error('Failed to send order email:', e.message);
       }
@@ -321,14 +352,102 @@ export async function onRequestPut(context) {
     }
     const { id, status, tracking, carrier } = await request.json();
 
+    let prevOrder = null;
     if (env.DB && id) {
+      prevOrder = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first().catch(() => null);
       await env.DB.prepare(`
         UPDATE orders SET status = ?, tracking = ?, carrier = ? WHERE id = ?
       `).bind(status, tracking || '', carrier || 'DHL Express', id).run();
     }
 
-    // Send delivery confirmation email with review link when marked Delivered
-    if (status === 'Delivered' && env.DB && env.RESEND_API_KEY) {
+    const prevStatus = prevOrder?.status || '';
+    const prevTracking = String(prevOrder?.tracking || '').trim();
+    const newTracking = String(tracking || '').trim();
+    const shouldSendShippedEmail =
+      status !== 'Delivered' &&
+      ((newTracking && newTracking !== prevTracking) || (status === 'Shipped' && prevStatus !== 'Shipped'));
+
+    // Send shipping/tracking update email when marked Shipped or when tracking code is added/updated
+    if (shouldSendShippedEmail && env.DB && env.RESEND_API_KEY) {
+      try {
+        const order = (await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(id).first()) || prevOrder;
+        if (order) {
+          const customerEmail = (order.customer_email || '').toLowerCase().trim();
+          const customerName = order.customer || 'Valued Customer';
+          const orderItems = order.items || 'Handcrafted Artisan Collectible';
+          const orderCarrier = carrier || order.carrier || 'DHL Express';
+          const trackingUrl = buildCarrierTrackingUrl(orderCarrier, newTracking);
+
+          if (customerEmail) {
+            const trackingSubject = newTracking
+              ? `Shipped: Your Azim Crafts Order ${id} Tracking #${newTracking}`
+              : `Order Update: Your Azim Crafts Order ${id} Has Shipped!`;
+
+            const shippedHtml = `
+<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
+<body style="margin: 0; padding: 0; background-color: #f7f5f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #1b1a1a;">
+  <div style="max-width: 600px; margin: 30px auto; background-color: #ffffff; border: 1px solid #e7dfd5; border-radius: 8px; overflow: hidden;">
+    <div style="background-color: #1b1a1a; padding: 26px 20px; text-align: center;">
+      <h1 style="margin: 0; color: #ffffff; font-size: 20px; letter-spacing: 3px; text-transform: uppercase;">AZIM CRAFTS</h1>
+      <p style="margin: 4px 0 0; color: #d4a359; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;">Shipment &amp; Tracking Update</p>
+    </div>
+    <div style="padding: 30px 28px;">
+      <table style="width: 100%; border-bottom: 2px solid #1b1a1a; padding-bottom: 12px; margin-bottom: 18px;">
+        <tr>
+          <td>
+            <span style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; display: block;">Order #</span>
+            <strong style="font-size: 17px; color: #1b1a1a;">${id}</strong>
+          </td>
+          <td style="text-align: right;">
+            <span style="font-size: 11px; color: #888; text-transform: uppercase; letter-spacing: 1px; display: block;">Status</span>
+            <strong style="font-size: 13px; color: #b45309;">${status || 'Shipped'}</strong>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: #4a4a4a;">
+        Dear <strong>${customerName}</strong>,<br/>
+        Great news! Your handcrafted order from Azim Crafts is on its way${newTracking ? ' with live courier tracking attached below' : ''}.
+      </p>
+
+      <div style="background-color: #faf8f5; border: 1px solid #ede7df; border-radius: 6px; padding: 16px 20px; margin: 20px 0;">
+        <p style="margin: 0; font-size: 13px; line-height: 1.7; color: #1b1a1a;">
+          <strong>Items:</strong> ${orderItems}<br/>
+          <strong>Carrier:</strong> ${orderCarrier}<br/>
+          ${newTracking ? `<strong>Tracking Number:</strong> <span style="font-family: monospace; font-size: 14px; font-weight: 700; color: #1b1a1a;">${newTracking}</span>` : '<strong>Tracking:</strong> Updating shortly'}
+        </p>
+      </div>
+
+      ${newTracking ? `
+      <div style="text-align: center; margin: 26px 0 18px;">
+        <a href="${trackingUrl}" style="display: inline-block; padding: 14px 36px; background-color: #1b1a1a; color: #ffffff; font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 8px; letter-spacing: 0.8px; text-transform: uppercase;">
+          Track Your Shipment
+        </a>
+      </div>` : ''}
+
+      <p style="margin: 20px 0 0; padding-top: 18px; border-top: 1px solid #ede7df; font-size: 12px; line-height: 1.6; color: #777;">
+        You can also check your live order status anytime at <a href="https://azimcrafts.com/account" style="color: #1b1a1a; font-weight: 600; text-decoration: underline;">azimcrafts.com/account</a> or email <a href="mailto:contact@azimcrafts.com" style="color: #1b1a1a; font-weight: 600; text-decoration: underline;">contact@azimcrafts.com</a>.
+      </p>
+    </div>
+    <div style="background-color: #faf8f5; padding: 16px 28px; text-align: center; border-top: 1px solid #ede7df;">
+      <p style="margin: 0; font-size: 11px; color: #999;">Azim Crafts &bull; Master Artisans &bull; Sydney, Australia &bull; Worldwide Delivery</p>
+    </div>
+  </div>
+</body>
+</html>`;
+
+            await sendResendEmail(env.RESEND_API_KEY, customerEmail, trackingSubject, shippedHtml);
+          }
+        }
+      } catch (shipErr) {
+        console.error('Failed to send shipped tracking email:', shipErr.message);
+      }
+    }
+
+    // Send delivery confirmation email with review link when newly marked Delivered
+    if (status === 'Delivered' && prevStatus !== 'Delivered' && env.DB && env.RESEND_API_KEY) {
       try {
         const { results } = await env.DB.prepare('SELECT * FROM orders WHERE id = ?').bind(id).all();
         const order = results && results[0];
@@ -423,19 +542,12 @@ export async function onRequestPut(context) {
 </body>
 </html>`;
 
-            await fetch('https://api.resend.com/emails', {
-              method: 'POST',
-              headers: {
-                'Authorization': `Bearer ${env.RESEND_API_KEY}`,
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                from: 'Azim Crafts <contact@azimcrafts.com>',
-                to: [customerEmail],
-                subject: `Delivered: Your Azim Crafts Order ${id} Has Arrived! 🌟`,
-                html: emailHtml
-              })
-            });
+            await sendResendEmail(
+              env.RESEND_API_KEY,
+              customerEmail,
+              `Delivered: Your Azim Crafts Order ${id} Has Arrived! 🌟`,
+              emailHtml
+            );
           }
         }
       } catch (emailErr) {
