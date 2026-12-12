@@ -6,13 +6,7 @@ import {
 import { getCoupons, saveCouponToDB, deleteCouponFromDB } from '../../lib/cloudflareService';
 
 export const DEFAULT_COUPONS = [
-  { id: 1, code: 'FIRST15', type: 'percentage', value: 15, description: '15% OFF First Order on Entire Catalog', active: true, uses: 14 },
-  { id: 2, code: 'SPOOKY15', type: 'percentage', value: 15, description: '15% Early Halloween Special Discount', active: true, uses: 8 },
-  { id: 3, code: 'VIKING20', type: 'percentage', value: 20, description: '20% OFF Viking Shields & Medieval Lore', active: true, uses: 15 },
-  { id: 4, code: 'JOURNAL25', type: 'fixed', value: 25, description: '$25 OFF Handmade Leather Journals Collection', active: true, uses: 5 },
-  { id: 5, code: 'VALENTINES10', type: 'percentage', value: 10, description: '10% OFF Special Gift Season', active: true, uses: 9 },
-  { id: 6, code: 'VTM10', type: 'percentage', value: 10, description: '10% OFF Welcome Offer (Newsletter Signup)', active: true, uses: 22 },
-  { id: 7, code: 'MARITIMEFREE', type: 'fixed', value: 44, description: 'Free Compass with Sextant (Inactive Offer)', active: false, uses: 2 },
+  { id: 1, code: 'FIRST15', type: 'percentage', value: 15, description: '15% OFF First Order on Entire Catalog', active: true, uses: 0 },
 ];
 
 const EMPTY = { code: '', type: 'percentage', value: '', description: '', active: true, uses: 0 };
@@ -183,7 +177,7 @@ export function AdminCoupons() {
     setLoading(true);
     try {
       const data = await getCoupons();
-      if (Array.isArray(data) && data.length > 0) {
+      if (Array.isArray(data)) {
         setCoupons(data);
         setLoading(false);
         return;

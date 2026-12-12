@@ -594,10 +594,6 @@ export const CartProvider = ({ children }) => {
     
     const list = couponsList.length > 0 ? couponsList : [
       { code: 'FIRST15', type: 'percentage', value: 15, description: '15% OFF First Order', active: true },
-      { code: 'SPOOKY15', type: 'percentage', value: 15, description: '15% Halloween Special', active: true },
-      { code: 'VIKING20', type: 'percentage', value: 20, description: '20% OFF Viking Shields', active: true },
-      { code: 'JOURNAL25', type: 'fixed', value: 25, description: '$25 OFF Leather Journals', active: true },
-      { code: 'VTM10', type: 'percentage', value: 10, description: '10% OFF Storewide', active: true },
     ];
 
     const matched = list.find(c => c.code.toUpperCase() === upper);

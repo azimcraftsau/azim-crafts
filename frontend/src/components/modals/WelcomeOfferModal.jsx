@@ -1,13 +1,11 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { X, Sparkles, Copy, Check, ArrowRight, ShieldCheck, Tag, Clock } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Sparkles, Copy, Check, ShieldCheck, Tag, Clock } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 
 export const WelcomeOfferModal = () => {
-  const { showToast, applyCouponCode, user } = useCart();
+  const { applyCouponCode, user } = useCart();
   const [isOpen, setIsOpen] = useState(false);
-  const [currentOfferIndex, setCurrentOfferIndex] = useState(0);
   const [isCopied, setIsCopied] = useState(false);
-  const intervalRef = useRef(null);
 
   const offers = [
     {
@@ -21,36 +19,8 @@ export const WelcomeOfferModal = () => {
       image: '/All categories/All Products/product 4/1.jpeg',
       imageTitle: 'Battle-Ready\nArmour Guard',
       imageBadge: '15% OFF STOREWIDE',
-      targetSection: 'featured-leather-journals',
+      targetSection: 'categories-section',
       ctaText: 'CLAIM 15% OFF & SHOP ALL ITEMS →'
-    },
-    {
-      id: 'viking20',
-      code: 'VIKING20',
-      discountTag: '20% OFF',
-      badgeText: 'FLASH REENACTMENT SALE',
-      badgeColor: 'bg-red-50 text-red-900 border-red-200',
-      headline: '20% OFF BATTLE-READY\nVIKING SHIELDS & WEAPONS',
-      subtitle: 'Unlock an instant 20% discount on 18-gauge steel Viking round shields, Thor Mjolnir hammers & Crusader broadswords.',
-      image: '/All categories/All Products/product 1/1.jpeg',
-      imageTitle: 'Authentic Viking\nRound Shields',
-      imageBadge: '20% FLASH DISCOUNT',
-      targetSection: 'warriors-section',
-      ctaText: 'UNLOCK 20% OFF SHIELDS →'
-    },
-    {
-      id: 'journal25',
-      code: 'JOURNAL25',
-      discountTag: '$25 OFF',
-      badgeText: 'ARTISAN LEATHER SPECIAL',
-      badgeColor: 'bg-amber-50 text-amber-900 border-amber-200',
-      headline: '$25 OFF EMBOSSED\nGENUINE LEATHER JOURNALS',
-      subtitle: 'Get $25 OFF our hand-bound buffalo leather grimoires & diaries featuring handmade deckle-edge cotton parchment.',
-      image: '/All categories/All Products/product 10/1.jpeg',
-      imageTitle: 'Handmade Embossed\nLeather Diaries',
-      imageBadge: '$25 OFF CRAFTS',
-      targetSection: 'featured-leather-journals',
-      ctaText: 'GET $25 OFF LEATHER JOURNALS →'
     }
   ];
 
@@ -141,7 +111,7 @@ export const WelcomeOfferModal = () => {
     }
   }, [isOpen]);
 
-  const activeOffer = offers[currentOfferIndex];
+  const activeOffer = offers[0];
 
   const handleClose = () => {
     setIsOpen(false);
