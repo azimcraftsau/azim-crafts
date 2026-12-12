@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { useCart } from '../../context/CartContext';
 import { signInUser, signUpUser } from '../../lib/cloudflareService';
-import { COUNTRY_DIAL_CODES, DEFAULT_COUNTRY } from '../../data/countryDialCodes';
-import { X, Lock, Mail, User, Phone, ArrowRight, ShieldCheck, Eye, EyeOff, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
+import { X, Lock, Mail, User, ArrowRight, ShieldCheck, Eye, EyeOff, Sparkles, CheckCircle2, AlertCircle } from 'lucide-react';
 
 export const AuthModal = () => {
   const { isAuthModalOpen, setIsAuthModalOpen, loginUser, showToast, authRedirectAction, setAuthRedirectAction, navigateTo } = useCart();
@@ -19,8 +18,6 @@ export const AuthModal = () => {
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [regEmail, setRegEmail] = useState('');
-  const [regPhone, setRegPhone] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState(DEFAULT_COUNTRY);
   const [regPassword, setRegPassword] = useState('');
   const [showRegPass, setShowRegPass] = useState(false);
 
@@ -67,8 +64,7 @@ export const AuthModal = () => {
     }
     setIsLoading(true);
     const fullName = `${firstName} ${lastName}`.trim();
-    const formattedPhone = regPhone ? `${selectedCountry.dial} ${regPhone.trim()}` : '';
-    const res = await signUpUser(fullName, regEmail, regPassword, formattedPhone, selectedCountry.name);
+    const res = await signUpUser(fullName, regEmail, regPassword);
     setIsLoading(false);
     if (res.success && res.user) {
       showToast(`Account created! Welcome, ${fullName}! Proceeding to checkout...`);
@@ -270,41 +266,6 @@ export const AuthModal = () => {
                   onChange={(e) => setRegEmail(e.target.value)}
                   className="w-full px-3 py-2 text-xs border border-neutral-300 rounded-xl focus:ring-2 focus:ring-[#c8924b] outline-none"
                 />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                  Mobile Number (Nationality &amp; STD Code)
-                </label>
-                <div className="flex rounded-xl border border-neutral-300 focus-within:ring-2 focus-within:ring-[#c8924b] overflow-hidden bg-white">
-                  <div className="relative flex items-center bg-neutral-100 border-r border-neutral-300 shrink-0">
-                    <select
-                      value={selectedCountry.code}
-                      onChange={(e) => {
-                        const found = COUNTRY_DIAL_CODES.find(c => c.code === e.target.value);
-                        if (found) setSelectedCountry(found);
-                      }}
-                      className="h-full py-2 pl-2.5 pr-6 text-xs bg-transparent border-0 outline-none appearance-none cursor-pointer font-medium text-neutral-800"
-                      aria-label="Country Dial Code"
-                    >
-                      {COUNTRY_DIAL_CODES.map(c => (
-                        <option key={c.code} value={c.code} className="bg-white text-neutral-900">
-                          {c.flag} {c.dial} ({c.name})
-                        </option>
-                      ))}
-                    </select>
-                    <div className="pointer-events-none absolute right-1.5 text-neutral-500 text-[9px]">
-                      ▼
-                    </div>
-                  </div>
-                  <input
-                    type="tel"
-                    placeholder="Phone number"
-                    value={regPhone}
-                    onChange={(e) => setRegPhone(e.target.value)}
-                    className="w-full px-3 py-2 text-xs border-0 focus:outline-none bg-white"
-                  />
-                </div>
               </div>
 
               <div>

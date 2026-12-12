@@ -8,7 +8,6 @@ import {
 import { signInUser, signUpUser, updateUserAddressInDB, requestPasswordReset, resetPassword, getOrders } from '../lib/cloudflareService';
 import { formatOrderDate } from '../utils/dateUtils';
 import { CustomerOrderTrackingModal } from '../components/modals/CustomerOrderTrackingModal';
-import { COUNTRY_DIAL_CODES, DEFAULT_COUNTRY } from '../data/countryDialCodes';
 
 export const AccountPage = () => {
   const { user, loginUser, logoutUser, navigateTo, showToast } = useCart();
@@ -27,12 +26,10 @@ export const AccountPage = () => {
   const [loginPassword, setLoginPassword] = useState('');
   const [showLoginPassword, setShowLoginPassword] = useState(false);
 
-  // Register Form States (First Name, Last Name, Email, Phone, Country Dial Code, Password)
+  // Register Form States (First Name, Last Name, Email, Password)
   const [regFirstName, setRegFirstName] = useState('');
   const [regLastName, setRegLastName] = useState('');
   const [regEmail, setRegEmail] = useState('');
-  const [regPhone, setRegPhone] = useState('');
-  const [selectedCountry, setSelectedCountry] = useState(DEFAULT_COUNTRY);
   const [regPassword, setRegPassword] = useState('');
   const [showRegPassword, setShowRegPassword] = useState(false);
 
@@ -145,8 +142,7 @@ export const AccountPage = () => {
     }
     setIsLoading(true);
     const fullName = `${regFirstName} ${regLastName}`.trim();
-    const formattedPhone = regPhone ? `${selectedCountry.dial} ${regPhone.trim()}` : '';
-    const res = await signUpUser(fullName, regEmail, regPassword, formattedPhone, selectedCountry.name);
+    const res = await signUpUser(fullName, regEmail, regPassword);
     setIsLoading(false);
     if (res.success && res.user) {
       loginUser(res.user.email, res.user.name);
@@ -743,38 +739,6 @@ export const AccountPage = () => {
                   onChange={(e) => setRegEmail(e.target.value)}
                   className="w-full px-4 py-3 text-xs md:text-sm border border-neutral-300 rounded-md focus:outline-none focus:ring-1 focus:ring-black focus:border-black bg-white"
                 />
-              </div>
-
-              <div>
-                <div className="flex rounded-md border border-neutral-300 focus-within:ring-1 focus-within:ring-black focus-within:border-black overflow-hidden bg-white">
-                  <div className="relative flex items-center bg-neutral-100 border-r border-neutral-300 shrink-0">
-                    <select
-                      value={selectedCountry.code}
-                      onChange={(e) => {
-                        const found = COUNTRY_DIAL_CODES.find(c => c.code === e.target.value);
-                        if (found) setSelectedCountry(found);
-                      }}
-                      className="h-full py-3 pl-3 pr-7 text-xs md:text-sm bg-transparent border-0 outline-none appearance-none cursor-pointer font-medium text-neutral-800"
-                      aria-label="Country Dial Code"
-                    >
-                      {COUNTRY_DIAL_CODES.map(c => (
-                        <option key={c.code} value={c.code} className="bg-white text-neutral-900">
-                          {c.flag} {c.dial} ({c.name})
-                        </option>
-                      ))}
-                    </select>
-                    <div className="pointer-events-none absolute right-2 text-neutral-500 text-[10px]">
-                      ▼
-                    </div>
-                  </div>
-                  <input
-                    type="tel"
-                    placeholder="Phone number"
-                    value={regPhone}
-                    onChange={(e) => setRegPhone(e.target.value)}
-                    className="w-full px-4 py-3 text-xs md:text-sm border-0 focus:outline-none bg-white"
-                  />
-                </div>
               </div>
 
               <div>
