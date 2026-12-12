@@ -121,31 +121,60 @@ export async function onRequestPost(context) {
         });
       }
 
-      // Check if user already exists
-      const existing = await env.DB.prepare('SELECT id FROM users WHERE email = ?').bind(email.toLowerCase().trim()).first();
-      if (existing) {
-        return new Response(JSON.stringify({ error: 'This email is already registered. Please log in.' }), {
-          status: 409,
+      const cleanEmail = email.toLowerCase().trim();
+      const emailDomain = cleanEmail.split('@')[1] || '';
+      const BLOCKED_DISPOSABLE_DOMAINS = new Set([
+        'mx-mailsrv.com', 'mailinator.com', 'tempmail.com', 'guerrillamail.com',
+        '10minutemail.com', 'yopmail.com', 'trashmail.com', 'throwawaymail.com', 'fakeinbox.com'
+      ]);
+      if (BLOCKED_DISPOSABLE_DOMAINS.has(emailDomain)) {
+        return new Response(JSON.stringify({ error: 'Please use a permanent personal or business email address.' }), {
+          status: 400,
           headers: { 'Content-Type': 'application/json' }
         });
       }
 
       const { country } = body;
-      const userId = `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       const hashedPw = await hashPassword(password);
+
+      // Check if user already exists (allow claiming guest checkout record with empty password)
+      const existing = await env.DB.prepare('SELECT id, password FROM users WHERE LOWER(email) = LOWER(?)').bind(cleanEmail).first();
+      if (existing) {
+        if (existing.password && existing.password.trim() !== '') {
+          return new Response(JSON.stringify({ error: 'This email is already registered. Please log in.' }), {
+            status: 409,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+        await env.DB.prepare(
+          'UPDATE users SET name = ?, password = ?, phone = ?, country = ? WHERE id = ?'
+        ).bind(name.trim(), hashedPw, phone || '', country || 'Australia', existing.id).run().catch(async () => {
+          await env.DB.prepare(
+            'UPDATE users SET name = ?, password = ?, phone = ? WHERE id = ?'
+          ).bind(name.trim(), hashedPw, phone || '', existing.id).run();
+        });
+        return new Response(JSON.stringify({
+          success: true,
+          user: { id: existing.id, name: name.trim(), email: cleanEmail, phone: phone || '', country: country || 'Australia' }
+        }), {
+          headers: { 'Content-Type': 'application/json' }
+        });
+      }
+
+      const userId = `usr_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
       await env.DB.prepare(`
         INSERT INTO users (id, name, email, password, phone, country, role, addresses)
         VALUES (?, ?, ?, ?, ?, ?, 'customer', '[]')
-      `).bind(userId, name, email.toLowerCase().trim(), hashedPw, phone || '', country || 'Australia').run().catch(async () => {
+      `).bind(userId, name.trim(), cleanEmail, hashedPw, phone || '', country || 'Australia').run().catch(async () => {
         await env.DB.prepare(`
           INSERT INTO users (id, name, email, password, phone, role, addresses)
           VALUES (?, ?, ?, ?, ?, 'customer', '[]')
-        `).bind(userId, name, email.toLowerCase().trim(), hashedPw, phone || '').run();
+        `).bind(userId, name.trim(), cleanEmail, hashedPw, phone || '').run();
       });
 
       return new Response(JSON.stringify({
         success: true,
-        user: { id: userId, name, email: email.toLowerCase().trim(), phone: phone || '', country: country || 'Australia' }
+        user: { id: userId, name: name.trim(), email: cleanEmail, phone: phone || '', country: country || 'Australia' }
       }), {
         headers: { 'Content-Type': 'application/json' }
       });

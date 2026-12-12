@@ -57,35 +57,16 @@ export const AccountPage = () => {
   const [isLoading, setIsLoading] = useState(false);
 
   const fetchUserOrders = async () => {
-    if (!user?.email) return;
+    const userEmail = (user?.email || '').toLowerCase().trim();
+    if (!userEmail) return;
     try {
-      const res = await fetch('/api/orders');
-      if (res.ok) {
-        const orders = await res.json();
-        if (Array.isArray(orders)) {
-          const userOnly = orders.filter(o => {
-            const oEmail = (o.customerEmail || o.customer_email || '').toLowerCase().trim();
-            const uEmail = (user.email || '').toLowerCase().trim();
-            const oCust = (o.customer || '').toLowerCase().trim();
-            const uName = (user.name || '').toLowerCase().trim();
-            return (oEmail && oEmail === uEmail) || (oCust && uName && oCust === uName);
-          });
-          setUserOrders(userOnly);
-          return;
-        }
-      }
-    } catch (e) {}
-
-    try {
-      const userEmail = (user?.email || '').toLowerCase().trim();
       const remote = await getOrders(userEmail);
       if (Array.isArray(remote)) {
         const userOnly = remote.filter(o => {
           const oEmail = (o.customerEmail || o.customer_email || '').toLowerCase().trim();
-          const uEmail = userEmail;
           const oCust = (o.customer || '').toLowerCase().trim();
-          const uName = (user.name || '').toLowerCase().trim();
-          return (oEmail && oEmail === uEmail) || (oCust && uName && oCust === uName);
+          const uName = (user?.name || '').toLowerCase().trim();
+          return (oEmail && oEmail === userEmail) || (oCust && uName && oCust === uName);
         });
         setUserOrders(userOnly);
       }

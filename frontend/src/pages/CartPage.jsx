@@ -46,7 +46,7 @@ export const CartPage = () => {
   };
 
   const handleProceedClick = () => {
-    requireAuth(() => navigateTo('checkout'));
+    navigateTo('checkout');
   };
 
   // Recommended products for the bottom of the cart

@@ -6,7 +6,16 @@ import { trackAddToCart, trackRemoveFromCart } from '../utils/analytics';
 const CartContext = createContext();
 
 export const CartProvider = ({ children }) => {
-  const [products, setProducts] = useState(allProducts);
+  const [products, setProducts] = useState(() => {
+    try {
+      const cached = localStorage.getItem('vw_live_products_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
+    } catch {}
+    return allProducts;
+  });
   const [couponsList, setCouponsList] = useState([]);
   const [categoriesList, setCategoriesList] = useState([]);
   const [freeShippingThreshold, setFreeShippingThreshold] = useState(100);
@@ -27,16 +36,32 @@ export const CartProvider = ({ children }) => {
 
   useEffect(() => {
     let isMounted = true;
+    let lastFocusRefresh = 0;
 
     const refreshProducts = async () => {
       try {
         const data = await getProducts();
         if (isMounted && Array.isArray(data) && data.length > 0) {
           setProducts(data);
+          try {
+            localStorage.setItem('vw_live_products_v1', JSON.stringify(data));
+          } catch {}
           setQuickViewProductState(current => {
-            if (!current) return null;
-            const updated = data.find(p => p.id === current.id);
-            return updated ? { ...current, ...updated } : current;
+            if (current) {
+              const updated = data.find(p => p.id === current.id);
+              return updated ? { ...current, ...updated } : current;
+            }
+            const path = window.location.pathname;
+            const hash = window.location.hash;
+            if (hash.startsWith('#product-')) {
+              const prodId = hash.replace('#product-', '');
+              return data.find(p => String(p.id) === String(prodId)) || null;
+            }
+            if (path.startsWith('/product/') && !hash) {
+              const slug = decodeURIComponent(path.replace(/^\/product\//, '').replace(/\/$/, ''));
+              return data.find(p => p.handle === slug || String(p.id) === slug) || null;
+            }
+            return null;
           });
         }
       } catch (err) {
@@ -70,6 +95,15 @@ export const CartProvider = ({ children }) => {
       } catch {}
     };
 
+    const handleFocusRefresh = () => {
+      const now = Date.now();
+      if (now - lastFocusRefresh < 60000) return;
+      lastFocusRefresh = now;
+      refreshProducts();
+      refreshSettings();
+      refreshCategories();
+    };
+
     refreshProducts();
     refreshCoupons();
     refreshSettings();
@@ -80,9 +114,7 @@ export const CartProvider = ({ children }) => {
     window.addEventListener('vw_shipping_updated', refreshSettings);
     window.addEventListener('vw_settings_updated', refreshSettings);
     window.addEventListener('vw_categories_updated', refreshCategories);
-    window.addEventListener('focus', refreshProducts);
-    window.addEventListener('focus', refreshSettings);
-    window.addEventListener('focus', refreshCategories);
+    window.addEventListener('focus', handleFocusRefresh);
 
     return () => {
       isMounted = false;
@@ -91,9 +123,7 @@ export const CartProvider = ({ children }) => {
       window.removeEventListener('vw_shipping_updated', refreshSettings);
       window.removeEventListener('vw_settings_updated', refreshSettings);
       window.removeEventListener('vw_categories_updated', refreshCategories);
-      window.removeEventListener('focus', refreshProducts);
-      window.removeEventListener('focus', refreshSettings);
-      window.removeEventListener('focus', refreshCategories);
+      window.removeEventListener('focus', handleFocusRefresh);
     };
   }, []);
 
@@ -438,7 +468,8 @@ export const CartProvider = ({ children }) => {
     showToast('Logged out successfully.');
   };
 
-  const addToCart = (product, quantity = 1, selectedSize = null, customEngraving = '') => {
+  const addToCart = (product, quantity = 1, selectedSize = null, customEngraving = '', options = {}) => {
+    const { openCart = true } = options || {};
     const stockQty = product.stockQuantity !== undefined 
       ? Number(product.stockQuantity) 
       : (product.stock_quantity !== undefined ? Number(product.stock_quantity) : 10);
@@ -479,7 +510,9 @@ export const CartProvider = ({ children }) => {
     const sizeMsg = effectiveSize ? ` (Size: ${effectiveSize})` : '';
     const engMsg = cleanEngraving ? ` [Engraved: "${cleanEngraving}"]` : '';
     showToast(`Added "${product.title}"${sizeMsg}${engMsg} to cart! 🛍️`);
-    setIsCartOpen(true);
+    if (openCart) {
+      setIsCartOpen(true);
+    }
 
     if (typeof window !== 'undefined' && typeof window.fbq === 'function') {
       try {

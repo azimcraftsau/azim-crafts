@@ -17,10 +17,10 @@ export const isGibberish = (str) => {
   ];
   if (dummyWords.includes(s)) return true;
   
-  // Consonant clusters with no vowels in words longer than 4 chars (e.g. "ghjkl", "sdfg")
+  // Consonant clusters with no vowels in pure ASCII words >= 5 chars (e.g. "ghjkl", "sdfg")
   const tokens = s.split(/\s+/);
   for (const t of tokens) {
-    if (t.length >= 5 && !/[aeiouy0-9]/.test(t)) return true;
+    if (/^[a-z]{5,}$/.test(t) && !/[aeiouy]/.test(t)) return true;
   }
   
   return false;
@@ -107,39 +107,35 @@ export const validatePostalCode = (postalCode, country) => {
 export const validateCheckoutAddress = (data) => {
   const errors = {};
 
-  // 1. Email or Phone
+  // 1. Contact Email Address (mandatory for order receipt & live tracking)
   const emailOrPhone = (data.emailOrPhone || '').trim();
   if (!emailOrPhone) {
-    errors.emailOrPhone = 'Email or mobile number is required.';
-  } else if (emailOrPhone.includes('@')) {
+    errors.emailOrPhone = 'Email address is required for your order receipt & tracking.';
+  } else {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!emailRegex.test(emailOrPhone) || isGibberish(emailOrPhone.split('@')[0])) {
       errors.emailOrPhone = 'Please enter a valid email address (e.g. name@example.com).';
     }
-  } else {
-    const digitsOnly = emailOrPhone.replace(/\D/g, '');
-    if (digitsOnly.length < 8) {
-      errors.emailOrPhone = 'Please enter a valid mobile number (at least 8 digits) or email.';
-    }
   }
 
-  // 2. First Name
+  // 2. First Name (supports international letters and apostrophes)
+  const namePattern = /^[\p{L}\s'\u2019-]+$/u;
   const firstName = (data.firstName || '').trim();
   if (!firstName) {
     errors.firstName = 'First name is required.';
   } else if (firstName.length < 2) {
     errors.firstName = 'First name must be at least 2 characters.';
-  } else if (!/^[a-zA-Z\s'-]+$/.test(firstName) || isGibberish(firstName)) {
+  } else if (!namePattern.test(firstName) || isGibberish(firstName)) {
     errors.firstName = 'Please enter a genuine first name without numbers or symbols.';
   }
 
-  // 3. Last Name
+  // 3. Last Name (supports international letters and apostrophes)
   const lastName = (data.lastName || '').trim();
   if (!lastName) {
     errors.lastName = 'Last name is required.';
   } else if (lastName.length < 2) {
     errors.lastName = 'Last name must be at least 2 characters.';
-  } else if (!/^[a-zA-Z\s'-]+$/.test(lastName) || isGibberish(lastName)) {
+  } else if (!namePattern.test(lastName) || isGibberish(lastName)) {
     errors.lastName = 'Please enter a genuine last name without numbers or symbols.';
   }
 

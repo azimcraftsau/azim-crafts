@@ -16,11 +16,6 @@ export async function onRequestGet(context) {
       });
     }
 
-    // Auto-ensure is_resolved and metadata column exists in messages table
-    try {
-      await env.DB.prepare('ALTER TABLE messages ADD COLUMN is_resolved INTEGER DEFAULT 0').run();
-    } catch (e) {}
-
     const { results } = await env.DB.prepare(
       'SELECT * FROM messages ORDER BY id DESC'
     ).all();
@@ -52,11 +47,6 @@ export async function onRequestPost(context) {
     const m = await request.json();
 
     if (env.DB) {
-      // Auto-ensure is_resolved column exists
-      try {
-        await env.DB.prepare('ALTER TABLE messages ADD COLUMN is_resolved INTEGER DEFAULT 0').run();
-      } catch (e) {}
-
       await env.DB.prepare(`
         INSERT OR REPLACE INTO messages (
           id, name, email, subject, message, date, is_read, is_replied, priority, reply_text, is_resolved

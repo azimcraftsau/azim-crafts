@@ -1,7 +1,12 @@
 // Cloudflare Pages Function: /api/settings (Cloudflare D1 SQL Handler)
 export async function onRequestGet(context) {
   try {
-    const { env } = context;
+    const { request, env } = context;
+    const url = new URL(request.url);
+    const cacheControl = url.searchParams.has('_t') || url.searchParams.has('fresh')
+      ? 'no-store'
+      : 'public, max-age=30, s-maxage=60, stale-while-revalidate=300';
+
     if (!env.DB) {
       return new Response(JSON.stringify({
         announcementText: 'Free Worldwide Shipping Over $100 USD • Express Courier Available',
@@ -12,7 +17,7 @@ export async function onRequestGet(context) {
         whatsappNumber: '+61 483 172 489',
         storeAddress: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
       }), {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
     }
 
@@ -30,7 +35,7 @@ export async function onRequestGet(context) {
         whatsappNumber: '+61 483 172 489',
         storeAddress: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
       }), {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
     }
 
@@ -43,7 +48,7 @@ export async function onRequestGet(context) {
       whatsappNumber: result.whatsapp_number || '+61 483 172 489',
       storeAddress: result.store_address || 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
     }), {
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
     });
   } catch (err) {
     return new Response(JSON.stringify({ error: err.message }), {

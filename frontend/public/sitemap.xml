@@ -3,19 +3,19 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://azimcrafts.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://azimcrafts.com/products</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/vintage-armour</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/wooden-shields</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/vintage-wall-lights</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/vintage-chandeliers</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/cinematic-antiques</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/fantasy-gothic-armour</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/medieval-helmets</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/diving-helmets</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/vintage-gauntlets</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -105,7 +105,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/vintage-compasses</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -115,7 +115,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/table-clocks</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -125,7 +125,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/leather-journals</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -135,7 +135,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/collections/walking-sticks</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
     <image:image>
@@ -145,7 +145,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/captain-america-classic-battle-shield</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -155,7 +155,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/thor-mjolnir-war-hammer</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -165,7 +165,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-templar-broadsword</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -175,7 +175,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-articulated-steel-gauntlets</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -185,7 +185,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/viking-wooden-round-shield-dark-runic</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -195,7 +195,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/viking-wooden-round-shield-celtic-triquetra</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -205,7 +205,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/norse-valkyrie-carved-wooden-shield</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -215,7 +215,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/norse-raven-vegvisir-wooden-shield</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -225,7 +225,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/celtic-knot-dragon-wooden-shield</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -235,7 +235,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-round-wooden-shield-iron-boss</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -245,7 +245,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/desktop-medieval-knight-suit-of-armour</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -255,7 +255,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/victorian-solid-brass-table-clock-penny</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -265,7 +265,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/spartan-greek-corinthian-helmet-stand</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -275,7 +275,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/tree-of-life-leather-journal-brass-lock</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -285,7 +285,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/seven-chakra-embossed-leather-journal</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -295,7 +295,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/crusader-knight-great-helmet-brass-cross</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -305,7 +305,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/maritime-brass-porthole-table-clock</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -315,7 +315,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/victorian-brass-walking-stick-cane</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -325,7 +325,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/roman-centurion-helmet-red-plume</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -335,7 +335,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/us-navy-mark-v-diving-helmet-copper-brass</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -345,7 +345,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-knight-close-helmet-visor</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -355,7 +355,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/diving-helmet-solid-brass-keyring</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -365,7 +365,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/desktop-diving-helmet-model-brass</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -375,7 +375,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/diving-helmet-copper-brass-red-patina</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -385,7 +385,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/brass-sundial-compass-teakwood-box</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -395,7 +395,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/antique-finish-us-navy-diving-helmet</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -405,7 +405,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/solid-brass-brunton-compass-leather-case</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -415,7 +415,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/solid-brass-pocket-compass-penny-inlay</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -425,7 +425,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/norman-viking-spangenhelm-helmet</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -435,7 +435,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/maritime-us-navy-mark-v-diver-helmet</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -445,7 +445,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/antique-brass-push-button-pocket-compass</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -455,7 +455,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-steel-arm-bracers-vambraces</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -465,7 +465,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/handcrafted-steel-shoulder-pauldrons</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -475,7 +475,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-steel-greaves-sabatons-leg-armour</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -485,7 +485,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/celtic-fenrir-wolf-viking-wooden-shield</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -495,7 +495,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-gothic-6arm-chandelier</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -505,7 +505,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-wrought-iron-wall-sconce-single</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -515,7 +515,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-twin-arm-wrought-iron-wall-sconce</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -525,7 +525,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-3arm-wrought-iron-wall-sconce-candelabra</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -535,7 +535,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-8arm-gothic-chandelier-industrial</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -545,7 +545,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-rustic-iron-wall-lantern-sconce</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -555,7 +555,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-gothic-iron-torch-wall-sconce</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -565,7 +565,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-5light-wrought-iron-wall-candelabra</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -575,7 +575,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/full-medieval-steel-warrior-armour-suit</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -585,7 +585,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/gothic-black-steel-knight-armour-suit-dark</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -595,7 +595,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/antique-gold-medieval-ceremonial-armour-suit</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -605,7 +605,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/hand-carved-viking-shield-celtic-knotwork-iron-boss</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -615,7 +615,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/medieval-chainmail-coif-hauberk-riveted-ring-armour</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -625,7 +625,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/handcrafted-steel-dragon-gauntlets-medieval-fantasy</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -635,7 +635,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/polished-medieval-finger-gauntlets-18gauge-steel</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -645,7 +645,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/gothic-articulated-steel-armour-suit-full-dark-knight</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -655,7 +655,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/witch-king-angmar-full-armour-suit-lotr-dark</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -665,7 +665,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/crusader-knight-plate-armour-suit-red-cross-medieval</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -675,7 +675,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/samurai-inspired-steel-armour-suit-feudal-japanese</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -685,7 +685,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/renaissance-tournament-plate-armour-polished-knight</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -695,7 +695,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/viking-warrior-steel-armour-suit-norse-battle-ready</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -705,7 +705,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/white-knight-steel-armour-suit-paladin-medieval</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -715,7 +715,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/plain-steel-full-plate-armour-suit-classic-medieval</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -725,7 +725,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/articulated-medieval-armour-suit-tassets-tournament</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -735,7 +735,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/blackened-gothic-armour-suit-dark-knight-full-plate</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -745,7 +745,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/maximilian-fluted-steel-armour-suit-16th-century-german</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -755,7 +755,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/half-plate-medieval-armour-suit-upper-body-knight</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -765,7 +765,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/ornate-engraved-steel-armour-suit-decorative-collector</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -775,7 +775,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/sauron-dark-lord-armour-suit-lotr-gothic-steel</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -785,7 +785,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/captain-marvel-steel-shield-cinematic-replica</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -795,7 +795,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-medieval-chandelier-4arm-iron-ring</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -805,7 +805,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/rustic-iron-wagon-wheel-chandelier-6arm-farmhouse</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -815,7 +815,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-industrial-pipe-wall-sconce-edison-bulb</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -825,7 +825,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/hand-carved-mahogany-viking-shield-norse-raven</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -835,7 +835,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-copper-edison-wall-sconce-antique-filament</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -845,7 +845,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-brass-wall-lantern-sconce-antique-outdoor</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -855,7 +855,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-12arm-iron-chandelier-grand-medieval</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -865,7 +865,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/vintage-farmhouse-iron-candle-ring-chandelier-4arm</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>
@@ -875,7 +875,7 @@
   </url>
   <url>
     <loc>https://azimcrafts.com/product/hand-painted-war-mandala-hardwood-viking-shield-battle</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <image:image>

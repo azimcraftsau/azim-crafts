@@ -33,7 +33,7 @@ export const allProductsTabs = [
     title: 'Cinematic Antiques & Lore',
     filterCategory: 'cinematic-antiques',
     tag: 'cinematic-antiques',
-    productIds: ['product-1', 'product-2', 'product-65']
+    productIds: ['product-1', 'product-2']
   },
   {
     title: 'Fantasy & Gothic Armour Suit',

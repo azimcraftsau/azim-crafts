@@ -73,9 +73,9 @@ const DEFAULT_HERO_SLIDES = [
   {
     id: 6,
     desktopVideo: '/desktop banner/video6.mp4?v=3',
-    desktopPoster: '',
-    mobileVideo: '/desktop banner/video6.mp4?v=3',
-    mobilePoster: '',
+    desktopPoster: '/desktop banner/poster6.webp',
+    mobileVideo: '/mobile banner/video6.mp4?v=3',
+    mobilePoster: '/mobile banner/poster6.webp',
     badgeText: 'ARTICULATED 18-GAUGE STEEL',
     title: 'Handcrafted Steel Pauldrons\n& Articulated Armour',
     subtitle: '18-gauge solid carbon steel pauldrons, articulated knight armor plates & battle-ready protection',
@@ -86,9 +86,9 @@ const DEFAULT_HERO_SLIDES = [
   {
     id: 7,
     desktopVideo: '/desktop banner/video7.mp4?v=4',
-    desktopPoster: '',
+    desktopPoster: '/desktop banner/poster7.webp',
     mobileVideo: '/mobile banner/video6.mp4?v=4',
-    mobilePoster: '',
+    mobilePoster: '/mobile banner/poster6.webp',
     badgeText: 'BESPOKE ARTISAN WORKSHOP',
     title: 'Bespoke Custom Creations\n& Historical Artisanship',
     subtitle: 'We craft custom armour, heraldic shields, weapons & nautical antiquities tailored to your vision',
@@ -98,7 +98,13 @@ const DEFAULT_HERO_SLIDES = [
   }
 ];
 
-const getSlidePoster = () => '';
+const getSlidePoster = (videoPath, fallbackPoster) => {
+  if (fallbackPoster) return fallbackPoster;
+  if (!videoPath || typeof videoPath !== 'string') return '';
+  const match = videoPath.match(/^\/(desktop banner|mobile banner)\/video(\d+)\.mp4/i);
+  if (!match) return '';
+  return `/${match[1]}/poster${match[2]}.webp`;
+};
 
 export const HeroSlider = () => {
   const { setQuickViewProduct, openCategory, products } = useCart();
@@ -143,10 +149,8 @@ export const HeroSlider = () => {
   useEffect(() => {
     loadSlides();
     window.addEventListener('vw_slides_updated', loadSlides);
-    window.addEventListener('focus', loadSlides);
     return () => {
       window.removeEventListener('vw_slides_updated', loadSlides);
-      window.removeEventListener('focus', loadSlides);
     };
   }, []);
 
@@ -172,7 +176,7 @@ export const HeroSlider = () => {
 
   const totalSlides = displaySlides.length || 1;
 
-  // Ultra-fast video pre-buffering for instant switching
+  // Lightweight metadata preload for the next slide without blocking initial hero playback
   useEffect(() => {
     if (!Array.isArray(displaySlides) || displaySlides.length <= 1) return;
     const timer = setTimeout(() => {
@@ -182,9 +186,9 @@ export const HeroSlider = () => {
       if (targetVideo) {
         const vid = document.createElement('video');
         vid.src = targetVideo;
-        vid.preload = 'auto';
+        vid.preload = 'metadata';
       }
-    }, 600);
+    }, 2000);
     return () => clearTimeout(timer);
   }, [currentSlide, displaySlides, isMobile]);
 
@@ -256,6 +260,7 @@ export const HeroSlider = () => {
               key={`desktop-video-${activeSlideData.id || safeSlideIndex}-${activeSlideData.desktopVideo}`}
               ref={desktopVideoRef}
               src={activeSlideData.desktopVideo}
+              poster={getSlidePoster(activeSlideData.desktopVideo, activeSlideData.desktopPoster)}
               autoPlay
               muted
               playsInline
@@ -348,6 +353,7 @@ export const HeroSlider = () => {
               key={`mobile-video-${activeSlideData.id || safeSlideIndex}-${activeSlideData.mobileVideo || activeSlideData.desktopVideo}`}
               ref={mobileVideoRef}
               src={activeSlideData.mobileVideo || activeSlideData.desktopVideo}
+              poster={getSlidePoster(activeSlideData.mobileVideo || activeSlideData.desktopVideo, activeSlideData.mobilePoster || activeSlideData.desktopPoster)}
               autoPlay
               muted
               playsInline

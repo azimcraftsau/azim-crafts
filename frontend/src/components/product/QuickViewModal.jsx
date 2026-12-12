@@ -152,11 +152,10 @@ export const QuickViewModal = () => {
     }));
   };
 
-  const handleAddToCart = () => {
+  const addProductAndAddonsToCart = ({ openCart = true } = {}) => {
     if (isSoldOut) return;
-    setIsAdding(true);
     const chosenSize = productSizes ? (selectedSize || productSizes[0]) : null;
-    addToCart(product, Math.min(quantity, Math.max(1, stockQty)), chosenSize, customEngravingText);
+    addToCart(product, Math.min(quantity, Math.max(1, stockQty)), chosenSize, customEngravingText, { openCart });
 
     // Add selected add-ons at accurate catalog price
     Object.keys(selectedAddons).forEach(addonId => {
@@ -169,10 +168,16 @@ export const QuickViewModal = () => {
             price: addonObj.price,
             image: addonObj.image,
             vendor: 'Azim Crafts'
-          }, 1);
+          }, 1, null, '', { openCart });
         }
       }
     });
+  };
+
+  const handleAddToCart = () => {
+    if (isSoldOut) return;
+    setIsAdding(true);
+    addProductAndAddonsToCart({ openCart: true });
 
     setTimeout(() => {
       setIsAdding(false);
@@ -637,9 +642,8 @@ export const QuickViewModal = () => {
                 {!product.isSoldOut && (
                   <button
                     onClick={() => {
-                      handleAddToCart();
-                      setQuickViewProduct(null);
-                      requireAuth(() => navigateTo('checkout'));
+                      addProductAndAddonsToCart({ openCart: false });
+                      navigateTo('checkout');
                     }}
                     className="w-full bg-[#c8924b] hover:bg-[#b57f38] active:scale-[0.99] text-white py-3.5 px-6 rounded-xl font-bold text-xs uppercase tracking-wider shadow-md transition-colors cursor-pointer"
                   >

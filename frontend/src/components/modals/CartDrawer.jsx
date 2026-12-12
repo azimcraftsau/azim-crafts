@@ -45,7 +45,7 @@ export const CartDrawer = () => {
 
   const handleCheckoutClick = () => {
     setIsCartOpen(false);
-    requireAuth(() => navigateTo('checkout'));
+    navigateTo('checkout');
   };
 
   const handleViewCart = () => {

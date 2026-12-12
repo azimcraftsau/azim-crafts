@@ -2,6 +2,19 @@ import React, { lazy, Suspense } from 'react';
 import { CartProvider, useCart } from './context/CartContext';
 
 const AdminApp = lazy(() => import('./admin/AdminApp'));
+const CartDrawer = lazy(() => import('./components/modals/CartDrawer').then(m => ({ default: m.CartDrawer })));
+const SearchModal = lazy(() => import('./components/modals/SearchModal').then(m => ({ default: m.SearchModal })));
+const QuickViewModal = lazy(() => import('./components/product/QuickViewModal').then(m => ({ default: m.QuickViewModal })));
+const CustomQuoteModal = lazy(() => import('./components/modals/CustomQuoteModal').then(m => ({ default: m.CustomQuoteModal })));
+const WelcomeOfferModal = lazy(() => import('./components/modals/WelcomeOfferModal').then(m => ({ default: m.WelcomeOfferModal })));
+const AuthModal = lazy(() => import('./components/modals/AuthModal').then(m => ({ default: m.AuthModal })));
+const PolicyModal = lazy(() => import('./components/modals/PolicyModal').then(m => ({ default: m.PolicyModal })));
+const ChatWidget = lazy(() => import('./components/layout/ChatWidget').then(m => ({ default: m.ChatWidget })));
+const CartPage = lazy(() => import('./pages/CartPage').then(m => ({ default: m.CartPage })));
+const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(m => ({ default: m.CheckoutPage })));
+const AccountPage = lazy(() => import('./pages/AccountPage').then(m => ({ default: m.AccountPage })));
+const AllProductsPage = lazy(() => import('./pages/AllProductsPage').then(m => ({ default: m.AllProductsPage })));
+
 import { AnnouncementBar } from './components/layout/AnnouncementBar';
 import { Header } from './components/layout/Header';
 import { HeroSlider } from './components/home/HeroSlider';
@@ -12,22 +25,16 @@ import { ReviewsCarousel } from './components/home/ReviewsCarousel';
 import { AboutUsSection } from './components/home/AboutUsSection';
 import { NewsletterSection } from './components/home/NewsletterSection';
 import { Footer } from './components/layout/Footer';
-import { CartDrawer } from './components/modals/CartDrawer';
-import { SearchModal } from './components/modals/SearchModal';
-import { QuickViewModal } from './components/product/QuickViewModal';
-import { CustomQuoteModal } from './components/modals/CustomQuoteModal';
 import { Toast } from './components/modals/Toast';
-import { WelcomeOfferModal } from './components/modals/WelcomeOfferModal';
-import { AuthModal } from './components/modals/AuthModal';
-import { PolicyModal } from './components/modals/PolicyModal';
-import { ChatWidget } from './components/layout/ChatWidget';
-import { CartPage } from './pages/CartPage';
-import { CheckoutPage } from './pages/CheckoutPage';
-import { AccountPage } from './pages/AccountPage';
-import { AllProductsPage } from './pages/AllProductsPage';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { trackPageView } from './utils/analytics';
 import { updatePageSEO, setAdminSEO } from './utils/seo';
+
+const PageFallback = () => (
+  <div className="min-h-[55vh] flex items-center justify-center bg-white">
+    <div className="w-8 h-8 border-2 border-[#c8924b] border-t-transparent rounded-full animate-spin" />
+  </div>
+);
 
 function AppContent() {
   const { currentPage, selectedCategory, quickViewProduct, categories, isPolicyModalOpen, setIsPolicyModalOpen, policyModalTab } = useCart();
@@ -104,13 +111,17 @@ function AppContent() {
         description="We could not load the checkout page. Your cart items are saved and completely safe."
       >
         <div className="min-h-screen bg-white text-[#131313]">
-          <CheckoutPage />
+          <Suspense fallback={<PageFallback />}>
+            <CheckoutPage />
+          </Suspense>
           <Toast />
-          <PolicyModal
-            isOpen={isPolicyModalOpen}
-            onClose={() => setIsPolicyModalOpen(false)}
-            initialTab={policyModalTab}
-          />
+          <Suspense fallback={null}>
+            <PolicyModal
+              isOpen={isPolicyModalOpen}
+              onClose={() => setIsPolicyModalOpen(false)}
+              initialTab={policyModalTab}
+            />
+          </Suspense>
         </div>
       </ErrorBoundary>
     );
@@ -127,15 +138,21 @@ function AppContent() {
       {/* Main Page Routing */}
       {currentPage === 'cart' ? (
         <main id="MainContent" className="flex-1">
-          <CartPage />
+          <Suspense fallback={<PageFallback />}>
+            <CartPage />
+          </Suspense>
         </main>
       ) : currentPage === 'account' ? (
         <main id="MainContent" className="flex-1">
-          <AccountPage />
+          <Suspense fallback={<PageFallback />}>
+            <AccountPage />
+          </Suspense>
         </main>
       ) : currentPage === 'all-products' ? (
         <main id="MainContent" className="flex-1">
-          <AllProductsPage />
+          <Suspense fallback={<PageFallback />}>
+            <AllProductsPage />
+          </Suspense>
         </main>
       ) : (
         <main id="MainContent" className="flex-1 focus:none">
@@ -299,19 +316,21 @@ function AppContent() {
       <Footer />
 
       {/* Global Interactive Modals & Drawers */}
-      <CartDrawer />
-      <AuthModal />
-      <SearchModal />
-      <QuickViewModal />
-      <CustomQuoteModal />
+      <Suspense fallback={null}>
+        <CartDrawer />
+        <AuthModal />
+        <SearchModal />
+        <QuickViewModal />
+        <CustomQuoteModal />
+        <WelcomeOfferModal />
+        <PolicyModal
+          isOpen={isPolicyModalOpen}
+          onClose={() => setIsPolicyModalOpen(false)}
+          initialTab={policyModalTab}
+        />
+        <ChatWidget />
+      </Suspense>
       <Toast />
-      <WelcomeOfferModal />
-      <PolicyModal
-        isOpen={isPolicyModalOpen}
-        onClose={() => setIsPolicyModalOpen(false)}
-        initialTab={policyModalTab}
-      />
-      <ChatWidget />
     </div>
   );
 }

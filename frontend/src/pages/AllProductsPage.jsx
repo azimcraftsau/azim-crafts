@@ -53,7 +53,7 @@ export const AllProductsPage = () => {
     { 
       key: 'cinematic-antiques', 
       label: 'Cinematic Antiques & Lore', 
-      productIds: ['product-1', 'product-2', 'product-65']
+      productIds: ['product-1', 'product-2']
     },
     { 
       key: 'fantasy-gothic-armour', 

@@ -44,6 +44,25 @@ export function getAdminAuthHeaders() {
   }
 }
 
+function isAdminRouteContext() {
+  try {
+    return (
+      typeof window !== 'undefined' &&
+      (window.location.pathname === '/admin' || window.location.hash.startsWith('#admin'))
+    );
+  } catch {
+    return false;
+  }
+}
+
+function fetchStorefrontOrAdmin(basePath) {
+  if (isAdminRouteContext()) {
+    const sep = basePath.includes('?') ? '&' : '?';
+    return fetch(`${basePath}${sep}_t=${Date.now()}`, { cache: 'no-store' });
+  }
+  return fetch(basePath);
+}
+
 // ==================== IN-MEMORY HIGH-SPEED CACHE (0ms TAB SWITCHING) ====================
 let _cachedProducts = null;
 let _cachedOrders = null;
@@ -164,7 +183,7 @@ export async function uploadBannerMedia(file) {
 // ==================== PRODUCTS ====================
 export async function getProducts() {
   try {
-    const res = await fetch(`/api/products?_t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetchStorefrontOrAdmin('/api/products');
     if (res.ok) {
       const data = await res.json();
       const list = unwrapData(data);
@@ -326,7 +345,7 @@ export async function clearAllOrdersFromDB() {
 // ==================== COUPONS ====================
 export async function getCoupons() {
   try {
-    const res = await fetch('/api/coupons');
+    const res = await fetchStorefrontOrAdmin('/api/coupons');
     if (res.ok) {
       const data = await res.json();
       const list = unwrapData(data);
@@ -369,7 +388,7 @@ export async function deleteCouponFromDB(couponId) {
 // ==================== CATEGORIES ====================
 export async function getCategories() {
   try {
-    const res = await fetch(`/api/categories?_t=${Date.now()}`, { cache: 'no-store' });
+    const res = await fetchStorefrontOrAdmin('/api/categories');
     if (res.ok) {
       const data = await res.json();
       const list = unwrapData(data);
@@ -428,7 +447,7 @@ export async function deleteCategoryFromDB(key) {
 // ==================== HERO BANNERS / SLIDES ====================
 export async function getHeroSlides() {
   try {
-    const res = await fetch('/api/banners');
+    const res = await fetchStorefrontOrAdmin('/api/banners');
     if (res.ok) {
       const data = await res.json();
       const list = unwrapData(data);
@@ -472,7 +491,7 @@ export async function saveHeroSlidesToDB(slides) {
 // ==================== STORE SETTINGS ====================
 export async function getStoreSettings() {
   try {
-    const res = await fetch('/api/settings');
+    const res = await fetchStorefrontOrAdmin('/api/settings');
     if (res.ok) {
       const raw = await res.json();
       const data = (raw && raw.data && typeof raw.data === 'object') ? raw.data : (raw && raw.settings ? raw.settings : raw);

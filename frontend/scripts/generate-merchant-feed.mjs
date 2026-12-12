@@ -50,7 +50,26 @@ function cleanText(str, maxLen = 150) {
   return `${plain.slice(0, maxLen - 3).trim()}...`;
 }
 
-const itemsXml = allProducts
+async function loadCatalogProducts() {
+  try {
+    const res = await fetch(`https://azimcrafts.com/api/products?_t=${Date.now()}`, {
+      signal: AbortSignal.timeout(4000),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data) && data.length > 0) {
+        return data;
+      }
+    }
+  } catch {
+    // Fallback to static catalog when offline
+  }
+  return allProducts;
+}
+
+const catalogProducts = await loadCatalogProducts();
+
+const itemsXml = catalogProducts
   .filter((p) => p && p.title && Number(p.price) > 0 && p.image)
   .map((p) => {
     const sku = `VTM-${p.productNumber || p.id}`;

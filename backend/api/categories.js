@@ -1,10 +1,15 @@
 // Cloudflare Pages Function: /api/categories (Cloudflare D1 SQL Handler)
 export async function onRequestGet(context) {
   try {
-    const { env } = context;
+    const { request, env } = context;
+    const url = new URL(request.url);
+    const cacheControl = url.searchParams.has('_t') || url.searchParams.has('fresh')
+      ? 'no-store'
+      : 'public, max-age=30, s-maxage=60, stale-while-revalidate=300';
+
     if (!env.DB) {
       return new Response(JSON.stringify({ success: true, data: [] }), {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
     }
 
@@ -15,7 +20,7 @@ export async function onRequestGet(context) {
     return new Response(JSON.stringify({ success: true, data: results || [] }), {
       headers: {
         'Content-Type': 'application/json',
-        'Cache-Control': 'public, max-age=60, s-maxage=300, stale-while-revalidate=600'
+        'Cache-Control': cacheControl
       }
     });
   } catch (err) {

@@ -1,14 +1,35 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useCart } from '../context/CartContext';
-import { 
-  Lock, ArrowLeft, ShieldCheck, CheckCircle2, ChevronDown, 
-  HelpCircle, CreditCard, ShoppingBag, Loader2, AlertCircle, Landmark, Copy, Check 
-} from 'lucide-react';
+import { Lock, ArrowLeft, ShieldCheck, CheckCircle2, ChevronDown, HelpCircle, CreditCard, ShoppingBag, Loader2, AlertCircle, Landmark, Copy, Check, Truck } from 'lucide-react';
 import { createOrderInDB } from '../lib/cloudflareService';
 import { POPULAR_COUNTRIES, ALL_COUNTRIES, COUNTRY_TO_ISO } from '../data/countries';
 import { validateCheckoutAddress } from '../utils/checkoutValidation';
 import { PhoneInputWithCountry } from '../components/common/PhoneInputWithCountry';
 import { trackBeginCheckout, trackPurchase } from '../utils/analytics';
+import { CustomerOrderTrackingModal } from '../components/modals/CustomerOrderTrackingModal';
+
+let stripeScriptPromise = null;
+function ensureStripeLoaded() {
+  if (typeof window === 'undefined') return Promise.resolve(false);
+  if (window.Stripe) return Promise.resolve(true);
+  if (!stripeScriptPromise) {
+    stripeScriptPromise = new Promise((resolve) => {
+      const existing = document.querySelector('script[src="https://js.stripe.com/v3/"]');
+      if (existing) {
+        existing.addEventListener('load', () => resolve(Boolean(window.Stripe)));
+        existing.addEventListener('error', () => resolve(false));
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://js.stripe.com/v3/';
+      script.async = true;
+      script.onload = () => resolve(Boolean(window.Stripe));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  }
+  return stripeScriptPromise;
+}
 
 const buildStructuredItems = (cartItems) => cartItems.map((i, idx) => {
   const prod = i?.product || i;
@@ -183,6 +204,8 @@ export const CheckoutPage = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [orderComplete, setOrderComplete] = useState(false);
   const [completedOrderId, setCompletedOrderId] = useState('');
+  const [completedOrderData, setCompletedOrderData] = useState(null);
+  const [isTrackingModalOpen, setIsTrackingModalOpen] = useState(false);
   const [confirmedPaidTotal, setConfirmedPaidTotal] = useState(0);
   const [copiedKey, setCopiedKey] = useState(null);
   const beginCheckoutTrackedRef = useRef(false);
@@ -237,10 +260,11 @@ export const CheckoutPage = () => {
     let isCancelled = false;
 
     if (paymentMethod === 'credit-card') {
-      const initStripe = () => {
+      const initStripe = async () => {
         if (isCancelled) return;
-        if (!window.Stripe) {
-          timer = setTimeout(initStripe, 200);
+        const loaded = await ensureStripeLoaded();
+        if (!loaded || isCancelled || !window.Stripe) {
+          timer = setTimeout(initStripe, 300);
           return;
         }
 
@@ -319,16 +343,20 @@ export const CheckoutPage = () => {
     let timer = null;
     let isCancelled = false;
 
-    const initPaymentRequest = () => {
+    const initPaymentRequest = async () => {
       if (isCancelled) return;
-      if (!window.Stripe) {
-        timer = setTimeout(initPaymentRequest, 200);
+      const loaded = await ensureStripeLoaded();
+      if (!loaded || isCancelled || !window.Stripe) {
+        timer = setTimeout(initPaymentRequest, 300);
         return;
       }
 
       try {
         const stripe = window.Stripe(STRIPE_PK);
         const data = latestDataRef.current;
+        const stdFee = Number(standardShippingFee || 15);
+        const expFee = Number(expressShippingFee || 25);
+        const thresh = Number(freeShippingThreshold || 100);
         const initialAmount = Math.max(50, Math.round(Number(data.finalTotal || 1) * 100));
 
         pr = stripe.paymentRequest({
@@ -345,24 +373,24 @@ export const CheckoutPage = () => {
           shippingOptions: [
             {
               id: 'standard',
-              label: Number(data.subtotal || 0) >= Number(freeShippingThreshold || 100)
+              label: Number(data.subtotal || 0) >= thresh
                 ? 'Standard Shipping (FREE • 7-8 Days)'
-                : 'Standard Shipping ($15 USD • 7-8 Days)',
+                : `Standard Shipping ($${stdFee} USD • 7-8 Days)`,
               detail: 'Reliable Courier Delivery (7-8 Business Days)',
-              amount: Math.round((Number(data.subtotal || 0) >= Number(freeShippingThreshold || 100) ? 0 : 15) * 100),
+              amount: Math.round((Number(data.subtotal || 0) >= thresh ? 0 : stdFee) * 100),
             },
             {
               id: 'express',
-              label: 'Express Courier ($25 USD • 3-5 Days)',
+              label: `Express Courier ($${expFee} USD • 3-5 Days)`,
               detail: 'DHL / FedEx / UPS Priority Express (3-5 Business Days)',
-              amount: 2500,
+              amount: Math.round(expFee * 100),
             }
           ]
         });
 
         pr.on('shippingoptionchange', (ev) => {
           const selectedOption = ev.shippingOption;
-          const cost = selectedOption.id === 'express' ? 25 : (Number(latestDataRef.current.subtotal || 0) >= Number(freeShippingThreshold || 100) ? 0 : 15);
+          const cost = selectedOption.id === 'express' ? expFee : (Number(latestDataRef.current.subtotal || 0) >= thresh ? 0 : stdFee);
           if (setShippingMethod) {
             setShippingMethod(selectedOption.id);
           }
@@ -487,7 +515,7 @@ export const CheckoutPage = () => {
 
             const structuredItems = buildStructuredItems(currentCart);
 
-            await createOrderInDB({
+            const walletOrderObj = {
               id: orderId,
               customer: payerName,
               customerEmail: payerEmail,
@@ -505,8 +533,10 @@ export const CheckoutPage = () => {
               carrier: 'DHL Express',
               date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
               createdAt: new Date().toISOString()
-            });
+            };
+            await createOrderInDB(walletOrderObj);
 
+            setCompletedOrderData(walletOrderObj);
             setCompletedOrderId(orderId);
             finishOrderSuccess(`🎉 ${walletBrand} Payment Confirmed! Order #${orderId}`, Number(currentData.finalTotal || 0));
           } catch (err) {
@@ -658,6 +688,7 @@ export const CheckoutPage = () => {
           body: JSON.stringify({
             amount: orderTotalAmount,
             currency: 'usd',
+            orderId: orderId,
             customerEmail: customerEmail,
             customerName: customerName,
             shippingAddress: fullShippingAddress,
@@ -701,8 +732,7 @@ export const CheckoutPage = () => {
         }
 
         if (paymentIntent && (paymentIntent.status === 'succeeded' || paymentIntent.status === 'processing')) {
-          setCompletedOrderId(orderId);
-          await createOrderInDB({
+          const cardOrderObj = {
             id: orderId,
             customer: customerName,
             customerEmail: customerEmail,
@@ -722,7 +752,10 @@ export const CheckoutPage = () => {
             carrier: shippingMethod === 'express' ? 'DHL / FedEx Express (3-5 Days)' : 'Standard Courier (7-8 Days)',
             date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
             createdAt: new Date().toISOString()
-          });
+          };
+          setCompletedOrderData(cardOrderObj);
+          setCompletedOrderId(orderId);
+          await createOrderInDB(cardOrderObj);
 
           finishOrderSuccess(`🎉 Payment of $${orderTotalAmount.toFixed(2)} USD Confirmed via Stripe!`, orderTotalAmount);
         } else {
@@ -739,8 +772,7 @@ export const CheckoutPage = () => {
     // Bank Deposit / International Wire Transfer
     if (paymentMethod === 'bank') {
       setIsProcessing(true);
-      setCompletedOrderId(orderId);
-      await createOrderInDB({
+      const bankOrderObj = {
         id: orderId,
         customer: customerName,
         customerEmail: customerEmail,
@@ -760,7 +792,10 @@ export const CheckoutPage = () => {
         carrier: shippingMethod === 'express' ? 'DHL / FedEx Express (3-5 Days)' : 'Standard Courier (7-8 Days)',
         date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
         createdAt: new Date().toISOString()
-      });
+      };
+      setCompletedOrderData(bankOrderObj);
+      setCompletedOrderId(orderId);
+      await createOrderInDB(bankOrderObj);
 
       finishOrderSuccess('🎉 Order placed successfully! Direct bank wire transfer details are displayed below.', orderTotalAmount);
       return;
@@ -768,6 +803,7 @@ export const CheckoutPage = () => {
   };
 
   if (orderComplete) {
+    const receiptEmail = completedOrderData?.customerEmail || emailOrPhone || user?.email || '';
     return (
       <div className="min-h-screen bg-white py-12 px-4 md:px-8 font-menu">
         <div className="max-w-xl mx-auto text-center space-y-6 bg-neutral-50 p-8 rounded-2xl border border-neutral-200 shadow-sm">
@@ -787,6 +823,12 @@ export const CheckoutPage = () => {
           </div>
 
           <div className="bg-white p-4 rounded-xl border border-neutral-200 text-left text-xs space-y-2">
+            {receiptEmail && (
+              <div className="flex justify-between gap-3">
+                <span className="text-neutral-500">Confirmation Email:</span>
+                <span className="font-semibold text-neutral-900 truncate">{receiptEmail}</span>
+              </div>
+            )}
             <div className="flex justify-between">
               <span className="text-neutral-500">Shipping to:</span>
               <span className="font-semibold text-neutral-900">{firstName || 'Valued'} {lastName || 'Customer'}, {city || 'Australia'}</span>
@@ -803,6 +845,11 @@ export const CheckoutPage = () => {
                 {shippingMethod === 'express' ? 'Express Courier (3–5 Business Days)' : 'Standard Shipping (7–8 Business Days)'}
               </span>
             </div>
+          </div>
+
+          <div className="bg-amber-50/70 border border-amber-200/80 rounded-xl p-3.5 text-left text-xs text-neutral-700 leading-relaxed">
+            <strong className="text-neutral-900 block mb-0.5">How to track your order anytime:</strong>
+            Your official invoice has been sent to <strong>{receiptEmail || 'your email'}</strong>. You can check live courier progress anytime using <strong>Order #{completedOrderId}</strong> and your email via the bottom-right <strong>Chat &rarr; Track Order</strong> tab, or view full order history anytime from the <strong>Account</strong> page with this email.
           </div>
 
           {paymentMethod === 'bank' && (
@@ -953,13 +1000,29 @@ export const CheckoutPage = () => {
             </div>
           )}
 
-          <button
-            onClick={() => navigateTo('home')}
-            className="w-full bg-[#1b1a1a] hover:bg-[#333333] text-white py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors shadow-md"
-          >
-            Continue Shopping
-          </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button
+              type="button"
+              onClick={() => setIsTrackingModalOpen(true)}
+              className="w-full bg-[#c8924b] hover:bg-[#b57f38] text-white py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors shadow-md flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Truck className="w-4 h-4" />
+              <span>Track Your Order</span>
+            </button>
+            <button
+              onClick={() => navigateTo('home')}
+              className="w-full bg-[#1b1a1a] hover:bg-[#333333] text-white py-3.5 rounded-lg text-xs font-semibold uppercase tracking-wider transition-colors shadow-md cursor-pointer"
+            >
+              Continue Shopping
+            </button>
+          </div>
         </div>
+        {isTrackingModalOpen && (
+          <CustomerOrderTrackingModal
+            order={completedOrderData || { id: completedOrderId, status: paymentMethod === 'bank' ? 'Unfulfilled' : 'Processing', country }}
+            onClose={() => setIsTrackingModalOpen(false)}
+          />
+        )}
       </div>
     );
   }
@@ -1160,10 +1223,10 @@ export const CheckoutPage = () => {
               <div>
                 <div className="relative">
                   <input
-                    type="text"
+                    type="email"
                     data-field="emailOrPhone"
                     autoComplete="email"
-                    placeholder="Email or mobile phone number"
+                    placeholder="Email address (for order receipt & live tracking)"
                     required
                     value={emailOrPhone}
                     onBlur={() => handleFieldBlur('emailOrPhone')}

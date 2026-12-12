@@ -1,10 +1,22 @@
+function getPosterForVideo(videoPath) {
+  if (!videoPath || typeof videoPath !== 'string') return '';
+  const match = videoPath.match(/^\/(desktop banner|mobile banner)\/video(\d+)\.mp4/i);
+  if (!match) return '';
+  return `/${match[1]}/poster${match[2]}.webp`;
+}
+
 // Cloudflare Pages Function: /api/banners (Cloudflare D1 SQL Handler)
 export async function onRequestGet(context) {
   try {
-    const { env } = context;
+    const { request, env } = context;
+    const url = new URL(request.url);
+    const cacheControl = url.searchParams.has('_t') || url.searchParams.has('fresh')
+      ? 'no-store'
+      : 'public, max-age=30, s-maxage=60, stale-while-revalidate=300';
+
     if (!env.DB) {
       return new Response(JSON.stringify({ success: true, data: [] }), {
-        headers: { 'Content-Type': 'application/json' }
+        headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
     }
 
@@ -20,13 +32,15 @@ export async function onRequestGet(context) {
       btnText: b.btn_text,
       targetProductId: b.target_product_id,
       desktopVideo: b.desktop_video,
+      desktopPoster: b.desktop_poster || getPosterForVideo(b.desktop_video),
       mobileVideo: b.mobile_video,
+      mobilePoster: b.mobile_poster || getPosterForVideo(b.mobile_video) || getPosterForVideo(b.desktop_video),
       active: Boolean(b.active),
       slide_order: b.slide_order
     }));
 
     return new Response(JSON.stringify({ success: true, data: mapped }), {
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
     });
   } catch (err) {
     return new Response(JSON.stringify({ success: false, error: err.message }), {

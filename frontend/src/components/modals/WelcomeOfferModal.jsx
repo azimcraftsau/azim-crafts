@@ -51,26 +51,18 @@ export const WelcomeOfferModal = () => {
       imageBadge: '$25 OFF CRAFTS',
       targetSection: 'featured-leather-journals',
       ctaText: 'GET $25 OFF LEATHER JOURNALS →'
-    },
-    {
-      id: 'maritimefree',
-      code: 'MARITIMEFREE',
-      discountTag: 'FREE GIFT',
-      badgeText: 'COLLECTOR BUNDLE BONUS',
-      badgeColor: 'bg-blue-50 text-blue-900 border-blue-200',
-      headline: 'FREE NAUTICAL COMPASS\nWITH EVERY SEXTANT',
-      subtitle: 'Receive a complimentary solid brass pocket compass ($44 USD value) on every maritime sextant or diving helmet purchase.',
-      image: '/All categories/All Products/product 11/1.jpg',
-      imageTitle: 'Solid Brass\nNautical Sextants',
-      imageBadge: 'FREE BONUS GIFT',
-      targetSection: 'compasses-section',
-      ctaText: 'CLAIM FREE NAUTICAL GIFT →'
     }
   ];
 
-  // 1. Popup trigger 2.2 seconds after page loads (Only for NEW users who haven't ordered yet!)
+  // 1. Popup trigger 2.2 seconds after page loads (Only for NEW users who haven't ordered or dismissed this session!)
   useEffect(() => {
     let isCancelled = false;
+
+    try {
+      if (sessionStorage.getItem('vw_welcome_offer_shown') === 'true') {
+        return;
+      }
+    } catch (e) {}
 
     const checkAndTriggerPopup = async () => {
       try {
