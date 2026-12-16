@@ -22,7 +22,12 @@ const GOOGLE_CATEGORY_MAP = {
   'fantasy-gothic-armour': 'Arts & Entertainment > Hobbies & Creative Arts > Collectibles',
 };
 
-const TARGET_SHIPPING_COUNTRIES = ['AU', 'US', 'GB', 'CA'];
+const TARGET_SHIPPING_COUNTRIES = [
+  'AU', 'US', 'GB', 'CA',
+  'IN',
+  'IE', 'DE', 'FR', 'IT', 'ES', 'NL', 'BE', 'AT', 'PT',
+  'SE', 'DK', 'FI', 'NO', 'CH', 'PL', 'GR', 'CZ', 'HU', 'RO', 'SK',
+];
 
 function escapeXml(str) {
   return String(str ?? '')
