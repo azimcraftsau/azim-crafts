@@ -50,6 +50,8 @@ const urls = [
   { loc: `${SITE_URL}/return-policy`, changefreq: 'monthly', priority: '0.5' },
   { loc: `${SITE_URL}/shipping-policy`, changefreq: 'monthly', priority: '0.5' },
   { loc: `${SITE_URL}/privacy-policy`, changefreq: 'monthly', priority: '0.4' },
+  { loc: `${SITE_URL}/terms-of-service`, changefreq: 'monthly', priority: '0.4' },
+  { loc: `${SITE_URL}/contact`, changefreq: 'monthly', priority: '0.5' },
 ];
 
 const seenCategories = new Set();

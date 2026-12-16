@@ -23,7 +23,8 @@ export const ReviewsCarousel = ({ autoOpenReview = false, reviewInitialName = ''
             location: r.location || 'Verified Buyer',
             rating: r.rating || 5,
             date: r.created_at ? formatDate(r.created_at) : 'Recently',
-            verified: true,
+            orderId: r.order_id || '',
+            verified: Boolean(r.order_id),
             title: r.title || 'Great product!',
             comment: r.comment
           }));
@@ -81,7 +82,7 @@ export const ReviewsCarousel = ({ autoOpenReview = false, reviewInitialName = ''
             ))}
           </div>
           <span className="text-xs font-bold text-neutral-800">{avgRating} / 5.0</span>
-          <span className="text-xs text-neutral-500">• Over {reviewsList.length * 40}+ Verified Reviews</span>
+          <span className="text-xs text-neutral-500">• Based on {reviewsList.length} Customer Reviews</span>
         </div>
       </div>
 
@@ -126,7 +127,7 @@ export const ReviewsCarousel = ({ autoOpenReview = false, reviewInitialName = ''
                 </div>
                 <div className="flex items-center gap-1 text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
                   <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                  <span>Verified Buyer</span>
+                  <span>{review.orderId ? 'Verified Buyer' : 'Customer Review'}</span>
                 </div>
               </div>
             </div>

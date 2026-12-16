@@ -168,14 +168,26 @@ export const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/return-policy"
+                  href="/terms-of-service"
                   onClick={(e) => {
                     e.preventDefault();
-                    openPolicy && openPolicy('refund');
+                    openPolicy && openPolicy('terms');
                   }}
                   className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
                 >
-                  Custom Order Terms
+                  Terms of Service
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy && openPolicy('contact');
+                  }}
+                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
+                >
+                  Contact Us
                 </a>
               </li>
               <li>
@@ -190,20 +202,31 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Our Stores & Workshop (3 cols) */}
+          {/* Column 4: Headquarters & Fulfillment Hubs (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="font-heading text-sm font-bold text-white tracking-wider border-b border-neutral-800 pb-2">
-              Our Stores & Workshop
+              Headquarters &amp; Stores
             </h3>
             <div className="space-y-3 text-xs text-neutral-400">
-              {/* Store 1: Australia */}
+              {/* Registered Headquarters & Manufacturing Workshop */}
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
-                  <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Australia Store (Shrin Malik)</span>
+                  <Globe className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
+                  <span>Headquarters &amp; Foundry (India)</span>
                 </div>
                 <p className="pl-5 text-neutral-300 leading-relaxed">
-                  42a chestnut road, Auburn, 2144, NSW, Australia
+                  155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India
+                </p>
+              </div>
+
+              {/* Regional Hub 1: Australia */}
+              <div className="space-y-1 pt-2 border-t border-neutral-800/80">
+                <div className="flex items-center gap-2 text-white font-semibold">
+                  <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
+                  <span>Australia Regional Hub (Shrin Malik)</span>
+                </div>
+                <p className="pl-5 text-neutral-300 leading-relaxed">
+                  42a Chestnut Road, Auburn, 2144, NSW, Australia
                 </p>
                 <p className="pl-5 flex items-center gap-1.5 text-neutral-400">
                   <Phone className="w-3 h-3 text-[#f7eddb] shrink-0" />
@@ -211,25 +234,14 @@ export const Footer = () => {
                 </p>
               </div>
 
-              {/* Store 2: United Kingdom */}
+              {/* Regional Hub 2: United Kingdom */}
               <div className="space-y-1 pt-2 border-t border-neutral-800/80">
                 <div className="flex items-center gap-2 text-white font-semibold">
                   <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>United Kingdom Store</span>
+                  <span>United Kingdom Regional Hub</span>
                 </div>
                 <p className="pl-5 text-neutral-300 leading-relaxed">
                   01 Oswald Street, Bolton, BL3 4BA, United Kingdom
-                </p>
-              </div>
-
-              {/* Manufacturing Unit */}
-              <div className="space-y-0.5 pt-2 border-t border-neutral-800/80">
-                <div className="flex items-center gap-2 text-white font-semibold">
-                  <Globe className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Manufacturing Foundry</span>
-                </div>
-                <p className="pl-5 text-neutral-400 leading-relaxed">
-                  Master Artisan Workshop, Roorkee, Uttarakhand, India
                 </p>
               </div>
 
@@ -308,6 +320,28 @@ export const Footer = () => {
               className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
             >
               Privacy Policy
+            </a>
+            <span className="text-neutral-700">&bull;</span>
+            <a
+              href="/terms-of-service"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy && openPolicy('terms');
+              }}
+              className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
+            >
+              Terms of Service
+            </a>
+            <span className="text-neutral-700">&bull;</span>
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy && openPolicy('contact');
+              }}
+              className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
+            >
+              Contact Us
             </a>
           </div>
         </div>

@@ -6,7 +6,7 @@ const SITE_URL = 'https://azimcrafts.com';
 const DEFAULT_TITLE = 'Azim Crafts | Handcrafted Vintage Collectibles, Nautical & Medieval Decor';
 const DEFAULT_DESCRIPTION =
   'Shop authentic handcrafted nautical instruments, brass diving helmets, medieval armour, Viking shields, handmade leather journals & wrought iron lighting. Free worldwide & Australia express shipping over $100 USD.';
-const DEFAULT_IMAGE = `${SITE_URL}/logo/Logo%20with%20black%20bg.jpg`;
+const DEFAULT_IMAGE = `${SITE_URL}/logo/logo%20with%20white%20bg.jpg`;
 
 function toAbsoluteUrl(pathOrUrl) {
   if (!pathOrUrl) return DEFAULT_IMAGE;
@@ -213,10 +213,18 @@ export function updatePageSEO({ currentPage, selectedCategory, quickViewProduct,
       canonical = `${SITE_URL}/shipping-policy`;
       title = 'Shipping & Delivery Policy | Azim Crafts';
       description = 'Free worldwide standard shipping over $100 USD and express DHL/FedEx delivery from Azim Crafts.';
-    } else if (p === '/privacy-policy' || p === '/terms-of-service') {
-      canonical = `${SITE_URL}${p}`;
-      title = 'Privacy Policy & Terms | Azim Crafts';
-      description = 'Privacy policy and terms of service for Azim Crafts online store.';
+    } else if (p === '/privacy-policy') {
+      canonical = `${SITE_URL}/privacy-policy`;
+      title = 'Privacy Policy | Azim Crafts';
+      description = 'Privacy policy and data protection standards for Azim Crafts online store.';
+    } else if (p === '/terms-of-service') {
+      canonical = `${SITE_URL}/terms-of-service`;
+      title = 'Terms of Service | Azim Crafts';
+      description = 'Terms of service, pricing, handcrafted product policies, and buyer terms for Azim Crafts.';
+    } else if (p === '/contact' || p === '/contact-us') {
+      canonical = `${SITE_URL}/contact`;
+      title = 'Contact Us | Azim Crafts';
+      description = 'Contact Azim Crafts headquarters in Roorkee, India, or our regional hubs in Australia and the UK for support, custom orders, and returns.';
     }
   }
 

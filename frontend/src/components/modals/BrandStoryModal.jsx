@@ -31,11 +31,11 @@ export const BrandStoryModal = ({ isOpen, onClose }) => {
           {/* Hero Banner Header */}
           <div className="relative h-48 sm:h-56 bg-neutral-900 overflow-hidden">
             <img
-              src="/about/about-hero.jpeg"
+              src="/All categories/Vintage Armour & Suits/Product 44/1.jpeg"
               alt="Azim Crafts Heritage"
               className="w-full h-full object-cover opacity-75"
               onError={(e) => {
-                e.target.src = '/logo.png';
+                e.target.src = '/logo/logo with white bg.jpg';
               }}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -136,8 +136,8 @@ export const BrandStoryModal = ({ isOpen, onClose }) => {
               <div className="bg-white p-2.5 rounded-lg border border-neutral-200 text-xs flex items-center gap-2">
                 <span className="text-sm">🇮🇳</span>
                 <div>
-                  <strong className="text-neutral-900">Manufacturing Unit & Workshop:</strong>{' '}
-                  <span className="text-neutral-600">Master Artisan Foundry, Roorkee, Uttarakhand, India</span>
+                  <strong className="text-neutral-900">Registered Headquarters &amp; Workshop:</strong>{' '}
+                  <span className="text-neutral-600">155 / 1A, Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
                 </div>
               </div>
             </div>
@@ -145,7 +145,7 @@ export const BrandStoryModal = ({ isOpen, onClose }) => {
             {/* Close Button */}
             <div className="pt-3 border-t border-neutral-100 flex items-center justify-between">
               <span className="text-[11px] text-neutral-400">
-                100% Satisfaction Guarantee • 30-Day Returns
+                100% Satisfaction Guarantee • 14-Day Returns
               </span>
               <button
                 onClick={onClose}

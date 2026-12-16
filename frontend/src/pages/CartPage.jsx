@@ -323,7 +323,7 @@ export const CartPage = () => {
                 </div>
 
                 <p className="text-[11px] text-neutral-400 italic text-center">
-                  Taxes and shipping calculated at checkout.
+                  All listed prices include taxes. Free Standard Shipping over $100 USD ($15 USD under $100).
                 </p>
 
                 {/* Proceed to Checkout Button */}

@@ -2,12 +2,12 @@ export const customerReviews = [
   {
     id: 1,
     name: "David M.",
-    location: "Roorkee (India), VIC",
+    location: "Melbourne, VIC",
     rating: 5,
     date: "2 days ago",
-    verified: true,
+    verified: false,
     title: "Remarkable craftsmanship and heavy solid brass",
-    comment: "Ordered the Mark V miniature diving helmet and Dollond compass for my home office study. The weight, patina finish, and fine details surpassed all expectations. Fast dispatch to Roorkee (India) within 48 hours!"
+    comment: "Ordered the Mark V miniature diving helmet and Dollond compass for my home office study. The weight, patina finish, and fine details surpassed all expectations. Fast dispatch to Melbourne within 48 hours!"
   },
   {
     id: 2,

@@ -32,6 +32,18 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://azimcrafts.com/terms-of-service</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://azimcrafts.com/contact</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://azimcrafts.com/collections/cinematic-antiques</loc>
     <lastmod>2026-12-16</lastmod>
     <changefreq>weekly</changefreq>

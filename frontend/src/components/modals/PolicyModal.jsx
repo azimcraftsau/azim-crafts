@@ -6,6 +6,8 @@ const POLICY_TABS = [
   { id: 'refund', label: 'Return & Refund Policy', path: '/return-policy' },
   { id: 'shipping', label: 'Shipping Policy', path: '/shipping-policy' },
   { id: 'privacy', label: 'Privacy Policy', path: '/privacy-policy' },
+  { id: 'terms', label: 'Terms of Service', path: '/terms-of-service' },
+  { id: 'contact', label: 'Contact Us', path: '/contact' },
 ];
 
 export function PolicyContent({ activeTab }) {
@@ -204,7 +206,7 @@ export function PolicyContent({ activeTab }) {
               3. Payment Security
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              All credit and debit card payments are handled securely through Stripe and PayPal using 256-bit SSL encryption. We do not store or have direct access to your card numbers or CVV.
+              All credit card, debit card, Apple Pay, and Google Pay transactions are processed securely through Stripe using 256-bit SSL encryption, or via direct Bank Transfer when selected at checkout. We do not store or have direct access to your card numbers or CVV.
             </p>
           </div>
 
@@ -213,8 +215,101 @@ export function PolicyContent({ activeTab }) {
               4. Contact
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              If you have any questions regarding our policies or your personal data, contact us at contact@azimcrafts.com.
+              If you have any questions regarding our policies or your personal data, contact us at contact@azimcrafts.com or write to Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India.
             </p>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: TERMS OF SERVICE */}
+      {activeTab === 'terms' && (
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              1. Business Identity &amp; Store Overview
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              This online store (<strong>azimcrafts.com</strong>) is operated by <strong>Azim Crafts</strong>, registered at <strong>155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</strong>, with regional customer fulfillment and return hubs in Auburn NSW (Australia) and Bolton (United Kingdom). By accessing or placing an order on our website, you agree to these Terms of Service.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              2. Pricing, Currency &amp; Taxes
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              All catalog prices are displayed and charged in <strong>USD ($)</strong> and are inclusive of applicable store taxes. Standard worldwide shipping is free on orders over <strong>$100 USD</strong> and <strong>$15 USD</strong> on orders under $100 USD; optional Express Courier delivery is <strong>$25 USD</strong>.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              3. Handcrafted Nature &amp; Custom Orders
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              Each piece is individually handcrafted by master artisans using traditional metalwork, woodworking, and leatherwork techniques; minor natural variations in hammer marks, patina, or leather grain are inherent to handmade goods. Custom-sized or custom-engraved commissions are produced after pre-dispatch photo/video approval.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              4. Orders, Shipping &amp; Returns
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              Orders for standard catalog items normally dispatch within 1 to 3 business days with door-to-door courier tracking. Returns, exchanges, and refunds are governed by our <strong>14-Day Return &amp; Refund Policy</strong> (<a href="/return-policy" className="underline font-semibold text-neutral-900">/return-policy</a>).
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              5. Payments &amp; Security
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              We accept Visa, Mastercard, American Express, Discover, Apple Pay, and Google Pay securely through Stripe, as well as direct Bank Transfer. Full order confirmation and tracking updates are sent to the email provided at checkout.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: CONTACT US */}
+      {activeTab === 'contact' && (
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              Get in Touch with Azim Crafts
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              We craft and sell authentic handcrafted medieval armour, shields, nautical instruments, leather journals, and wrought iron lighting directly from our artisan foundry and regional fulfillment hubs. For product questions, custom sizing, wholesale orders, or return support, reach us directly below:
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
+            <div>
+              <span className="font-bold text-neutral-900 block">Registered Business Headquarters &amp; Artisan Workshop:</span>
+              <span className="text-neutral-700">Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
+            </div>
+            <div>
+              <span className="font-bold text-neutral-900 block">Customer Support Email:</span>
+              <a href="mailto:contact@azimcrafts.com" className="text-neutral-900 underline font-semibold">contact@azimcrafts.com</a>
+            </div>
+            <div>
+              <span className="font-bold text-neutral-900 block">Phone / WhatsApp Support:</span>
+              <span className="text-neutral-700">+61 483 172 489 (0483172489)</span>
+            </div>
+            <div>
+              <span className="font-bold text-neutral-900 block">Support Hours:</span>
+              <span className="text-neutral-700">Monday – Friday, 9:00 AM – 5:00 PM AEST / GMT (Typical email reply within 24 business hours)</span>
+            </div>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5 space-y-2">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900">
+              Regional Fulfillment &amp; Return Hubs
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Australia Hub:</strong> Azim Crafts (Shrin Malik), 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
+              <li><strong>United Kingdom Hub:</strong> Azim Crafts, 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
+            </ul>
           </div>
         </div>
       )}

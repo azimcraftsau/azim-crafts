@@ -199,7 +199,14 @@ export const CartProvider = ({ children }) => {
   const openPolicy = (tab = 'refund') => {
     setPolicyModalTab(tab);
     if (currentPage === 'policy') {
-      const targetPath = tab === 'shipping' ? '/shipping-policy' : tab === 'privacy' ? '/privacy-policy' : '/return-policy';
+      const pathMap = {
+        shipping: '/shipping-policy',
+        privacy: '/privacy-policy',
+        terms: '/terms-of-service',
+        contact: '/contact',
+        refund: '/return-policy',
+      };
+      const targetPath = pathMap[tab] || '/return-policy';
       window.history.pushState({ page: 'policy', tab }, '', targetPath);
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
@@ -308,7 +315,7 @@ export const CartProvider = ({ children }) => {
         setCurrentPage('home');
       }
 
-      // 4. Dedicated Policy Page Routes (for Google Merchant Center) & Hash Modals
+      // 4. Dedicated Policy & Contact Page Routes (for Google Merchant Center) & Hash Modals
       if (path === '/return-policy' || path === '/refund-policy') {
         setCurrentPage('policy');
         setPolicyModalTab('refund');
@@ -319,9 +326,19 @@ export const CartProvider = ({ children }) => {
         setPolicyModalTab('shipping');
         setIsPolicyModalOpen(false);
         setIsCartOpen(false);
-      } else if (path === '/privacy-policy' || path === '/terms-of-service') {
+      } else if (path === '/privacy-policy') {
         setCurrentPage('policy');
         setPolicyModalTab('privacy');
+        setIsPolicyModalOpen(false);
+        setIsCartOpen(false);
+      } else if (path === '/terms-of-service') {
+        setCurrentPage('policy');
+        setPolicyModalTab('terms');
+        setIsPolicyModalOpen(false);
+        setIsCartOpen(false);
+      } else if (path === '/contact' || path === '/contact-us') {
+        setCurrentPage('policy');
+        setPolicyModalTab('contact');
         setIsPolicyModalOpen(false);
         setIsCartOpen(false);
       } else if (hash === '#return-policy' || hash === '#refund-policy') {
@@ -332,6 +349,12 @@ export const CartProvider = ({ children }) => {
         setIsPolicyModalOpen(true);
       } else if (hash === '#privacy-policy') {
         setPolicyModalTab('privacy');
+        setIsPolicyModalOpen(true);
+      } else if (hash === '#terms-of-service') {
+        setPolicyModalTab('terms');
+        setIsPolicyModalOpen(true);
+      } else if (hash === '#contact' || hash === '#contact-us') {
+        setPolicyModalTab('contact');
         setIsPolicyModalOpen(true);
       }
     };
