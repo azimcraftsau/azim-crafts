@@ -92,9 +92,9 @@ export function PolicyContent({ activeTab }) {
               All returns are processed <strong>by mail / courier</strong>. Before shipping an item back, please contact our support team at <a href="mailto:contact@azimcrafts.com" className="underline font-semibold text-neutral-900">contact@azimcrafts.com</a> or WhatsApp <strong>+61 483 172 489</strong> with your order number and return reason so we can issue your Return Merchandise Authorization (RMA) and confirm the nearest return address:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-              <li><strong>Australia Return Centre:</strong> Azim Crafts (Shrin Malik), 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
-              <li><strong>United Kingdom Return Centre:</strong> Azim Crafts, 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
-              <li><strong>International / Artisan Workshop:</strong> Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Haridwar 247667, India</li>
+              <li><strong>Manufacturing Foundry &amp; Return Address (India):</strong> Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Haridwar, Uttarakhand 247667, India</li>
+              <li><strong>Australia Store:</strong> Shrin Malik, 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
+              <li><strong>United Kingdom Store:</strong> 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
             </ul>
           </div>
 
@@ -229,7 +229,7 @@ export function PolicyContent({ activeTab }) {
               1. Business Identity &amp; Store Overview
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              This online store (<strong>azimcrafts.com</strong>) is operated by <strong>Azim Crafts</strong>, registered at <strong>155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</strong>, with regional customer fulfillment and return hubs in Auburn NSW (Australia) and Bolton (United Kingdom). By accessing or placing an order on our website, you agree to these Terms of Service.
+              This online store (<strong>azimcrafts.com</strong>) is operated by <strong>Azim Crafts</strong>, with our artisan manufacturing workshop at <strong>155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</strong>, alongside our stores in Australia (Auburn, NSW) and the United Kingdom (Bolton). By accessing or placing an order on our website, you agree to these Terms of Service.
             </p>
           </div>
 
@@ -279,13 +279,13 @@ export function PolicyContent({ activeTab }) {
               Get in Touch with Azim Crafts
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              We craft and sell authentic handcrafted medieval armour, shields, nautical instruments, leather journals, and wrought iron lighting directly from our artisan foundry and regional fulfillment hubs. For product questions, custom sizing, wholesale orders, or return support, reach us directly below:
+              We craft and manufacture authentic medieval armour, shields, nautical instruments, leather journals, and wrought iron lighting at our artisan foundry in Roorkee, India, alongside our stores in Australia and the United Kingdom. For product questions, custom sizing, wholesale orders, or return support, reach us directly below:
             </p>
           </div>
 
           <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
             <div>
-              <span className="font-bold text-neutral-900 block">Registered Business Headquarters &amp; Artisan Workshop:</span>
+              <span className="font-bold text-neutral-900 block">Manufacturing Foundry &amp; Workshop (India):</span>
               <span className="text-neutral-700">Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
             </div>
             <div>
@@ -304,11 +304,11 @@ export function PolicyContent({ activeTab }) {
 
           <div className="border-t border-neutral-150 pt-5 space-y-2">
             <h3 className="text-sm sm:text-base font-bold text-neutral-900">
-              Regional Fulfillment &amp; Return Hubs
+              Our Stores
             </h3>
             <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-              <li><strong>Australia Hub:</strong> Azim Crafts (Shrin Malik), 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
-              <li><strong>United Kingdom Hub:</strong> Azim Crafts, 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
+              <li><strong>Australia Store:</strong> Shrin Malik, 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
+              <li><strong>United Kingdom Store:</strong> 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
             </ul>
           </div>
         </div>

@@ -202,31 +202,20 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Headquarters & Fulfillment Hubs (3 cols) */}
+          {/* Column 4: Our Stores & Workshop (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="font-heading text-sm font-bold text-white tracking-wider border-b border-neutral-800 pb-2">
-              Headquarters &amp; Stores
+              Our Stores &amp; Workshop
             </h3>
             <div className="space-y-3 text-xs text-neutral-400">
-              {/* Registered Headquarters & Manufacturing Workshop */}
+              {/* Store 1: Australia */}
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
-                  <Globe className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Headquarters &amp; Foundry (India)</span>
-                </div>
-                <p className="pl-5 text-neutral-300 leading-relaxed">
-                  155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India
-                </p>
-              </div>
-
-              {/* Regional Hub 1: Australia */}
-              <div className="space-y-1 pt-2 border-t border-neutral-800/80">
-                <div className="flex items-center gap-2 text-white font-semibold">
                   <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Australia Regional Hub (Shrin Malik)</span>
+                  <span>Australia Store (Shrin Malik)</span>
                 </div>
                 <p className="pl-5 text-neutral-300 leading-relaxed">
-                  42a Chestnut Road, Auburn, 2144, NSW, Australia
+                  42a chestnut road, Auburn, 2144, NSW, Australia
                 </p>
                 <p className="pl-5 flex items-center gap-1.5 text-neutral-400">
                   <Phone className="w-3 h-3 text-[#f7eddb] shrink-0" />
@@ -234,14 +223,25 @@ export const Footer = () => {
                 </p>
               </div>
 
-              {/* Regional Hub 2: United Kingdom */}
+              {/* Store 2: United Kingdom */}
               <div className="space-y-1 pt-2 border-t border-neutral-800/80">
                 <div className="flex items-center gap-2 text-white font-semibold">
                   <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>United Kingdom Regional Hub</span>
+                  <span>United Kingdom Store</span>
                 </div>
                 <p className="pl-5 text-neutral-300 leading-relaxed">
                   01 Oswald Street, Bolton, BL3 4BA, United Kingdom
+                </p>
+              </div>
+
+              {/* Manufacturing Unit */}
+              <div className="space-y-0.5 pt-2 border-t border-neutral-800/80">
+                <div className="flex items-center gap-2 text-white font-semibold">
+                  <Globe className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
+                  <span>Manufacturing Foundry</span>
+                </div>
+                <p className="pl-5 text-neutral-300 leading-relaxed">
+                  155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India
                 </p>
               </div>
 

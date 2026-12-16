@@ -136,7 +136,7 @@ export const BrandStoryModal = ({ isOpen, onClose }) => {
               <div className="bg-white p-2.5 rounded-lg border border-neutral-200 text-xs flex items-center gap-2">
                 <span className="text-sm">🇮🇳</span>
                 <div>
-                  <strong className="text-neutral-900">Registered Headquarters &amp; Workshop:</strong>{' '}
+                  <strong className="text-neutral-900">Manufacturing Unit &amp; Workshop:</strong>{' '}
                   <span className="text-neutral-600">155 / 1A, Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
                 </div>
               </div>
