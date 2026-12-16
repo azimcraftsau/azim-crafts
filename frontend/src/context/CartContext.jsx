@@ -198,6 +198,12 @@ export const CartProvider = ({ children }) => {
 
   const openPolicy = (tab = 'refund') => {
     setPolicyModalTab(tab);
+    if (currentPage === 'policy') {
+      const targetPath = tab === 'shipping' ? '/shipping-policy' : tab === 'privacy' ? '/privacy-policy' : '/return-policy';
+      window.history.pushState({ page: 'policy', tab }, '', targetPath);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     setIsPolicyModalOpen(true);
   };
 
@@ -302,23 +308,29 @@ export const CartProvider = ({ children }) => {
         setCurrentPage('home');
       }
 
-      // 4. Handle Dedicated Policy URLs (required by Google Merchant Center)
-      if (
-        path === '/return-policy' ||
-        path === '/refund-policy' ||
-        hash === '#return-policy' ||
-        hash === '#refund-policy'
-      ) {
+      // 4. Dedicated Policy Page Routes (for Google Merchant Center) & Hash Modals
+      if (path === '/return-policy' || path === '/refund-policy') {
+        setCurrentPage('policy');
+        setPolicyModalTab('refund');
+        setIsPolicyModalOpen(false);
+        setIsCartOpen(false);
+      } else if (path === '/shipping-policy') {
+        setCurrentPage('policy');
+        setPolicyModalTab('shipping');
+        setIsPolicyModalOpen(false);
+        setIsCartOpen(false);
+      } else if (path === '/privacy-policy' || path === '/terms-of-service') {
+        setCurrentPage('policy');
+        setPolicyModalTab('privacy');
+        setIsPolicyModalOpen(false);
+        setIsCartOpen(false);
+      } else if (hash === '#return-policy' || hash === '#refund-policy') {
         setPolicyModalTab('refund');
         setIsPolicyModalOpen(true);
-      } else if (path === '/shipping-policy' || hash === '#shipping-policy') {
+      } else if (hash === '#shipping-policy') {
         setPolicyModalTab('shipping');
         setIsPolicyModalOpen(true);
-      } else if (
-        path === '/privacy-policy' ||
-        path === '/terms-of-service' ||
-        hash === '#privacy-policy'
-      ) {
+      } else if (hash === '#privacy-policy') {
         setPolicyModalTab('privacy');
         setIsPolicyModalOpen(true);
       }

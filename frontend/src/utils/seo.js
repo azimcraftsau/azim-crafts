@@ -208,7 +208,7 @@ export function updatePageSEO({ currentPage, selectedCategory, quickViewProduct,
     if (p === '/return-policy' || p === '/refund-policy') {
       canonical = `${SITE_URL}${p}`;
       title = 'Return & Refund Policy | Azim Crafts';
-      description = '14-day return and full refund policy for Azim Crafts handcrafted collectibles and heritage decor.';
+      description = '14-day return and full refund policy for change of mind, unwanted, or defective items at Azim Crafts.';
     } else if (p === '/shipping-policy') {
       canonical = `${SITE_URL}/shipping-policy`;
       title = 'Shipping & Delivery Policy | Azim Crafts';

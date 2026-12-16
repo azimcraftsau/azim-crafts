@@ -131,36 +131,52 @@ export const Footer = () => {
             </h3>
             <ul className="space-y-2 text-xs">
               <li>
-                <button
-                  onClick={() => openPolicy && openPolicy('refund')}
-                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer"
+                <a
+                  href="/return-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy && openPolicy('refund');
+                  }}
+                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
                 >
                   Return &amp; Refund Policy
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => openPolicy && openPolicy('shipping')}
-                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer"
+                <a
+                  href="/shipping-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy && openPolicy('shipping');
+                  }}
+                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
                 >
                   Shipping &amp; Delivery
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => openPolicy && openPolicy('privacy')}
-                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer"
+                <a
+                  href="/privacy-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy && openPolicy('privacy');
+                  }}
+                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
                 >
                   Privacy &amp; Security
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  onClick={() => openPolicy && openPolicy('refund')}
-                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer"
+                <a
+                  href="/return-policy"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    openPolicy && openPolicy('refund');
+                  }}
+                  className="text-neutral-400 hover:text-[#f7eddb] transition-colors text-left py-0.5 cursor-pointer inline-block"
                 >
                   Custom Order Terms
-                </button>
+                </a>
               </li>
               <li>
                 <a
@@ -261,26 +277,38 @@ export const Footer = () => {
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs text-neutral-400">
-            <button
-              onClick={() => openPolicy && openPolicy('refund')}
+            <a
+              href="/return-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy && openPolicy('refund');
+              }}
               className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
             >
               Return &amp; Refund Policy
-            </button>
+            </a>
             <span className="text-neutral-700">&bull;</span>
-            <button
-              onClick={() => openPolicy && openPolicy('shipping')}
+            <a
+              href="/shipping-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy && openPolicy('shipping');
+              }}
               className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
             >
               Shipping Policy
-            </button>
+            </a>
             <span className="text-neutral-700">&bull;</span>
-            <button
-              onClick={() => openPolicy && openPolicy('privacy')}
+            <a
+              href="/privacy-policy"
+              onClick={(e) => {
+                e.preventDefault();
+                openPolicy && openPolicy('privacy');
+              }}
               className="hover:text-[#f7eddb] transition-colors cursor-pointer underline text-[11.5px]"
             >
               Privacy Policy
-            </button>
+            </a>
           </div>
         </div>
       </div>

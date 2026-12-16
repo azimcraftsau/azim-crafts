@@ -47,6 +47,9 @@ const activeCategorySet = new Set(catalogProducts.map((p) => p?.category).filter
 const urls = [
   { loc: `${SITE_URL}/`, changefreq: 'daily', priority: '1.0' },
   { loc: `${SITE_URL}/products`, changefreq: 'daily', priority: '0.9' },
+  { loc: `${SITE_URL}/return-policy`, changefreq: 'monthly', priority: '0.5' },
+  { loc: `${SITE_URL}/shipping-policy`, changefreq: 'monthly', priority: '0.5' },
+  { loc: `${SITE_URL}/privacy-policy`, changefreq: 'monthly', priority: '0.4' },
 ];
 
 const seenCategories = new Set();

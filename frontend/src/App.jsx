@@ -8,7 +8,6 @@ const QuickViewModal = lazy(() => import('./components/product/QuickViewModal').
 const CustomQuoteModal = lazy(() => import('./components/modals/CustomQuoteModal').then(m => ({ default: m.CustomQuoteModal })));
 const WelcomeOfferModal = lazy(() => import('./components/modals/WelcomeOfferModal').then(m => ({ default: m.WelcomeOfferModal })));
 const AuthModal = lazy(() => import('./components/modals/AuthModal').then(m => ({ default: m.AuthModal })));
-const PolicyModal = lazy(() => import('./components/modals/PolicyModal').then(m => ({ default: m.PolicyModal })));
 const ChatWidget = lazy(() => import('./components/layout/ChatWidget').then(m => ({ default: m.ChatWidget })));
 const CartPage = lazy(() => import('./pages/CartPage').then(m => ({ default: m.CartPage })));
 const CheckoutPage = lazy(() => import('./pages/CheckoutPage').then(m => ({ default: m.CheckoutPage })));
@@ -26,6 +25,7 @@ import { AboutUsSection } from './components/home/AboutUsSection';
 import { NewsletterSection } from './components/home/NewsletterSection';
 import { Footer } from './components/layout/Footer';
 import { Toast } from './components/modals/Toast';
+import { PolicyModal, PolicyPage } from './components/modals/PolicyModal';
 import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { trackPageView } from './utils/analytics';
 import { updatePageSEO, setAdminSEO } from './utils/seo';
@@ -37,7 +37,7 @@ const PageFallback = () => (
 );
 
 function AppContent() {
-  const { currentPage, selectedCategory, quickViewProduct, categories, isPolicyModalOpen, setIsPolicyModalOpen, policyModalTab } = useCart();
+  const { currentPage, selectedCategory, quickViewProduct, categories, isPolicyModalOpen, setIsPolicyModalOpen, policyModalTab, setPolicyModalTab } = useCart();
 
   // Keep document title, meta tags, canonical URL & JSON-LD synced with current view
   React.useEffect(() => {
@@ -45,7 +45,7 @@ function AppContent() {
       updatePageSEO({ currentPage, selectedCategory, quickViewProduct, categories });
     }, 50);
     return () => clearTimeout(timer);
-  }, [currentPage, selectedCategory, quickViewProduct?.id, categories]);
+  }, [currentPage, selectedCategory, quickViewProduct?.id, categories, policyModalTab]);
 
   // Track SPA virtual page views for Google Analytics 4
   React.useEffect(() => {
@@ -72,6 +72,9 @@ function AppContent() {
         pageTitle = selectedCategory && selectedCategory !== 'all'
           ? `${selectedCategory} | Azim Crafts`
           : 'All Handcrafted Vintage Collectibles & Decor | Azim Crafts';
+      } else if (currentPage === 'policy') {
+        pagePath = window.location.pathname || '/return-policy';
+        pageTitle = document.title;
       }
 
       trackPageView({ pagePath, pageTitle });
@@ -147,6 +150,19 @@ function AppContent() {
           <Suspense fallback={<PageFallback />}>
             <AccountPage />
           </Suspense>
+        </main>
+      ) : currentPage === 'policy' ? (
+        <main id="MainContent" className="flex-1">
+          <PolicyPage
+            activeTab={policyModalTab}
+            onSelectTab={(tabId, targetPath) => {
+              setPolicyModalTab(tabId);
+              if (targetPath && window.location.pathname !== targetPath) {
+                window.history.pushState({ page: 'policy', tab: tabId }, '', targetPath);
+              }
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
         </main>
       ) : currentPage === 'all-products' ? (
         <main id="MainContent" className="flex-1">

@@ -1,5 +1,307 @@
 import React, { useState, useEffect } from 'react';
-import { X } from 'lucide-react';
+import { X, ArrowLeft } from 'lucide-react';
+import { useCart } from '../../context/CartContext';
+
+const POLICY_TABS = [
+  { id: 'refund', label: 'Return & Refund Policy', path: '/return-policy' },
+  { id: 'shipping', label: 'Shipping Policy', path: '/shipping-policy' },
+  { id: 'privacy', label: 'Privacy Policy', path: '/privacy-policy' },
+];
+
+export function PolicyContent({ activeTab }) {
+  return (
+    <div className="space-y-6 text-neutral-800 text-xs sm:text-sm leading-relaxed">
+      {/* TAB 1: RETURN & REFUND POLICY */}
+      {activeTab === 'refund' && (
+        <div className="space-y-6">
+          {/* Quick Policy Summary for Shoppers & Verification */}
+          <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5">
+            <h2 className="text-sm sm:text-base font-bold text-neutral-900 mb-3">
+              Return &amp; Refund Policy Overview
+            </h2>
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs sm:text-sm">
+              <div>
+                <dt className="font-semibold text-neutral-900">Return Window:</dt>
+                <dd className="text-neutral-700">14 days from the delivery date</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-neutral-900">Accepted Return Reasons:</dt>
+                <dd className="text-neutral-700">Change of mind / unwanted items &amp; defective or damaged items</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-neutral-900">Return Method:</dt>
+                <dd className="text-neutral-700">By mail (trackable courier shipping)</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-neutral-900">Return Shipping Cost:</dt>
+                <dd className="text-neutral-700">Customer responsibility for change of mind; Free for defective or damaged items</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-neutral-900">Restocking Fee:</dt>
+                <dd className="text-neutral-700">No restocking fee ($0)</dd>
+              </div>
+              <div>
+                <dt className="font-semibold text-neutral-900">Refund Processing Time:</dt>
+                <dd className="text-neutral-700">3 to 5 business days after receipt &amp; inspection</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              1. 14-Day Return Window (Change of Mind &amp; Defective Items)
+            </h3>
+            <p className="text-neutral-700 leading-relaxed mb-2">
+              At Azim Crafts, we accept returns and refund requests within <strong>14 days of the recorded delivery date</strong> for both <strong>non-defective (change of mind / buyer&apos;s remorse)</strong> and <strong>defective or damaged</strong> items:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Change of Mind &amp; Unwanted Items:</strong> If you are not completely satisfied with your purchase, ordered the wrong size or item, or simply changed your mind, you may return any eligible standard catalog item for a refund or exchange within 14 days of delivery.</li>
+              <li><strong>Defective, Damaged, or Incorrect Items:</strong> If your item arrives defective, damaged in transit, or differs from your order, you are entitled to a 100% full refund or an immediate replacement at zero cost to you.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              2. Return Condition &amp; Eligibility Requirements
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li>Items must be <strong>unused, unworn, and in the same new condition</strong> that you received them.</li>
+              <li>Items must be returned in their <strong>original packaging</strong> along with all accessories, straps, stands, certificates, and protective wrapping.</li>
+              <li>Your return request must be initiated within <strong>14 days</strong> from the recorded delivery date, accompanied by your order number or proof of purchase.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              3. Return Shipping Costs &amp; Restocking Fees
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Change of Mind / Non-Defective Returns (Customer Responsibility):</strong> For returns where the item is not defective or damaged (for example, change of mind, unwanted item, or wrong size ordered), the <strong>return shipping cost is the customer&apos;s responsibility</strong>. We recommend using a trackable shipping service. Original outbound shipping fees paid on orders under $100 USD are non-refundable unless the item was defective.</li>
+              <li><strong>Defective, Damaged in Transit, or Wrong Item Returns (Free):</strong> If the return is due to our error, a manufacturing defect, or transit damage, <strong>return shipping is completely free</strong>. Contact us within 14 days with clear photos of the item and outer packaging at contact@azimcrafts.com, and we will provide a prepaid return label or reimburse return postage and issue a replacement or full refund.</li>
+              <li><strong>Restocking Fee:</strong> We charge <strong>no restocking fee ($0)</strong> on eligible returns.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              4. How to Return by Mail &amp; Return Addresses
+            </h3>
+            <p className="text-neutral-700 leading-relaxed mb-2">
+              All returns are processed <strong>by mail / courier</strong>. Before shipping an item back, please contact our support team at <a href="mailto:contact@azimcrafts.com" className="underline font-semibold text-neutral-900">contact@azimcrafts.com</a> or WhatsApp <strong>+61 483 172 489</strong> with your order number and return reason so we can issue your Return Merchandise Authorization (RMA) and confirm the nearest return address:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Australia Return Centre:</strong> Azim Crafts (Shrin Malik), 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
+              <li><strong>United Kingdom Return Centre:</strong> Azim Crafts, 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
+              <li><strong>International / Artisan Workshop:</strong> Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Haridwar 247667, India</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              5. Exchanges
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              Need a different size or piece? We accept exchanges for unused standard catalog items in original packaging within <strong>14 days of delivery</strong>. Email <a href="mailto:contact@azimcrafts.com" className="underline font-semibold text-neutral-900">contact@azimcrafts.com</a> with your order number to arrange an exchange.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              6. Custom Orders &amp; Personalized Items
+            </h3>
+            <p className="text-neutral-700 leading-relaxed mb-2">
+              Custom-commissioned, bespoke dimensions, and custom-engraved items cannot be returned for change of mind, as they are handcrafted to your specifications (with preview photos and videos shared for your approval before dispatch).
+            </p>
+            <p className="text-neutral-700 leading-relaxed">
+              However, if any custom order arrives damaged in transit or with a manufacturing defect, you remain fully covered for repair, replacement, or a full refund at no shipping cost.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              7. Refund Inspection &amp; Processing Time
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              Once your return is received and inspected (1 to 2 business days), we will notify you by email. Approved refunds are processed within <strong>3 to 5 business days</strong> back to your <strong>original payment method</strong> (Visa, Mastercard, Amex, Discover, Apple Pay, Google Pay, Stripe, or Bank Transfer).
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: SHIPPING & DELIVERY POLICY */}
+      {activeTab === 'shipping' && (
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              1. Worldwide Shipping &amp; Express Couriers
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              We deliver worldwide to over 200 countries through trusted international courier services including DHL Express, FedEx, UPS, and Australia Post.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              2. Shipping Rates &amp; Delivery Speeds
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Standard Shipping (7–8 Business Days):</strong> Free on orders over $100 USD. For orders under $100 USD, a flat shipping fee of $15 USD applies.</li>
+              <li><strong>Express Shipping (3–5 Business Days):</strong> Optional urgent courier delivery (DHL / FedEx / UPS) is available worldwide for $25 USD.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              3. Dispatch &amp; Transit Times
+            </h3>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li><strong>Dispatch:</strong> Standard catalog items ship within 1 to 3 business days.</li>
+              <li><strong>Standard Transit:</strong> 7 to 8 business days with door-to-door tracking.</li>
+              <li><strong>Express Transit:</strong> 3 to 5 business days priority delivery.</li>
+              <li><strong>Custom Orders:</strong> Handcrafting takes approximately 7 to 14 days before dispatch.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              4. Tracking &amp; Transit Insurance
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              Every parcel is shipped with door-to-door tracking and transit insurance. As soon as your order is dispatched, you will receive an email containing your courier tracking number.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: PRIVACY POLICY */}
+      {activeTab === 'privacy' && (
+        <div className="space-y-6">
+          <div>
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              1. Information We Collect
+            </h3>
+            <p className="text-neutral-700 leading-relaxed mb-2">
+              We collect only the information necessary to fulfill your order and provide customer service:
+            </p>
+            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
+              <li>Name, email address, and telephone number.</li>
+              <li>Delivery address for shipping and customs clearance.</li>
+              <li>Order details and communication history.</li>
+            </ul>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              2. How We Protect Your Information
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              We do not sell, rent, or share your personal information with third-party marketing agencies. Your details are used strictly for order processing, shipping coordination, and customer support.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              3. Payment Security
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              All credit and debit card payments are handled securely through Stripe and PayPal using 256-bit SSL encryption. We do not store or have direct access to your card numbers or CVV.
+            </p>
+          </div>
+
+          <div className="border-t border-neutral-150 pt-5">
+            <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
+              4. Contact
+            </h3>
+            <p className="text-neutral-700 leading-relaxed">
+              If you have any questions regarding our policies or your personal data, contact us at contact@azimcrafts.com.
+            </p>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function PolicyPage({ activeTab = 'refund', onSelectTab }) {
+  const { navigateTo } = useCart();
+  const activeTabObj = POLICY_TABS.find((t) => t.id === activeTab) || POLICY_TABS[0];
+
+  return (
+    <div className="bg-[#fcfaf7] min-h-screen font-menu py-8 md:py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="flex items-center gap-2 text-xs text-neutral-500 mb-4">
+          <a
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              navigateTo('home');
+            }}
+            className="hover:text-neutral-900 transition-colors cursor-pointer"
+          >
+            Home
+          </a>
+          <span>/</span>
+          <span className="text-neutral-900 font-semibold">{activeTabObj.label}</span>
+        </div>
+
+        <div className="bg-white rounded-2xl border border-neutral-200 shadow-xs overflow-hidden">
+          <div className="px-6 py-6 sm:px-8 border-b border-neutral-200 bg-white">
+            <h1 className="font-heading text-2xl sm:text-3xl font-normal text-neutral-900 tracking-wide">
+              {activeTabObj.label}
+            </h1>
+            <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+              Azim Crafts &bull; Official Store Policies &amp; Customer Care
+            </p>
+          </div>
+
+          <div className="flex border-b border-neutral-200 px-6 sm:px-8 gap-6 bg-white overflow-x-auto no-scrollbar">
+            {POLICY_TABS.map((tab) => {
+              const isActive = activeTab === tab.id;
+              return (
+                <a
+                  key={tab.id}
+                  href={tab.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectTab?.(tab.id, tab.path);
+                  }}
+                  className={`py-3 text-xs sm:text-sm font-semibold transition-colors border-b-2 whitespace-nowrap ${
+                    isActive
+                      ? 'border-neutral-900 text-neutral-900 font-bold'
+                      : 'border-transparent text-neutral-500 hover:text-neutral-800'
+                  }`}
+                >
+                  {tab.label}
+                </a>
+              );
+            })}
+          </div>
+
+          <div className="p-6 sm:p-8">
+            <PolicyContent activeTab={activeTab} />
+          </div>
+
+          <div className="px-6 py-4 sm:px-8 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between">
+            <span className="text-xs text-neutral-500">
+              Azim Crafts &bull; Support: contact@azimcrafts.com
+            </span>
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo('home');
+              }}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white transition-colors"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Back to Store</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
@@ -27,7 +329,6 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
 
       {/* Modal Container */}
       <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden z-10 border border-neutral-200 flex flex-col max-h-[90vh]">
-        
         {/* Clean Header */}
         <div className="px-6 py-5 border-b border-neutral-200 flex items-center justify-between bg-white">
           <div>
@@ -50,11 +351,7 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
 
         {/* Clean Text-Only Tabs */}
         <div className="flex border-b border-neutral-200 px-6 gap-6 bg-white overflow-x-auto no-scrollbar">
-          {[
-            { id: 'refund', label: 'Return & Refund Policy' },
-            { id: 'shipping', label: 'Shipping Policy' },
-            { id: 'privacy', label: 'Privacy Policy' },
-          ].map((tab) => {
+          {POLICY_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -73,165 +370,8 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
         </div>
 
         {/* Plain, Clean, Highly Legible Text Content */}
-        <div className="p-6 sm:p-8 space-y-6 overflow-y-auto flex-1 text-neutral-800 text-xs sm:text-sm leading-relaxed bg-white">
-          
-          {/* TAB 1: RETURN & REFUND POLICY */}
-          {activeTab === 'refund' && (
-            <div className="space-y-6">
-              
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  1. Return &amp; Refund Policy
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  If you are not satisfied with the quality of your product, or if the item is damaged in transit, you can request a return and full refund within <strong>14 days of delivery</strong>.
-                </p>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  2. Damaged in Transit
-                </h3>
-                <p className="text-neutral-700 leading-relaxed mb-2">
-                  All products are inspected before shipment and packaged with protective materials. However, if your item arrives damaged during transit:
-                </p>
-                <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-                  <li>Contact us within 14 days of receiving the package at contact@azimcrafts.com or via Live Chat.</li>
-                  <li>Share clear photographs of the damaged product and outer packaging.</li>
-                  <li>We will provide an immediate replacement or a full 100% refund to your original payment method.</li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  3. Custom Orders &amp; Bespoke Commissions
-                </h3>
-                <p className="text-neutral-700 leading-relaxed mb-2">
-                  For custom orders, tailored sizes, and bespoke commissions, <strong>returns and refunds are not available</strong>.
-                </p>
-                <p className="text-neutral-700 leading-relaxed">
-                  We will share pictures and videos of the final product with you before dispatching for your review and approval. Once you approve the photos and the product is dispatched, no returns, exchanges, or refunds are accepted.
-                </p>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  4. Return Eligibility for Standard Catalog Items
-                </h3>
-                <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-                  <li>Item must be in its original condition and packaging.</li>
-                  <li>Custom engraved items or bespoke tailored dimensions cannot be returned.</li>
-                  <li>The return request must be submitted within 14 days from the recorded delivery date.</li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  5. Refund Processing Time
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  Once the returned item is received at our workshop, your refund is processed within 3 to 5 business days back to your original payment method (Card, Stripe, or Bank Account).
-                </p>
-              </div>
-
-            </div>
-          )}
-
-          {/* TAB 2: SHIPPING & DELIVERY POLICY */}
-          {activeTab === 'shipping' && (
-            <div className="space-y-6">
-              
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  1. Worldwide Shipping &amp; Express Couriers
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  We deliver worldwide to over 200 countries through trusted international courier services including DHL Express, FedEx, UPS, and Australia Post.
-                </p>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  2. Shipping Rates &amp; Delivery Speeds
-                </h3>
-                <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-                  <li><strong>Standard Shipping (7–8 Business Days):</strong> Free on orders over $100 USD. For orders under $100 USD, a flat shipping fee of $15 USD applies.</li>
-                  <li><strong>Express Shipping (3–5 Business Days):</strong> Optional urgent courier delivery (DHL / FedEx / UPS) is available worldwide for $25 USD.</li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  3. Dispatch &amp; Transit Times
-                </h3>
-                <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-                  <li><strong>Dispatch:</strong> Standard catalog items ship within 1 to 3 business days.</li>
-                  <li><strong>Standard Transit:</strong> 7 to 8 business days with door-to-door tracking.</li>
-                  <li><strong>Express Transit:</strong> 3 to 5 business days priority delivery.</li>
-                  <li><strong>Custom Orders:</strong> Handcrafting takes approximately 7 to 14 days before dispatch.</li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  4. Tracking &amp; Transit Insurance
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  Every parcel is shipped with door-to-door tracking and transit insurance. As soon as your order is dispatched, you will receive an email containing your courier tracking number.
-                </p>
-              </div>
-
-            </div>
-          )}
-
-          {/* TAB 3: PRIVACY POLICY */}
-          {activeTab === 'privacy' && (
-            <div className="space-y-6">
-              
-              <div>
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  1. Information We Collect
-                </h3>
-                <p className="text-neutral-700 leading-relaxed mb-2">
-                  We collect only the information necessary to fulfill your order and provide customer service:
-                </p>
-                <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-                  <li>Name, email address, and telephone number.</li>
-                  <li>Delivery address for shipping and customs clearance.</li>
-                  <li>Order details and communication history.</li>
-                </ul>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  2. How We Protect Your Information
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  We do not sell, rent, or share your personal information with third-party marketing agencies. Your details are used strictly for order processing, shipping coordination, and customer support.
-                </p>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  3. Payment Security
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  All credit and debit card payments are handled securely through Stripe and PayPal using 256-bit SSL encryption. We do not store or have direct access to your card numbers or CVV.
-                </p>
-              </div>
-
-              <div className="border-t border-neutral-150 pt-5">
-                <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-                  4. Contact
-                </h3>
-                <p className="text-neutral-700 leading-relaxed">
-                  If you have any questions regarding our policies or your personal data, contact us at contact@azimcrafts.com.
-                </p>
-              </div>
-
-            </div>
-          )}
-
+        <div className="p-6 sm:p-8 overflow-y-auto flex-1 bg-white">
+          <PolicyContent activeTab={activeTab} />
         </div>
 
         {/* Clean Footer Bar */}
@@ -247,7 +387,6 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
             Close
           </button>
         </div>
-
       </div>
     </div>
   );
