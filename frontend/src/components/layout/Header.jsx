@@ -61,12 +61,12 @@ export const Header = () => {
 
   // Clean, Authentic Category Links mapped to real category keys
   const vikingLinks = [
+    { title: 'Cinematic Antiques & Lore', catKey: 'cinematic-antiques' },
     { title: 'Vintage Armour & Suits', catKey: 'vintage-armour' },
     { title: 'Handmade Wooden Shields', catKey: 'wooden-shields' },
     { title: 'Vintage Medieval Helmets', catKey: 'medieval-helmets' },
     { title: 'Vintage Gauntlets', catKey: 'vintage-gauntlets' },
-    { title: 'Fantasy & Gothic Armour Suit', catKey: 'fantasy-gothic-armour' },
-    { title: 'Cinematic Antiques & Lore', catKey: 'cinematic-antiques' }
+    { title: 'Fantasy & Gothic Armour Suit', catKey: 'fantasy-gothic-armour' }
   ];
 
   const lightingLinks = [

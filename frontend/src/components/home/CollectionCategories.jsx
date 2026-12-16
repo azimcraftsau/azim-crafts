@@ -16,6 +16,14 @@ export const CollectionCategories = () => {
 
   const collectionsList = [
     {
+      id: 'cinematic-antiques',
+      title: 'Cinematic Antiques & Lore',
+      subtitle: 'Legendary battle props, Thor Mjolnir hammers & iconic warrior shields',
+      image: '/All categories/Cinematic Antiques & Lore/product 1/1.jpeg',
+      itemCount: '3 items',
+      products: getCategoryProducts('cinematic-antiques')
+    },
+    {
       id: 'leather-journals',
       title: 'Handmade Leather Journals',
       subtitle: 'Embossed genuine buffalo leather journals with deckle-edge cotton paper',
@@ -54,14 +62,6 @@ export const CollectionCategories = () => {
       image: '/All categories/Vintage Chandeliers/Product 40/1.jpeg',
       itemCount: '6 items',
       products: getCategoryProducts('vintage-chandeliers')
-    },
-    {
-      id: 'cinematic-antiques',
-      title: 'Cinematic Antiques & Lore',
-      subtitle: 'Legendary battle props, Thor Mjolnir hammers & iconic warrior shields',
-      image: '/All categories/Cinematic Antiques & Lore/product 1/1.jpeg',
-      itemCount: '3 items',
-      products: getCategoryProducts('cinematic-antiques')
     },
     {
       id: 'fantasy-gothic-armour',

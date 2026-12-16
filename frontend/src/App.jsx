@@ -162,17 +162,27 @@ function AppContent() {
           {/* 2. Explore Signature Categories Carousel (Vintage Collection) */}
           <CollectionCategories />
 
-          {/* 1. Handmade Leather Journals */}
+          {/* 1. Cinematic Antiques & Lore */}
+          <CategoryProductSection
+            id="cinematic-antiques"
+            categoryKey="cinematic-antiques"
+            tag="ICONIC MOVIE & HISTORICAL ARTIFACTS"
+            title="Cinematic Antiques & Lore"
+            subtitle="Legendary battle props, Thor Mjolnir war hammer & handcrafted hero round shields"
+            bgColor="bg-white"
+          />
+
+          {/* 2. Handmade Leather Journals */}
           <CategoryProductSection
             id="leather-journals"
             categoryKey="leather-journals"
             tag="ANTIQUE DECKLE-EDGE COTTON PAPER"
             title="Handmade Leather Journals"
             subtitle="Embossed genuine buffalo leather grimoires, travel diaries & artist sketchbooks"
-            bgColor="bg-white"
+            bgColor="bg-[#fbfaf8]"
           />
 
-          {/* 2. Vintage Armour & Suits */}
+          {/* 3. Vintage Armour & Suits */}
           <CategoryProductSection
             id="vintage-armour"
             categoryKey="vintage-armour"
@@ -182,7 +192,7 @@ function AppContent() {
             bgColor="bg-[#fbfaf8]"
           />
 
-          {/* 3. Wooden Shields */}
+          {/* 4. Wooden Shields */}
           <CategoryProductSection
             id="wooden-shields"
             categoryKey="wooden-shields"
@@ -193,7 +203,7 @@ function AppContent() {
             bgColor="bg-white"
           />
 
-          {/* 4. Vintage Wall Lights */}
+          {/* 5. Vintage Wall Lights */}
           <CategoryProductSection
             id="vintage-wall-lights"
             categoryKey="vintage-wall-lights"
@@ -203,7 +213,7 @@ function AppContent() {
             bgColor="bg-[#fbfaf8]"
           />
 
-          {/* 5. Vintage Chandeliers */}
+          {/* 6. Vintage Chandeliers */}
           <CategoryProductSection
             id="vintage-chandeliers"
             categoryKey="vintage-chandeliers"
@@ -213,16 +223,6 @@ function AppContent() {
             bgColor="bg-white"
           />
 
-          {/* 6. Cinematic Antiques & Lore */}
-          <CategoryProductSection
-            id="cinematic-antiques"
-            categoryKey="cinematic-antiques"
-            tag="ICONIC MOVIE & HISTORICAL ARTIFACTS"
-            title="Cinematic Antiques & Lore"
-            subtitle="Legendary battle props, Thor Mjolnir war hammer & handcrafted hero round shields"
-            bgColor="bg-[#fbfaf8]"
-          />
-
           {/* 7. Fantasy & Gothic Armour Suit */}
           <CategoryProductSection
             id="fantasy-gothic-armour"
@@ -230,7 +230,7 @@ function AppContent() {
             tag="DARK LORD & FANTASY STEEL ARMOUR"
             title="Fantasy & Gothic Armour Suit"
             subtitle="Witch-King of Angmar & Lord Sauron dark gothic full body steel costumes"
-            bgColor="bg-white"
+            bgColor="bg-[#fbfaf8]"
           />
 
           {/* 8. Vintage Medieval Helmets */}
@@ -240,7 +240,7 @@ function AppContent() {
             tag="HAND-FORGED 18-GAUGE STEEL"
             title="Vintage Medieval & Spartan Helmets"
             subtitle="Authentic wearable Spartan centurions, Crusader knights & miniature desk helmets"
-            bgColor="bg-[#fbfaf8]"
+            bgColor="bg-white"
           />
 
           {/* 9. Vintage Diving Helmets */}
@@ -250,7 +250,7 @@ function AppContent() {
             tag="MARITIME DEEP SEA EXPLORATION"
             title="Vintage Diving Helmets"
             subtitle="Solid copper & brass US Navy Mark V master replica diving helmets"
-            bgColor="bg-white"
+            bgColor="bg-[#fbfaf8]"
           />
 
           {/* 10. Vintage Gauntlets */}
@@ -260,7 +260,7 @@ function AppContent() {
             tag="ARTICULATED STEEL HAND ARMOUR"
             title="Vintage Gauntlets"
             subtitle="Hand-formed 18-gauge articulated steel combat gloves & dragon scale knight gauntlets"
-            bgColor="bg-[#fbfaf8]"
+            bgColor="bg-white"
           />
 
           {/* 11. Vintage Compasses & Sextants */}
@@ -270,7 +270,7 @@ function AppContent() {
             tag="AUTHENTIC NAVIGATIONAL INSTRUMENTS"
             title="Vintage Compasses & Sextants"
             subtitle="Calibrated solid brass maritime compasses, sundials & teakwood heirloom boxes"
-            bgColor="bg-white"
+            bgColor="bg-[#fbfaf8]"
           />
 
           {/* 12. Vintage Table & Wall Clocks */}
@@ -280,7 +280,7 @@ function AppContent() {
             tag="VICTORIAN DESK & WALL TIMEPIECES"
             title="Vintage Table & Wall Clocks"
             subtitle="Handcrafted brass tabletop clocks, Australian Penny coin faces & vintage timepieces"
-            bgColor="bg-[#fbfaf8]"
+            bgColor="bg-white"
           />
 
           {/* 13. Walking Sticks & Brolly Stand */}
@@ -290,7 +290,7 @@ function AppContent() {
             tag="GENTLEMAN'S VICTORIAN WALKING CANES"
             title="Walking Sticks & Brolly Stand"
             subtitle="Solid hardwood canes with solid brass handles & vintage umbrella display stands"
-            bgColor="bg-white"
+            bgColor="bg-[#fbfaf8]"
           />
 
           {/* 12. Awards & Recognitions with Verify Modal */}

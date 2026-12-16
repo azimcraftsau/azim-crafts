@@ -1,5 +1,13 @@
 export const featuredCategories = [
   {
+    id: 'cinematic-antiques',
+    title: 'Cinematic Antiques & Lore',
+    handle: 'cinematic-antiques',
+    image: '/All categories/Cinematic Antiques & Lore/product 1/1.jpeg',
+    itemCount: '3 items',
+    href: '/collections/cinematic-antiques'
+  },
+  {
     id: 'vintage-armour',
     title: 'Vintage Armour & Suits',
     handle: 'vintage-armour',
@@ -30,14 +38,6 @@ export const featuredCategories = [
     image: '/All categories/Vintage Chandeliers/Product 40/1.jpeg',
     itemCount: '6 items',
     href: '/collections/vintage-chandeliers'
-  },
-  {
-    id: 'cinematic-antiques',
-    title: 'Cinematic Antiques & Lore',
-    handle: 'cinematic-antiques',
-    image: '/All categories/Cinematic Antiques & Lore/product 1/1.jpeg',
-    itemCount: '3 items',
-    href: '/collections/cinematic-antiques'
   },
   {
     id: 'fantasy-gothic-armour',

@@ -26,6 +26,11 @@ export const AllProductsPage = () => {
       productIds: null 
     },
     { 
+      key: 'cinematic-antiques', 
+      label: 'Cinematic Antiques & Lore', 
+      productIds: ['product-1', 'product-2']
+    },
+    { 
       key: 'leather-journals', 
       label: 'Handmade Leather Journals', 
       productIds: ['product-14', 'product-15']
@@ -49,11 +54,6 @@ export const AllProductsPage = () => {
       key: 'vintage-chandeliers', 
       label: 'Vintage Chandeliers', 
       productIds: ['product-36', 'product-40', 'product-66', 'product-67', 'product-72', 'product-73']
-    },
-    { 
-      key: 'cinematic-antiques', 
-      label: 'Cinematic Antiques & Lore', 
-      productIds: ['product-1', 'product-2']
     },
     { 
       key: 'fantasy-gothic-armour', 

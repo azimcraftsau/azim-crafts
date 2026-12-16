@@ -1,5 +1,11 @@
 export const allProductsTabs = [
   {
+    title: 'Cinematic Antiques & Lore',
+    filterCategory: 'cinematic-antiques',
+    tag: 'cinematic-antiques',
+    productIds: ['product-1', 'product-2']
+  },
+  {
     title: 'Handmade Leather Journals',
     filterCategory: 'leather-journals',
     tag: 'leather-journals',
@@ -28,12 +34,6 @@ export const allProductsTabs = [
     filterCategory: 'vintage-chandeliers',
     tag: 'vintage-chandeliers',
     productIds: ['product-36', 'product-40', 'product-66', 'product-67', 'product-72', 'product-73']
-  },
-  {
-    title: 'Cinematic Antiques & Lore',
-    filterCategory: 'cinematic-antiques',
-    tag: 'cinematic-antiques',
-    productIds: ['product-1', 'product-2']
   },
   {
     title: 'Fantasy & Gothic Armour Suit',
@@ -91,11 +91,11 @@ export const footerQuickLinks = [
   { title: 'About Us', href: '#about-section' },
   { title: 'Our Heritage & Story', href: '#about-section' },
   { title: 'All Products', href: '#categories-section', catKey: 'all' },
+  { title: 'Cinematic Antiques', href: '#cinematic-antiques', catKey: 'cinematic-antiques' },
   { title: 'Vintage Armour & Suits', href: '#vintage-armour', catKey: 'vintage-armour' },
   { title: 'Wooden Shields', href: '#wooden-shields', catKey: 'wooden-shields' },
   { title: 'Vintage Chandeliers', href: '#vintage-chandeliers', catKey: 'vintage-chandeliers' },
   { title: 'Vintage Wall Lights', href: '#vintage-wall-lights', catKey: 'vintage-wall-lights' },
-  { title: 'Cinematic Antiques', href: '#cinematic-antiques', catKey: 'cinematic-antiques' },
   { title: 'Fantasy Gothic Armour', href: '#fantasy-gothic-armour', catKey: 'fantasy-gothic-armour' },
   { title: 'Medieval Helmets', href: '#medieval-helmets', catKey: 'medieval-helmets' },
   { title: 'Vintage Gauntlets', href: '#vintage-gauntlets', catKey: 'vintage-gauntlets' },

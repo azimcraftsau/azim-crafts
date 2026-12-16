@@ -22,11 +22,11 @@ import {
 } from '../../lib/cloudflareService';
 
 export const DEFAULT_CATEGORIES = [
+  { key: 'cinematic-antiques', name: 'Cinematic Antiques & Lore' },
   { key: 'vintage-armour', name: 'Vintage Armour & Suits' },
   { key: 'wooden-shields', name: 'Wooden Shields' },
   { key: 'vintage-wall-lights', name: 'Vintage Wall Lights' },
   { key: 'vintage-chandeliers', name: 'Vintage Chandeliers' },
-  { key: 'cinematic-antiques', name: 'Cinematic Antiques & Lore' },
   { key: 'fantasy-gothic-armour', name: 'Fantasy & Gothic Armour Suit' },
   { key: 'medieval-helmets', name: 'Vintage Medieval Helmets' },
   { key: 'diving-helmets', name: 'Vintage Diving Helmets' },
