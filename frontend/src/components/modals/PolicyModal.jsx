@@ -349,7 +349,7 @@ export function PolicyPage({ activeTab = 'refund', onSelectTab }) {
             </p>
           </div>
 
-          <div className="flex border-b border-neutral-200 px-6 sm:px-8 gap-6 bg-white overflow-x-auto no-scrollbar">
+          <div className="flex flex-wrap border-b border-neutral-200 px-6 sm:px-8 gap-x-5 gap-y-0 bg-white">
             {POLICY_TABS.map((tab) => {
               const isActive = activeTab === tab.id;
               return (
@@ -400,12 +400,19 @@ export function PolicyPage({ activeTab = 'refund', onSelectTab }) {
 
 export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
   const [activeTab, setActiveTab] = useState(initialTab);
+  const contentRef = React.useRef(null);
 
   useEffect(() => {
     if (initialTab) {
       setActiveTab(initialTab);
     }
   }, [initialTab]);
+
+  useEffect(() => {
+    if (contentRef.current) {
+      contentRef.current.scrollTop = 0;
+    }
+  }, [activeTab, isOpen]);
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -423,15 +430,15 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
       <div className="fixed inset-0" onClick={onClose} />
 
       {/* Modal Container */}
-      <div className="relative w-full max-w-2xl bg-white rounded-2xl shadow-xl overflow-hidden z-10 border border-neutral-200 flex flex-col max-h-[90vh]">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-xl overflow-hidden z-10 border border-neutral-200 flex flex-col max-h-[90vh]">
         {/* Clean Header */}
-        <div className="px-6 py-5 border-b border-neutral-200 flex items-center justify-between bg-white">
+        <div className="shrink-0 px-5 sm:px-6 py-4 sm:py-5 border-b border-neutral-200 flex items-center justify-between bg-white">
           <div>
             <h2 className="text-base sm:text-lg font-bold text-neutral-900 tracking-tight">
               Store Policies &amp; Terms
             </h2>
             <p className="text-xs text-neutral-500 mt-0.5">
-              Azim Crafts &bull; Return &amp; Refund, Shipping, and Privacy
+              Azim Crafts &bull; Return, Shipping, Privacy, Terms &amp; Contact
             </p>
           </div>
 
@@ -445,14 +452,14 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
         </div>
 
         {/* Clean Text-Only Tabs */}
-        <div className="flex border-b border-neutral-200 px-6 gap-6 bg-white overflow-x-auto no-scrollbar">
+        <div className="shrink-0 flex flex-wrap border-b border-neutral-200 px-5 sm:px-6 gap-x-4 sm:gap-x-6 gap-y-0 bg-white">
           {POLICY_TABS.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`py-3 text-xs sm:text-sm font-semibold transition-colors border-b-2 cursor-pointer whitespace-nowrap ${
+                className={`py-2.5 sm:py-3 text-xs sm:text-sm font-semibold transition-colors border-b-2 cursor-pointer whitespace-nowrap ${
                   isActive
                     ? 'border-neutral-900 text-neutral-900 font-bold'
                     : 'border-transparent text-neutral-500 hover:text-neutral-800'
@@ -465,12 +472,12 @@ export function PolicyModal({ isOpen, onClose, initialTab = 'refund' }) {
         </div>
 
         {/* Plain, Clean, Highly Legible Text Content */}
-        <div className="p-6 sm:p-8 overflow-y-auto flex-1 bg-white">
+        <div ref={contentRef} className="p-5 sm:p-8 overflow-y-auto flex-1 min-h-0 bg-white">
           <PolicyContent activeTab={activeTab} />
         </div>
 
         {/* Clean Footer Bar */}
-        <div className="px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between">
+        <div className="shrink-0 px-5 sm:px-6 py-4 border-t border-neutral-200 bg-neutral-50 flex items-center justify-between">
           <span className="text-[11px] text-neutral-500">
             Azim Crafts &bull; Official Store Policy
           </span>
