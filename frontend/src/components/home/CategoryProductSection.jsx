@@ -24,9 +24,15 @@ export const CategoryProductSection = ({
 
   if (matchedProducts.length === 0) return null;
 
-  // Show either explicitly selected featured product IDs or the first 4 items
-  const displayedProducts = featuredProductIds && featuredProductIds.length > 0
+  // Show explicitly ordered featured products first, filling missing slots if a featured ID is absent from fallback data
+  const featured = featuredProductIds && featuredProductIds.length > 0
     ? featuredProductIds.map(pId => sourceProducts.find(p => p.id === pId)).filter(Boolean)
+    : [];
+  const displayedProducts = featuredProductIds && featuredProductIds.length > 0
+    ? [
+        ...featured,
+        ...matchedProducts.filter(p => !featured.some(f => f.id === p.id))
+      ].slice(0, featuredProductIds.length)
     : matchedProducts.slice(0, 4);
 
   const handleViewAll = (e) => {

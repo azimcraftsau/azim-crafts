@@ -169,6 +169,12 @@ function AppContent() {
             tag="ICONIC MOVIE & HISTORICAL ARTIFACTS"
             title="Cinematic Antiques & Lore"
             subtitle="Legendary battle props, Thor Mjolnir war hammer & handcrafted hero round shields"
+            featuredProductIds={[
+              'product-1797414565529',
+              'product-1',
+              'product-2',
+              'product-1794051264909'
+            ]}
             bgColor="bg-white"
           />
 
