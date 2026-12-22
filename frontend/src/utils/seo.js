@@ -5,7 +5,7 @@ import { featuredCategories } from '../data/categories';
 const SITE_URL = 'https://azimcrafts.com';
 const DEFAULT_TITLE = 'Azim Crafts | Handcrafted Vintage Collectibles, Nautical & Medieval Decor';
 const DEFAULT_DESCRIPTION =
-  'Shop authentic handcrafted nautical instruments, brass diving helmets, medieval armour, Viking shields, handmade leather journals & wrought iron lighting. Free worldwide & Australia express shipping over $100 USD.';
+  'Shop authentic handcrafted nautical instruments, brass diving helmets, medieval armour, Viking shields, handmade leather journals & wrought iron lighting. Free worldwide express shipping over $100 USD.';
 const DEFAULT_IMAGE = `${SITE_URL}/logo/logo%20with%20white%20bg.jpg`;
 
 function toAbsoluteUrl(pathOrUrl) {
@@ -164,7 +164,7 @@ export function updatePageSEO({ currentPage, selectedCategory, quickViewProduct,
       const catTitle = matchedCat.title || matchedCat.name || selectedCategory;
       canonical = `${SITE_URL}/collections/${selectedCategory}`;
       title = `${catTitle} | Handcrafted Collectibles | Azim Crafts`;
-      description = `Shop authentic handcrafted ${catTitle} by Azim Crafts. Museum-grade craftsmanship with fast express shipping across Australia, USA, UK & worldwide.`;
+      description = `Shop authentic handcrafted ${catTitle} by Azim Crafts. Museum-grade craftsmanship with fast express shipping worldwide.`;
       if (matchedCat.image) image = toAbsoluteUrl(matchedCat.image);
 
       jsonLd = {
@@ -224,7 +224,7 @@ export function updatePageSEO({ currentPage, selectedCategory, quickViewProduct,
     } else if (p === '/contact' || p === '/contact-us') {
       canonical = `${SITE_URL}/contact`;
       title = 'Contact Us | Azim Crafts';
-      description = 'Contact Azim Crafts headquarters in Roorkee, India, or our regional hubs in Australia and the UK for support, custom orders, and returns.';
+      description = 'Contact Azim Crafts in Roorkee, Uttarakhand, India for support, custom orders, and returns.';
     }
   }
 

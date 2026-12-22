@@ -112,33 +112,23 @@ export const BrandStoryModal = ({ isOpen, onClose }) => {
               </p>
             </div>
 
-            {/* Our Global Presence: Stores & Manufacturing Unit */}
+            {/* Headquarters & Manufacturing Unit */}
             <div className="p-4 bg-[#fcfaf7] rounded-xl border border-[#ede3d2] space-y-3">
               <h4 className="font-heading text-xs font-bold text-neutral-900 uppercase tracking-wider flex items-center gap-1.5">
                 <MapPin className="w-3.5 h-3.5 text-[#ae2828]" />
-                <span>Our Stores & Manufacturing Unit</span>
+                <span>Headquarters &amp; Manufacturing Workshop</span>
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="bg-white p-3 rounded-lg border border-neutral-200 space-y-1">
-                  <span className="font-bold text-neutral-900 block text-[11.5px]">🇦🇺 Australia Store</span>
-                  <p className="text-neutral-700 font-medium">Shrin Malik</p>
-                  <p className="text-neutral-600">42a chestnut road, Auburn, 2144, NSW, Australia</p>
-                  <p className="text-[#ae2828] font-semibold flex items-center gap-1 pt-0.5">
-                    <Mail className="w-3 h-3" />
-                    <a href="mailto:contact@azimcrafts.com" className="hover:underline">contact@azimcrafts.com</a>
-                  </p>
-                </div>
-                <div className="bg-white p-3 rounded-lg border border-neutral-200 space-y-1">
-                  <span className="font-bold text-neutral-900 block text-[11.5px]">🇬🇧 United Kingdom Store</span>
-                  <p className="text-neutral-600">01 Oswald Street, Bolton, BL3 4BA, United Kingdom</p>
-                </div>
-              </div>
-              <div className="bg-white p-2.5 rounded-lg border border-neutral-200 text-xs flex items-center gap-2">
-                <span className="text-sm">🇮🇳</span>
-                <div>
-                  <strong className="text-neutral-900">Manufacturing Unit &amp; Workshop:</strong>{' '}
-                  <span className="text-neutral-600">155 / 1A, Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
-                </div>
+              <div className="bg-white p-3.5 rounded-lg border border-neutral-200 space-y-1.5 text-xs">
+                <span className="font-bold text-neutral-900 block text-[12px]">Azim Crafts (India)</span>
+                <p className="text-neutral-600">
+                  155 / 1A, Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India
+                </p>
+                <p className="text-[#ae2828] font-semibold flex items-center gap-1 pt-0.5">
+                  <Mail className="w-3 h-3" />
+                  <a href="mailto:contact@azimcrafts.com" className="hover:underline">contact@azimcrafts.com</a>
+                  <span className="text-neutral-400 px-1">&bull;</span>
+                  <span className="text-neutral-700">+91 7409233178</span>
+                </p>
               </div>
             </div>
 

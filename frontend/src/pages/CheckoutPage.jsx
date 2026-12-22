@@ -831,7 +831,7 @@ export const CheckoutPage = () => {
             )}
             <div className="flex justify-between">
               <span className="text-neutral-500">Shipping to:</span>
-              <span className="font-semibold text-neutral-900">{firstName || 'Valued'} {lastName || 'Customer'}, {city || 'Australia'}</span>
+              <span className="font-semibold text-neutral-900">{firstName || 'Valued'} {lastName || 'Customer'}, {city || country || 'International'}</span>
             </div>
             <div className="flex justify-between">
               <span className="text-neutral-500">Payment Status:</span>

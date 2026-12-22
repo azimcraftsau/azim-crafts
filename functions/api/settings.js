@@ -39,8 +39,8 @@ export async function onRequestGet(context) {
         standardShippingFee: 15,
         expressShippingFee: 25,
         storeEmail: 'contact@azimcrafts.com',
-        whatsappNumber: '+61 483 172 489',
-        storeAddress: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
+        whatsappNumber: '+91 7409233178',
+        storeAddress: 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India'
       }), {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
@@ -57,8 +57,8 @@ export async function onRequestGet(context) {
         standardShippingFee: 15,
         expressShippingFee: 25,
         storeEmail: 'contact@azimcrafts.com',
-        whatsappNumber: '+61 483 172 489',
-        storeAddress: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
+        whatsappNumber: '+91 7409233178',
+        storeAddress: 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India'
       }), {
         headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
       });
@@ -70,8 +70,8 @@ export async function onRequestGet(context) {
       standardShippingFee: result.standard_shipping_fee != null ? Number(result.standard_shipping_fee) : 15,
       expressShippingFee: result.express_shipping_fee != null ? Number(result.express_shipping_fee) : 25,
       storeEmail: result.store_email || 'contact@azimcrafts.com',
-      whatsappNumber: result.whatsapp_number || '+61 483 172 489',
-      storeAddress: result.store_address || 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
+      whatsappNumber: result.whatsapp_number || '+91 7409233178',
+      storeAddress: result.store_address || 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India'
     }), {
       headers: { 'Content-Type': 'application/json', 'Cache-Control': cacheControl }
     });
@@ -102,8 +102,8 @@ export async function onRequestPost(context) {
           100,
           15,
           "contact@azimcrafts.com",
-          "+61 483 172 489",
-          "Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK"
+          "+91 7409233178",
+          "Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India"
         )
       `).run();
 

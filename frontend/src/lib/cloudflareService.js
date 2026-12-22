@@ -520,8 +520,8 @@ export async function getStoreSettings() {
           standardShippingFee: !isNaN(standardFee) ? standardFee : 15,
           expressShippingFee: !isNaN(expressFee) ? expressFee : 25,
           storeEmail: data.storeEmail || 'contact@azimcrafts.com',
-          whatsappNumber: data.whatsappNumber || '0483172489 (+61 483 172 489)',
-          storeAddress: data.storeAddress || data.address || 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
+          whatsappNumber: data.whatsappNumber || '+91 7409233178',
+          storeAddress: data.storeAddress || data.address || 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India'
         };
       }
     }
@@ -534,8 +534,8 @@ export async function getStoreSettings() {
     standardShippingFee: 15,
     expressShippingFee: 25,
     storeEmail: 'contact@azimcrafts.com',
-    whatsappNumber: '0483172489 (+61 483 172 489)',
-    storeAddress: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK'
+    whatsappNumber: '+91 7409233178',
+    storeAddress: 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India'
   };
 }
 

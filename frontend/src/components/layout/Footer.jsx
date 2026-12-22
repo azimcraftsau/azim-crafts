@@ -202,46 +202,24 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* Column 4: Our Stores & Workshop (3 cols) */}
+          {/* Column 4: Headquarters & Support (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
             <h3 className="font-heading text-sm font-bold text-white tracking-wider border-b border-neutral-800 pb-2">
-              Our Stores &amp; Workshop
+              Workshop &amp; Support
             </h3>
             <div className="space-y-3 text-xs text-neutral-400">
-              {/* Store 1: Australia */}
+              {/* Headquarters & Manufacturing Unit */}
               <div className="space-y-1">
                 <div className="flex items-center gap-2 text-white font-semibold">
                   <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Australia Store (Shrin Malik)</span>
-                </div>
-                <p className="pl-5 text-neutral-300 leading-relaxed">
-                  42a chestnut road, Auburn, 2144, NSW, Australia
-                </p>
-                <p className="pl-5 flex items-center gap-1.5 text-neutral-400">
-                  <Phone className="w-3 h-3 text-[#f7eddb] shrink-0" />
-                  <span>Call / Text: <strong className="text-neutral-200">0483172489</strong> (+61 483 172 489)</span>
-                </p>
-              </div>
-
-              {/* Store 2: United Kingdom */}
-              <div className="space-y-1 pt-2 border-t border-neutral-800/80">
-                <div className="flex items-center gap-2 text-white font-semibold">
-                  <MapPin className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>United Kingdom Store</span>
-                </div>
-                <p className="pl-5 text-neutral-300 leading-relaxed">
-                  01 Oswald Street, Bolton, BL3 4BA, United Kingdom
-                </p>
-              </div>
-
-              {/* Manufacturing Unit */}
-              <div className="space-y-0.5 pt-2 border-t border-neutral-800/80">
-                <div className="flex items-center gap-2 text-white font-semibold">
-                  <Globe className="w-3.5 h-3.5 text-[#f7eddb] shrink-0" />
-                  <span>Manufacturing Foundry</span>
+                  <span>Azim Crafts (India)</span>
                 </div>
                 <p className="pl-5 text-neutral-300 leading-relaxed">
                   155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India
+                </p>
+                <p className="pl-5 flex items-center gap-1.5 text-neutral-400">
+                  <Phone className="w-3 h-3 text-[#f7eddb] shrink-0" />
+                  <span>Call / WhatsApp: <strong className="text-neutral-200">+91 7409233178</strong></span>
                 </p>
               </div>
 
@@ -253,7 +231,7 @@ export const Footer = () => {
                 </div>
                 <div className="flex items-start gap-2">
                   <Clock className="w-3.5 h-3.5 text-[#f7eddb] shrink-0 mt-0.5" />
-                  <span>Monday – Friday: 9:00am – 5:00pm AEST / GMT</span>
+                  <span>Monday – Saturday: 10:00am – 6:00pm IST</span>
                 </div>
               </div>
             </div>

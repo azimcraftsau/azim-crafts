@@ -86,15 +86,13 @@ export function PolicyContent({ activeTab }) {
 
           <div className="border-t border-neutral-150 pt-5">
             <h3 className="text-sm sm:text-base font-bold text-neutral-900 mb-2">
-              4. How to Return by Mail &amp; Return Addresses
+              4. How to Return by Mail &amp; Return Address
             </h3>
             <p className="text-neutral-700 leading-relaxed mb-2">
-              All returns are processed <strong>by mail / courier</strong>. Before shipping an item back, please contact our support team at <a href="mailto:contact@azimcrafts.com" className="underline font-semibold text-neutral-900">contact@azimcrafts.com</a> or WhatsApp <strong>+61 483 172 489</strong> with your order number and return reason so we can issue your Return Merchandise Authorization (RMA) and confirm the nearest return address:
+              All returns are processed <strong>by mail / courier</strong>. Before shipping an item back, please contact our support team at <a href="mailto:contact@azimcrafts.com" className="underline font-semibold text-neutral-900">contact@azimcrafts.com</a> or Phone / WhatsApp <strong>+91 7409233178</strong> with your order number and return reason so we can issue your Return Merchandise Authorization (RMA) and confirm return instructions:
             </p>
             <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-              <li><strong>Manufacturing Foundry &amp; Return Address (India):</strong> Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Haridwar, Uttarakhand 247667, India</li>
-              <li><strong>Australia Store:</strong> Shrin Malik, 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
-              <li><strong>United Kingdom Store:</strong> 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
+              <li><strong>Headquarters &amp; Return Address (India):</strong> Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</li>
             </ul>
           </div>
 
@@ -229,7 +227,7 @@ export function PolicyContent({ activeTab }) {
               1. Business Identity &amp; Store Overview
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              This online store (<strong>azimcrafts.com</strong>) is operated by <strong>Azim Crafts</strong>, with our artisan manufacturing workshop at <strong>155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</strong>, alongside our stores in Australia (Auburn, NSW) and the United Kingdom (Bolton). By accessing or placing an order on our website, you agree to these Terms of Service.
+              This online store (<strong>azimcrafts.com</strong>) is operated by <strong>Azim Crafts</strong>, with our headquarters and artisan manufacturing workshop at <strong>155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</strong>. By accessing or placing an order on our website, you agree to these Terms of Service.
             </p>
           </div>
 
@@ -279,13 +277,13 @@ export function PolicyContent({ activeTab }) {
               Get in Touch with Azim Crafts
             </h3>
             <p className="text-neutral-700 leading-relaxed">
-              We craft and manufacture authentic medieval armour, shields, nautical instruments, leather journals, and wrought iron lighting at our artisan foundry in Roorkee, India, alongside our stores in Australia and the United Kingdom. For product questions, custom sizing, wholesale orders, or return support, reach us directly below:
+              We craft and manufacture authentic medieval armour, shields, nautical instruments, leather journals, and wrought iron lighting at our artisan foundry in Roorkee, Uttarakhand, India, shipping worldwide. For product questions, custom sizing, wholesale orders, or return support, reach us directly below:
             </p>
           </div>
 
           <div className="rounded-xl border border-neutral-200 bg-neutral-50 p-4 sm:p-5 space-y-3 text-xs sm:text-sm">
             <div>
-              <span className="font-bold text-neutral-900 block">Manufacturing Foundry &amp; Workshop (India):</span>
+              <span className="font-bold text-neutral-900 block">Business Address &amp; Workshop (India):</span>
               <span className="text-neutral-700">Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</span>
             </div>
             <div>
@@ -294,22 +292,12 @@ export function PolicyContent({ activeTab }) {
             </div>
             <div>
               <span className="font-bold text-neutral-900 block">Phone / WhatsApp Support:</span>
-              <span className="text-neutral-700">+61 483 172 489 (0483172489)</span>
+              <span className="text-neutral-700">+91 7409233178</span>
             </div>
             <div>
               <span className="font-bold text-neutral-900 block">Support Hours:</span>
-              <span className="text-neutral-700">Monday – Friday, 9:00 AM – 5:00 PM AEST / GMT (Typical email reply within 24 business hours)</span>
+              <span className="text-neutral-700">Monday – Saturday, 10:00 AM – 6:00 PM IST (Typical email reply within 24 business hours)</span>
             </div>
-          </div>
-
-          <div className="border-t border-neutral-150 pt-5 space-y-2">
-            <h3 className="text-sm sm:text-base font-bold text-neutral-900">
-              Our Stores
-            </h3>
-            <ul className="list-disc pl-5 space-y-1.5 text-neutral-700">
-              <li><strong>Australia Store:</strong> Shrin Malik, 42a Chestnut Road, Auburn, 2144, NSW, Australia</li>
-              <li><strong>United Kingdom Store:</strong> 01 Oswald Street, Bolton, BL3 4BA, United Kingdom</li>
-            </ul>
           </div>
         </div>
       )}

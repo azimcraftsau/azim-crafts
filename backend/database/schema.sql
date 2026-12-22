@@ -88,7 +88,7 @@ CREATE TABLE IF NOT EXISTS store_settings (
   standard_shipping_fee REAL DEFAULT 15,
   express_shipping_fee REAL DEFAULT 25,
   store_email TEXT DEFAULT 'contact@azimcrafts.com',
-  whatsapp_number TEXT DEFAULT '+61 483 172 489',
+  whatsapp_number TEXT DEFAULT '+91 7409233178',
   updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 

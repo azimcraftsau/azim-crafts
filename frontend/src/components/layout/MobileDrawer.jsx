@@ -186,9 +186,8 @@ export const MobileDrawer = ({ isOpen, onClose }) => {
             <div className="flex items-start gap-2">
               <MapPin className="w-3.5 h-3.5 text-[#ae2828] shrink-0 mt-0.5" />
               <div className="space-y-0.5 text-[11px]">
-                <p><strong className="text-neutral-800">Australia Store:</strong> 42a chestnut road, Auburn NSW</p>
-                <p><strong className="text-neutral-800">UK Store:</strong> 01 Oswald Street, Bolton BL3 4BA</p>
-                <p><strong className="text-neutral-800">Manufacturing:</strong> Roorkee, Uttarakhand, India</p>
+                <p><strong className="text-neutral-800">Phone / WhatsApp:</strong> +91 7409233178</p>
+                <p><strong className="text-neutral-800">Workshop &amp; Office:</strong> 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India</p>
               </div>
             </div>
 

@@ -38,8 +38,8 @@ export function AdminSettings() {
   const [storeInfo, setStoreInfo] = useState({
     name: 'Azim Crafts',
     email: 'contact@azimcrafts.com',
-    whatsapp: '0483172489 (+61 483 172 489)',
-    address: 'Store 1: Shrin Malik, 42a chestnut road, Auburn 2144, NSW, Australia | Store 2: 01 Oswald Street, Bolton BL3 4BA, UK',
+    whatsapp: '+91 7409233178',
+    address: 'Azim Crafts, 155 / 1A Imli Road, Near Pinewood School, Roorkee, Uttarakhand 247667, India',
   });
 
   const [announcement, setAnnouncement] = useState('Free Worldwide Shipping Over $100 USD • Express Courier Available');
